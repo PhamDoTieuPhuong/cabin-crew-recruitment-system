@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Lịch Phỏng vấn | CCRPMS</title>
+    <link rel="stylesheet" href="dashboard.css"> 
+    <link rel="stylesheet" href="AdminInterviewSchedule.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-plane-up"></i>
+                <span>CCRPMS</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="AdminDashboard.html" class="nav-item">
+                    <i class="fas fa-house"></i>
+                    <span>Trang chủ</span>
+                </a>
+                <a href="AdminCandidateManagement.html" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>Quản lý Ứng viên</span>
+                </a>
+                <a href="AdminCampaignManagement.html" class="nav-item">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Quản lý Đợt tuyển</span>
+                </a>
+                <a href="AdminInterviewSchedule.html" class="nav-item active">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Quản lý Lịch hẹn</span>
+                </a>
+                <a href="AdminReports.html" class="nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Báo cáo & Thống kê</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Đăng xuất</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="top-navbar">
+                <h1>Quản lý Lịch Phỏng vấn</h1>
+                <div class="user-menu">
+                    <a href="AdminNotifications.html" class="icon-button" aria-label="Thông báo">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">12</span>
+                    </a>
+                    <a href="AdminProfile.html" class="user-profile-link">
+                        <div class="user-profile">
+                            <span id="user-display-name">Admin Tuyển dụng</span>
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                    </a>
+                </div>
+            </header>
+
+            <div class="schedule-management-container">
+                
+                <div class="action-bar card">
+                    <button class="button-primary" id="create-schedule-btn">
+                        <i class="fas fa-plus"></i> Tạo Lịch hẹn Mới
+                    </button>
+                    
+                    <div class="filters">
+                        <select id="filter-campaign" class="filter-select">
+                            <option value="">-- Chọn Đợt tuyển --</option>
+                            <option value="C202503">Đợt tuyển TV 03/2025</option>
+                            <option value="C202501">Đợt tuyển TV 01/2025</option>
+                        </select>
+                        <select id="filter-status" class="filter-select">
+                            <option value="">-- Trạng thái --</option>
+                            <option value="scheduled">Đã lên lịch</option>
+                            <option value="completed">Hoàn thành</option>
+                            <option value="cancelled">Đã hủy</option>
+                        </select>
+                        <select id="filter-interviewer" class="filter-select">
+                            <option value="">-- Giám khảo --</option>
+                            <option value="R001">Nguyễn Văn A</option>
+                            <option value="R002">Lê Thị B</option>
+                        </select>
+                    </div>
+                </div>
+
+                <section class="schedule-table-section">
+                    <h2><i class="fas fa-table"></i> Danh sách Lịch hẹn</h2>
+                    
+                    <table class="interview-schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Ứng viên</th>
+                                <th>Thời gian</th>
+                                <th>Địa điểm</th>
+                                <th>Giám khảo</th>
+                                <th>Trạng thái</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="Ứng viên">Phạm Đỗ Tiểu Phương (CV019)</td>
+                                <td data-label="Thời gian">
+                                    <span class="date">2025-12-01</span>, 
+                                    <span class="time">09:30 - 10:00</span>
+                                </td>
+                                <td data-label="Địa điểm">Phòng P301 - Tòa nhà A</td>
+                                <td data-label="Giám khảo">Nguyễn Văn A</td>
+                                <td data-label="Trạng thái">
+                                    <span class="status-badge scheduled">Đã lên lịch</span>
+                                </td>
+                                <td data-label="Hành động" class="action-buttons">
+                                    <button class="button-action edit-btn" title="Chỉnh sửa"><i class="fas fa-edit"></i></button>
+                                    <button class="button-action cancel-btn" title="Hủy lịch"><i class="fas fa-times"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td data-label="Ứng viên">Trần Minh Nhật (CV045)</td>
+                                <td data-label="Thời gian">
+                                    <span class="date">2025-11-10</span>, 
+                                    <span class="time">14:00 - 14:30</span>
+                                </td>
+                                <td data-label="Địa điểm">Phòng P302 - Tòa nhà A</td>
+                                <td data-label="Giám khảo">Lê Thị B</td>
+                                <td data-label="Trạng thái">
+                                    <span class="status-badge completed">Hoàn thành</span>
+                                </td>
+                                <td data-label="Hành động" class="action-buttons">
+                                    <button class="button-action view-btn" title="Xem kết quả"><i class="fas fa-eye"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td data-label="Ứng viên">Võ Hoàng Yến (CV022)</td>
+                                <td data-label="Thời gian">
+                                    <span class="date">2025-12-05</span>, 
+                                    <span class="time">11:00 - 11:30</span>
+                                </td>
+                                <td data-label="Địa điểm">Phòng P301 - Tòa nhà A</td>
+                                <td data-label="Giám khảo">Nguyễn Văn A</td>
+                                <td data-label="Trạng thái">
+                                    <span class="status-badge cancelled">Đã hủy</span>
+                                </td>
+                                <td data-label="Hành động" class="action-buttons">
+                                    <button class="button-action re-schedule-btn" title="Lên lịch lại"><i class="fas fa-redo"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                
+            </div>
+        </main>
+    </div>
+
+<script>
+    // Script đơn giản để giả lập hiển thị tên
+    document.addEventListener("DOMContentLoaded", () => {
+        const displayNameElement = document.getElementById('user-display-name');
+        if (displayNameElement) {
+            displayNameElement.textContent = localStorage.getItem('userFullName') || "Admin Tuyển dụng";
+        }
+    });
+</script>
+</body>
+</html>

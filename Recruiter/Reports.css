@@ -1,0 +1,163 @@
+:root {
+    /* BIẾN VÀ RESET CƠ BẢN (DÙNG CHUNG) */
+    --primary-color: #0d47a1;
+    --primary-light: #1976d2;
+    --background-color: #f7f9fc;
+    --card-bg: #ffffff;
+    --text-color: #212529;
+    --text-light: #6C757D;
+    --border-color: #e9ecef;
+    --shadow: 0 4px 25px rgba(0, 0, 0, 0.05);
+
+    --color-valid: #28a745;
+    --color-invalid: #dc3545;
+    --color-pending: #ffc107;
+    --color-info: #17a2b8;
+    --color-pass: #198754;
+    --color-fail: #dc3545;
+}
+
+/* CONTAINER CHÍNH */
+.reports-container {
+    padding: 2.5rem;
+}
+
+.reports-container h1 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+}
+
+/* 1. THANH LỌC BÁO CÁO */
+.report-filter-bar {
+    padding: 1.5rem;
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    margin-bottom: 2rem;
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+.report-filter-bar select {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    min-width: 200px;
+    flex-grow: 1;
+}
+.report-filter-bar button {
+    padding: 0.75rem 1.5rem;
+    background-color: var(--primary-light);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+/* 2. BẢNG THỐNG KÊ KPI CHÍNH */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.kpi-card {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.kpi-icon {
+    font-size: 3rem;
+    padding: 1rem;
+    border-radius: 8px;
+    color: white;
+}
+.kpi-icon.pending { background-color: var(--color-pending); }
+.kpi-icon.passed { background-color: var(--color-valid); }
+.kpi-icon.total { background-color: var(--primary-light); }
+.kpi-icon.fail { background-color: var(--color-fail); }
+
+.kpi-content {
+    text-align: right;
+}
+.kpi-label {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+.kpi-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* 3. KHUNG BIỂU ĐỒ */
+.charts-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; 
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.chart-card {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+}
+.chart-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-color);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+.chart-placeholder {
+    min-height: 300px;
+    background-color: var(--background-color);
+    border: 1px dashed var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-light);
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* 4. RESPONSIVE */
+@media (max-width: 1200px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr); 
+    }
+    .charts-grid {
+        grid-template-columns: 1fr; 
+    }
+}
+@media (max-width: 768px) {
+    .reports-container { padding: 1.5rem; }
+    .stats-grid {
+        grid-template-columns: 1fr; 
+    }
+    .report-filter-bar {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .report-filter-bar select,
+    .report-filter-bar button {
+        width: 100%;
+        min-width: unset;
+    }
+}

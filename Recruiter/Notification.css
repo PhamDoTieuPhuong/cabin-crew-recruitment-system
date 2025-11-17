@@ -1,0 +1,119 @@
+/* CSS DÀNH CHO TRANG THÔNG BÁO CỦA GIÁM KHẢO */
+:root {
+    --primary-color: #0d47a1;
+    --primary-light: #1976d2;
+    --background-color: #f7f9fc;
+    --card-bg: #ffffff;
+    --text-color: #212529;
+    --text-light: #6C757D;
+    --border-color: #e9ecef;
+    --shadow: 0 4px 25px rgba(0, 0, 0, 0.05);
+
+    --color-valid: #28a745;
+    --color-invalid: #dc3545;
+    --color-pending: #ffc107;
+    --color-info: #0dcaf0;
+    --bg-unread: #f7f9fe; 
+}
+
+/* CARD BASICS */
+.card {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+/* --- NỘI DUNG CHÍNH TRANG THÔNG BÁO --- */
+.notification-container {
+    padding: 2.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.notification-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+}
+.button-secondary {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.button-secondary.active {
+    background-color: var(--primary-light);
+    color: white;
+    border-color: var(--primary-light);
+}
+
+.notification-list { padding: 0; }
+.notification-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.2s;
+}
+.notification-item:hover { background-color: #fcfcfc; cursor: pointer; }
+.notification-item:last-child { border-bottom: none; }
+
+/* Biểu tượng (Icon) */
+.icon-wrapper {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    margin-right: 1.5rem;
+    opacity: 0.9;
+}
+
+/* MÀU SẮC THÔNG BÁO CHO GIÁM KHẢO */
+/* Màu cho Hồ sơ mới cần Review (PENDING) */
+.status-pending .icon-wrapper { background-color: rgba(255, 193, 7, 0.1); color: var(--color-pending); }
+/* Màu cho Lịch phỏng vấn (INFO) */
+.status-info .icon-wrapper { background-color: rgba(13, 202, 240, 0.1); color: var(--color-info); }
+/* Màu cho Điểm thi cần duyệt (VALID/SUCCESS) */
+.status-score-ready .icon-wrapper { background-color: rgba(40, 167, 69, 0.1); color: var(--color-valid); }
+
+
+.notification-content { flex-grow: 1; }
+.title { font-weight: 700; font-size: 1rem; margin-bottom: 0.25rem; }
+.title strong { color: var(--primary-color); }
+.detail { font-size: 0.95rem; color: var(--text-color); margin-bottom: 0.5rem; }
+.time { display: block; font-size: 0.8rem; color: var(--text-light); }
+
+/* Thông báo Chưa đọc */
+.notification-item.unread {
+    background-color: var(--bg-unread);
+    border-left: 5px solid var(--primary-light);
+}
+
+/* Link Hành động */
+.action-link {
+    display: inline-block;
+    color: var(--primary-light);
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+.action-link:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .notification-container { padding: 1.5rem; }
+    .notification-actions { flex-wrap: wrap; }
+    .button-secondary { flex-grow: 1; }
+}

@@ -1,0 +1,232 @@
+:root {
+    --primary-color: #0d47a1; 
+    --primary-light: #1976d2;
+    --background-color: #f7f9fc;
+    --card-bg: #ffffff;
+    --text-color: #212529;
+    --text-light: #6C757D;
+    --border-color: #e9ecef;
+    --shadow: 0 4px 25px rgba(0, 0, 0, 0.05);
+
+    /* Màu sắc trạng thái/loại chiến dịch */
+    --color-open: #28a745;
+    --color-upcoming: #ffc107;
+    --color-closed: #6c757d;
+    --color-recruitment: #007bff;
+    --color-promotion: #6f42c1;
+}
+
+/* RESET CƠ BẢN */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+/* Kế thừa các style Layout chính (app-layout, sidebar, main-content, top-navbar) từ dashboard.css */
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+/* CONTAINER CHÍNH */
+.campaign-container {
+    padding: 2.5rem;
+}
+
+/* THANH LỌC/TÌM KIẾM */
+.filter-bar {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding: 1rem 1.5rem;
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+.filter-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-right: 0.5rem;
+    color: var(--text-light);
+}
+.filter-group select {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    min-width: 180px;
+}
+.search-group {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+}
+.search-group input {
+    flex-grow: 1;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border-color);
+    border-right: none;
+    border-radius: 6px 0 0 6px;
+    font-size: 1rem;
+}
+.search-button {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--primary-light);
+    background-color: var(--primary-light);
+    color: white;
+    border-radius: 0 6px 6px 0;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.search-button:hover {
+    background-color: var(--primary-color);
+}
+
+/* DANH SÁCH CHIẾN DỊCH */
+.campaign-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+.campaign-card {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+/* Loại chiến dịch (Type) */
+.campaign-type {
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.3rem 0.75rem;
+    border-radius: 99px;
+    text-transform: uppercase;
+}
+.type-recruitment {
+    background-color: rgba(0, 123, 255, 0.1);
+    color: var(--color-recruitment);
+}
+.type-promotion {
+    background-color: rgba(111, 66, 193, 0.1);
+    color: var(--color-promotion);
+}
+
+/* Trạng thái chiến dịch (Status) */
+.campaign-status {
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.3rem 0.75rem;
+    border-radius: 99px;
+}
+.status-open {
+    background-color: rgba(40, 167, 69, 0.1);
+    color: var(--color-open);
+}
+.status-upcoming {
+    background-color: rgba(255, 193, 7, 0.1);
+    color: var(--color-upcoming);
+}
+.status-closed {
+    background-color: rgba(108, 117, 125, 0.1);
+    color: var(--color-closed);
+}
+
+.campaign-card h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 0.5rem;
+}
+.description {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+    flex-grow: 1; /* Đảm bảo chiều cao đồng đều */
+}
+
+/* Chi tiết (Details) */
+.details {
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+    margin-bottom: 1.5rem;
+}
+.details p {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+}
+.details i {
+    margin-right: 0.5rem;
+    color: var(--primary-light);
+}
+
+/* Nút Hành động */
+.card-actions {
+    margin-top: auto; /* Đẩy nút xuống đáy card */
+}
+.button-primary, .button-secondary, .button-disabled {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 0.75rem;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s, opacity 0.2s;
+}
+
+.button-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+.button-primary:hover {
+    background-color: #0a3a8a;
+}
+.button-secondary {
+    background-color: #f8f9fa;
+    color: var(--text-light);
+    border: 1px solid var(--border-color);
+}
+.button-secondary:hover {
+    background-color: #e9ecef;
+}
+.button-disabled {
+    background-color: var(--color-closed);
+    color: white;
+    opacity: 0.7;
+    cursor: not-allowed;
+    border: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .filter-group select {
+        width: 100%;
+    }
+    .search-group {
+        width: 100%;
+    }
+}

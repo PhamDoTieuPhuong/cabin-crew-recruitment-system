@@ -1,0 +1,6 @@
+@CcrpmBackend_HostAddress = http://localhost:5148
+
+GET {{CcrpmBackend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thi Thăng hạng | CCRPMS</title>
+    <link rel="stylesheet" href="dashboard.css"> 
+    <link rel="stylesheet" href="ExamResult.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-plane-up"></i>
+                <span>CCRPMS</span>
+            </div>
+            
+    <nav class="sidebar-nav">
+    <a href="dashboard.html" class="nav-item">
+        <i class="fas fa-house"></i>
+        <span>Trang chủ</span>
+    </a>
+    <a href="Application.html" class="nav-item">
+        <i class="fas fa-file-lines"></i>
+        <span>Hồ sơ của tôi</span>
+    </a>
+    <a href="Campaigns.html" class="nav-item">
+        <i class="fas fa-briefcase"></i>
+        <span>Các đợt Tuyển dụng</span>
+    </a>
+    <a href="PromotionExam.html" class="nav-item">
+        <i class="fas fa-award"></i>
+        <span>Thi Thăng hạng</span>
+    </a>
+    <a href="ResultHistory.html" class="nav-item">
+        <i class="fas fa-chart-bar"></i>
+        <span>Kết quả</span>
+    </a>
+</nav>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="nav-item">
+                    <i class="fas fa-right-from-bracket"></i>
+                    <span>Đăng xuất</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="top-navbar">
+                <h1>Quản lý Bài thi Thăng hạng</h1>
+                <div class="user-menu">
+                    <a href="Notifications.html" class="icon-button" aria-label="Thông báo">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </a>
+                    <div class="user-profile">
+                        <span id="user-display-name">Phạm Đỗ Tiểu Phương</span>
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                </div>
+            </header>
+
+            <div class="exam-result-container">
+                
+                <section class="section-group">
+                    <h2><i class="fas fa-pencil-alt"></i> Bài thi Sắp tới / Đang chờ</h2>
+                    
+                    <div class="exam-item card status-ready">
+                        <div class="exam-info">
+                            <h3>Kiến thức Chuyên môn T.V. Trưởng (Kỳ 2/2025)</h3>
+                            <p class="exam-detail"><i class="fas fa-calendar-day"></i> Ngày thi: <strong>28/11/2025</strong> | 08:00 Sáng</p>
+                            <p class="exam-detail"><i class="fas fa-clock"></i> Thời gian: 90 phút | Hình thức: Online</p>
+                        </div>
+                        <div class="exam-actions">
+                            <span class="status-badge ready">Sẵn sàng</span>
+                            <a href="#" class="button-primary">
+                                <i class="fas fa-sign-in-alt"></i> Bắt đầu Thi
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="exam-item card status-pending">
+                        <div class="exam-info">
+                            <h3>Kiểm tra Anh Văn (Kỳ 2/2025)</h3>
+                            <p class="exam-detail"><i class="fas fa-calendar-day"></i> Ngày thi: <strong>05/12/2025</strong> | 14:00 Chiều</p>
+                            <p class="exam-detail"><i class="fas fa-clock"></i> Thời gian: 60 phút | Hình thức: Online</p>
+                        </div>
+                        <div class="exam-actions">
+                            <span class="status-badge pending">Chưa mở</span>
+                            <button class="button-disabled">
+                                Chưa đến giờ
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const userFullName = localStorage.getItem('userFullName'); 
+        const displayNameElement = document.getElementById('user-display-name');
+        
+        if (userFullName) {
+            displayNameElement.textContent = userFullName;
+        } else {
+             displayNameElement.textContent = "Ứng viên"; 
+        }
+    });
+</script>
+</body>
+</html>

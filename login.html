@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập | CCRPMS - Học viện Hàng không</title>
+    <link rel="stylesheet" href="login.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="auth-container">
+        
+        <div class="auth-panel">
+            <div class="auth-panel-content">
+                <i class="fas fa-plane-up"></i>
+                <h1>HỆ THỐNG CCRPMS</h1>
+                <p>Cổng Quản lý Tuyển dụng & Thăng hạng Tiếp viên
+                    <br>Học viện Hàng không
+                </p>
+            </div>
+        </div>
+
+        <div class="auth-form-container">
+            
+            <div class="form-header">
+                <i class="fas fa-building-columns"></i>
+                <h3>HỌC VIỆN HÀNG KHÔNG</h3>
+            </div>
+
+            <form id="login-form" class="auth-form active">
+                <h2>Đăng nhập Hệ thống</h2>
+                <p class="form-subtitle">Dành cho Ứng viên, Giám khảo và Quản trị viên.</p>
+                
+                <div class="input-group">
+                    <label for="login-email">Địa chỉ Email</label>
+                    <input type="email" id="login-email" name="email" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="login-password">Mật khẩu</label>
+                    <input type="password" id="login-password" name="password" required>
+                </div>
+                
+                <div class="form-options">
+                    <a href="#" class="forgot-password">Quên mật khẩu?</a>
+                </div>
+                
+                <button type="submit" class="auth-button">Đăng nhập</button>
+                
+                <p class="toggle-link">
+                    Là ứng viên mới? 
+                    <a href="#" id="show-register">Đăng ký tại đây</a>
+                </p>
+            </form>
+
+            <form id="register-form" class="auth-form">
+                <h2>Đăng ký (Dành cho Ứng viên)</h2>
+                <p class="form-subtitle">Tạo hồ sơ ứng viên của bạn và chọn vai trò.</p>
+
+                <div class="input-group">
+                    <label for="reg-fullname">Họ và Tên</label>
+                    <input type="text" id="reg-fullname" name="fullname" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="reg-role">Chức vụ đăng ký</label>
+                    <select id="reg-role" name="role" required>
+                        <option value="" selected>Ứng viên ()</option>
+                        <option value="recruiter" disabled>Giám khảo (Chỉ HR cấp)</option>
+                        <option value="admin" disabled>Quản trị viên (Chỉ HR cấp)</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" name="email" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="reg-password">Mật khẩu</label>
+                    <input type="password" id="reg-password" name="password" required>
+                </div>
+                 
+                <button type="submit" class="auth-button">Tạo tài khoản</button>
+                
+                <p class="toggle-link">
+                    Đã có tài khoản? 
+                    <a href="#" id="show-login">Đăng nhập</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+<script>
+        // --- PHẦN 1: CHUYỂN ĐỔI FORM (TOGGLE) ---
+        const showRegisterBtn = document.getElementById('show-register');
+        const showLoginBtn = document.getElementById('show-login');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+
+        showRegisterBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginForm.classList.remove('active');
+            registerForm.classList.add('active');
+        });
+
+        showLoginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            registerForm.classList.remove('active');
+            loginForm.classList.add('active');
+        });
+
+        
+        // --- PHẦN 2: XỬ LÝ ĐĂNG NHẬP (GỌI API) ---
+        loginForm.addEventListener('submit', async (event) => {
+            event.preventDefault(); 
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            const api_url = 'http://localhost:5148/api/auth/login';
+            
+            // Lấy tên đã đăng ký cố định (từ bước sửa lỗi trước)
+            const tempRegisteredName = localStorage.getItem('tempRegisteredName'); 
+
+            try {
+                const response = await fetch(api_url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email, password: password })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    
+                    // Ưu tiên tên đã đăng ký nếu có, nếu không dùng data.fullName
+                    const userFullName = tempRegisteredName || data.fullName; 
+                    
+                    localStorage.setItem('jwtToken', data.token);
+                    localStorage.setItem('userFullName', userFullName); 
+                    
+                    // CẦN THÊM LOGIC CHUYỂN HƯỚNG TÙY VAI TRÒ Ở ĐÂY
+                    window.location.href = 'dashboard.html'; 
+                } else {
+                    alert('Email hoặc mật khẩu không đúng!');
+                }
+            } catch (error) {
+                console.error('Lỗi kết nối:', error);
+                alert('Không thể kết nối đến máy chủ API.');
+            }
+        });
+
+        // --- PHẦN 3: XỬ LÝ ĐĂNG KÝ (GỌI API) ---
+        registerForm.addEventListener('submit', async (event) => {
+            event.preventDefault(); 
+            const fullName = document.getElementById('reg-fullname').value;
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            const role = document.getElementById('reg-role').value; // Lấy vai trò
+            const api_url = 'http://localhost:5148/api/auth/register';
+
+            // Yêu cầu API cần được cập nhật để nhận trường "role"
+            try {
+                const response = await fetch(api_url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        fullName: fullName,
+                        email: email, 
+                        password: password,
+                        role: role // Gửi vai trò đã chọn
+                    })
+                });
+
+                if (response.ok) {
+                    alert('Đăng ký tài khoản thành công! Vui lòng đăng nhập.');
+                    // Lưu tên tạm sau khi đăng ký thành công (đã sửa lỗi trước)
+                    localStorage.setItem('tempRegisteredName', fullName); 
+                    showLoginBtn.click();
+                } else {
+                    alert('Đăng ký thất bại. Email có thể đã được sử dụng.');
+                }
+            } catch (error) {
+                console.error('Lỗi kết nối:', error);
+                alert('Không thể kết nối đến máy chủ API.');
+            }
+        });
+
+    </script>
+
+</body>
+</html>

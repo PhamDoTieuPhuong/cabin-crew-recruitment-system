@@ -1,0 +1,76 @@
+/* --- TỆP NÀY CHỨA CSS CHỈ DÀNH CHO THẺ THỐNG KÊ (STAT CARDS) --- */
+:root {
+    --primary-color: #0d47a1;
+    --primary-light: #1976d2;
+    --text-color: #212529;
+    --text-light: #6C757D;
+    
+    --status-pending: #ffc107; 
+    --status-approved: #28a745;
+}
+
+/* BỐ CỤC GRID CHUNG */
+.stat-cards-grid {
+    display: grid;
+    /* Tự động chia 4 cột, tối thiểu 200px mỗi cột */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 0.8rem;
+}
+
+.stat-card {
+    /* ĐẢM BẢO CHÚNG GỌN LẠI */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0.8rem;
+    height: 80px; /* Chiều cao cố định để chúng gọn */
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card i {
+    /* ICON LỚN NẰM TRONG GÓC */
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 3rem;
+    opacity: 0.1;
+    color: var(--primary-light);
+}
+
+.stat-label {
+    /* NHÃN (Ví dụ: Tổng Hồ sơ Đợt này) */
+    font-size: 0.9rem;
+    color: var(--text-light);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.stat-value {
+    /* GIÁ TRỊ LỚN (Ví dụ: 550) */
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-top: 0.25rem;
+}
+
+/* MÀU SẮC TRẠNG THÁI CHO GIÁ TRỊ */
+.stat-value.warning {
+    color: var(--status-pending); /* Vàng cho Cần Duyệt */
+}
+.stat-value.success {
+    color: var(--status-approved); /* Xanh lá cho Tỷ lệ */
+}
+.stat-value.primary { 
+    color: var(--primary-light); /* Xanh dương cho Phỏng vấn/Bài thi */
+}
+
+
+/* RESPONSIVE CỤC BỘ */
+@media (max-width: 992px) {
+    .stat-cards-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+}

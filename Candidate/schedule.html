@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lịch hẹn | CCRPMS</title>
+    <link rel="stylesheet" href="schedule.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-plane-up"></i>
+                <span>CCRPMS</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item"> <i class="fas fa-house"></i>
+                    <span>Trang chủ</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-file-lines"></i>
+                    <span>Hồ sơ của tôi</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Các đợt Tuyển dụng</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-award"></i>
+                    <span>Thi Thăng hạng</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Kết quả</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="nav-item"> <i class="fas fa-right-from-bracket"></i>
+                    <span>Đăng xuất</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="top-navbar">
+                <h1>Lịch hẹn của tôi</h1>
+                <div class="user-menu">
+                    <a href="#" class="icon-button" aria-label="Thông báo">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </a>
+                    <div class="user-profile">
+                        <span>Lâm Minh Thành</span>
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                </div>
+            </header>
+
+            <div class="schedule-container">
+
+                <section class="schedule-group">
+                    <h2>Lịch hẹn sắp tới</h2>
+                    
+                    <div class="schedule-item">
+                        <div class="schedule-date-card">
+                            <span class="month">Tháng 11</span>
+                            <span class="day">25</span>
+                            <span class="weekday">Thứ Ba</span>
+                        </div>
+                        <div class="schedule-details-card">
+                            <span class="schedule-status upcoming">Sắp diễn ra</span>
+                            <h3>Phỏng vấn Vòng 1 - Tiếp viên Hàng không (Đợt 1/2026)</h3>
+                            <div class="schedule-info">
+                                <p><i class="fas fa-clock"></i> 09:30 Sáng - 10:00 Sáng</p>
+                                <p><i class="fas fa-map-marker-alt"></i> P.102, Tòa nhà A, Học viện Hàng không</p>
+                            </div>
+                            <div class="schedule-actions">
+                                <a href="#" class="button-secondary">Thêm vào lịch</a>
+                                <a href="#" class="button-secondary">Xem chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </section>
+
+                <section class="schedule-group">
+                    <h2>Lịch sử hẹn</h2>
+                    
+                    <div class="schedule-item history">
+                        <div class="schedule-date-card">
+                            <span class="month">Tháng 10</span>
+                            <span class="day">30</span>
+                            <span class="weekday">Thứ Năm</span>
+                        </div>
+                        <div class="schedule-details-card">
+                            <span class="schedule-status completed">Đã hoàn thành</span>
+                            <h3>Kiểm tra Sức khỏe (Đầu vào)</h3>
+                            <div class="schedule-info">
+                                <p><i class="fas fa-clock"></i> 14:00 Chiều</p>
+                                <p><i class="fas fa-map-marker-alt"></i> Trung tâm Y tế Hàng không</p>
+                            </div>
+                            <div class="schedule-actions">
+                                <a href="#" class="button-secondary">Xem kết quả</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="schedule-item history">
+                        <div class="schedule-date-card">
+                            <span class="month">Tháng 10</span>
+                            <span class="day">15</span>
+                            <span class="weekday">Thứ Tư</span>
+                        </div>
+                        <div class="schedule-details-card">
+                            <span class="schedule-status cancelled">Đã hủy</span>
+                            <h3>Phỏng vấn (Đợt 9/2025)</h3>
+                            <div class="schedule-info">
+                                <p><i class="fas fa-clock"></i> 10:00 Sáng</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>

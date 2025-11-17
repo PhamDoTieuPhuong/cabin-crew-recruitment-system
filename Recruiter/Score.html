@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chấm điểm Ứng viên | CCRPMS</title>
+    <link rel="stylesheet" href="Dashboard.css"> 
+    <link rel="stylesheet" href="Score.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">   
+</head>
+<body>
+
+    <div class="app-layout">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-plane-up"></i>
+                <span>CCRPMS</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="Dashboard.html" class="nav-item">
+                    <i class="fas fa-house"></i>
+                    <span>Trang chủ</span>
+                </a>
+                <a href="Review.html" class="nav-item active">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Duyệt hồ sơ</span>
+                </a>
+                <a href="ScoreExam.html" class="nav-item">
+                    <i class="fas fa-pencil-alt"></i>
+                    <span>Chấm điểm thi</span>
+                </a>
+                <a href="Reports.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Thống kê</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Đăng xuất</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="top-navbar">
+                <h1>Đánh giá Phỏng vấn Ứng viên</h1>
+                <div class="user-menu">
+                    <a href="Notifications.html" class="icon-button" aria-label="Thông báo">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">5</span>
+                    </a>
+                    <a href="Profiles.html" class="user-profile-link">
+                        <div class="user-profile">
+                            <span id="user-display-name">Giám khảo A</span>
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                    </a>
+                </div>
+            </header>
+
+            <div class="score-container">
+                
+                <a href="Review.html" class="button-back">
+                    <i class="fas fa-arrow-left"></i> Quay lại Danh sách Duyệt
+                </a>
+
+                <div class="candidate-header card">
+                    <div class="candidate-info">
+                        <h2>Ứng viên: Nguyễn Văn A <span class="app-id">(CCRPMS-A00102)</span></h2>
+                        <p>Chiến dịch: <strong>Tiếp viên Hàng không (Đợt 1/2026)</strong></p>
+                        <p>Thời gian PV: <strong>25/11/2025, 09:30 Sáng</strong> | Phòng: P.102</p>
+                    </div>
+                    <div class="candidate-status-box">
+                        <span class="current-status status-pending">CHỜ CHẤM ĐIỂM</span>
+                        <a href="#" class="button-view-doc"><i class="fas fa-file-pdf"></i> Xem Hồ sơ đầy đủ</a>
+                    </div>
+                </div>
+                
+                <div class="score-grid">
+                    
+                    <div class="scoring-panel">
+                        <form id="scoring-form" class="card">
+                            <h3>1. Bảng Điểm Đánh giá</h3>
+
+                            <div class="score-criterion">
+                                <h4>1. Ngoại hình & Tiêu chuẩn Cơ thể</h4>
+                                <p class="max-score">Thang điểm: 20</p>
+                                <div class="score-input-group">
+                                    <input type="number" name="score-appearance" min="0" max="20" placeholder="0-20" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="comment-appearance">Nhận xét (Bắt buộc nếu điểm dưới 10)</label>
+                                    <textarea id="comment-appearance" rows="2"></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="score-criterion">
+                                <h4>2. Tiếng Anh Giao tiếp & Phát âm</h4>
+                                <p class="max-score">Thang điểm: 30</p>
+                                <div class="score-input-group">
+                                    <input type="number" name="score-english" min="0" max="30" placeholder="0-30" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="comment-english">Nhận xét</label>
+                                    <textarea id="comment-english" rows="2"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="score-criterion">
+                                <h4>3. Kỹ năng Giao tiếp & Ứng xử</h4>
+                                <p class="max-score">Thang điểm: 50</p>
+                                <div class="score-input-group">
+                                    <input type="number" name="score-communication" min="0" max="50" placeholder="0-50" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="comment-communication">Nhận xét tổng thể</label>
+                                    <textarea id="comment-communication" rows="3"></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="final-decision-group">
+                                <h4>2. Quyết định Đánh giá</h4>
+                                <div class="input-group">
+                                    <label>Tổng điểm: <span class="total-score">.../100</span></label>
+                                </div>
+                                <div class="input-group">
+                                    <label for="final-status">Trạng thái cuối cùng:</label>
+                                    <select id="final-status" required>
+                                        <option value="pending">Chưa Quyết định</option>
+                                        <option value="pass">ĐẠT (PASS)</option>
+                                        <option value="fail">KHÔNG ĐẠT (FAIL)</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="button-save">
+                                    <i class="fas fa-save"></i> Lưu & Hoàn tất Đánh giá
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="info-document-panel">
+                        
+                        <section class="card candidate-profile-summary">
+                            <h3>Thông tin Ứng viên</h3>
+                            <p><i class="fas fa-id-badge"></i> Mã hồ sơ: CCRPMS-A00102</p>
+                            <p><i class="fas fa-envelope"></i> Email: nguyenvana@email.com</p>
+                            <p><i class="fas fa-birthday-cake"></i> Ngày sinh: 01/01/2000</p>
+                            <p><i class="fas fa-ruler-vertical"></i> Chiều cao/Cân nặng: 178cm / 70kg</p>
+                        </section>
+                        
+                        <section class="card required-documents">
+                            <h3>Tài liệu Cần Xem xét</h3>
+                            <div class="doc-list">
+                                <a href="#" class="doc-item status-valid">
+                                    <i class="fas fa-file-pdf"></i> Sơ yếu lý lịch (CV)
+                                </a>
+                                <a href="#" class="doc-item status-valid">
+                                    <i class="fas fa-graduation-cap"></i> Bằng tốt nghiệp ĐH
+                                </a>
+                                <a href="#" class="doc-item status-valid">
+                                    <i class="fas fa-image"></i> Ảnh Chân dung (4x6)
+                                </a>
+                                <div class="doc-item status-invalid">
+                                    <i class="fas fa-times-circle"></i> Bằng ngoại ngữ (Thiếu)
+                                </div>
+                            </div>
+                        </section>
+                        
+                        <section class="card historical-results">
+                            <h3>Lịch sử Nộp/Thi</h3>
+                            <p class="history-item"><i class="fas fa-history"></i> Đã từng ứng tuyển Đợt 4/2025: **FAIL** (English)</p>
+                            <p class="history-item"><i class="fas fa-clipboard-list"></i> Tổng số đơn đã duyệt: <strong>3/5</strong></p>
+                        </section>
+
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+<script>
+    // Logic để tính tổng điểm tự động
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('scoring-form');
+        const totalScoreElement = form.querySelector('.total-score');
+        
+        const updateScore = () => {
+            let total = 0;
+            let count = 0;
+            form.querySelectorAll('input[type="number"]').forEach(input => {
+                const value = parseInt(input.value) || 0;
+                const max = parseInt(input.getAttribute('max'));
+                if (value >= 0 && value <= max) {
+                    total += value;
+                    count++;
+                }
+            });
+            totalScoreElement.textContent = `${total}/100`;
+        };
+
+        form.querySelectorAll('input[type="number"]').forEach(input => {
+            input.addEventListener('input', updateScore);
+        });
+
+        // Tính điểm ban đầu (nếu có)
+        updateScore();
+    });
+</script>
+</body>
+</html>

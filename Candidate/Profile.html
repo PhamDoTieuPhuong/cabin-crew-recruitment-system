@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ sơ của tôi | CCRPMS</title>
+    <link rel="stylesheet" href="dashboard.css"> 
+    <link rel="stylesheet" href="Profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-plane-up"></i>
+                <span>CCRPMS</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-house"></i>
+                    <span>Trang chủ</span>
+                </a>
+                <a href="Profile.html" class="nav-item active">
+                    <i class="fas fa-file-lines"></i>
+                    <span>Hồ sơ của tôi</span>
+                </a>
+                <a href="Campaigns.html" class="nav-item">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Các đợt Tuyển dụng</span>
+                </a>
+                <a href="PromotionExam.html" class="nav-item">
+                    <i class="fas fa-award"></i>
+                    <span>Thi Thăng hạng</span>
+                </a>
+                <a href="ResultHistory.html" class="nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Kết quả</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="nav-item">
+                    <i class="fas fa-right-from-bracket"></i>
+                    <span>Đăng xuất</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="top-navbar">
+                <h1>Hồ sơ cá nhân & Tài liệu</h1>
+                <div class="user-menu">
+                    <a href="Notifications.html" class="icon-button" aria-label="Thông báo">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </a>
+                    <a href="Profile.html" class="user-profile-link">
+                        <div class="user-profile">
+                            <span id="user-display-name">Phạm Đỗ Tiểu Phương</span>
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                    </a>
+                </div>
+            </header>
+
+            <div class="profile-container">
+                <form class="profile-form">
+                    
+                    <section class="info-section card">
+                        <h2><i class="fas fa-user"></i> Thông tin Cơ bản</h2>
+                        
+                        <div class="form-row">
+                            <div class="input-group half-width">
+                                <label for="fullname">Họ và Tên</label>
+                                <input type="text" id="fullname" value="Phạm Đỗ Tiểu Phương" required>
+                            </div>
+                            <div class="input-group half-width">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" value="phuong@ccrpms.com" disabled>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="input-group half-width">
+                                <label for="phone">Số điện thoại</label>
+                                <input type="tel" id="phone" value="098xxxx777">
+                            </div>
+                            <div class="input-group half-width">
+                                <label for="dob">Ngày sinh</label>
+                                <input type="date" id="dob" value="2000-01-01">
+                            </div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="address">Địa chỉ hiện tại</label>
+                            <textarea id="address" rows="2">Số 123, Đường ABC, TP. Hồ Chí Minh</textarea>
+                        </div>
+                    </section>
+
+                    <section class="info-section card">
+                        <h2><i class="fas fa-ruler-vertical"></i> Tiêu chuẩn Cơ thể</h2>
+                        
+                         <div class="form-row">
+                            <div class="input-group half-width">
+                                <label for="height">Chiều cao (cm)</label>
+                                <input type="number" id="height" value="165" required>
+                            </div>
+                            <div class="input-group half-width">
+                                <label for="weight">Cân nặng (kg)</label>
+                                <input type="number" id="weight" value="50" required>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="info-section card">
+                        <h2><i class="fas fa-folder-open"></i> Tài liệu Đính kèm (Bắt buộc)</h2>
+                        <div class="document-upload-list">
+                             <div class="upload-item status-valid">
+                                <label>Sơ yếu lý lịch (CV)</label>
+                                <span class="file-name"><i class="fas fa-file-pdf"></i> cv_phuong.pdf</span>
+                                <a href="#" class="button-update">Cập nhật</a>
+                            </div>
+                            <div class="upload-item status-valid">
+                                <label>Bằng tốt nghiệp (ĐH)</label>
+                                <span class="file-name"><i class="fas fa-file-image"></i> bang_tot_nghiep.jpg</span>
+                                <a href="#" class="button-update">Cập nhật</a>
+                            </div>
+                            <div class="upload-item status-invalid">
+                                <label>Bằng ngoại ngữ</label>
+                                <span class="file-name"><i class="fas fa-times-circle"></i> Chưa có file</span>
+                                <a href="#" class="button-upload">Tải lên</a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="form-actions">
+                         <button type="submit" class="button-primary">
+                            <i class="fas fa-save"></i> Lưu Thay Đổi Hồ sơ
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Logic hiển thị tên từ localStorage
+        const userFullName = localStorage.getItem('userFullName') || 'Ứng viên'; 
+        const displayNameElement = document.getElementById('user-display-name');
+        if (displayNameElement) {
+            displayNameElement.textContent = userFullName;
+        }
+    });
+</script>
+</body>
+</html>

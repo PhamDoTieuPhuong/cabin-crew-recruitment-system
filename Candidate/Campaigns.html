@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Các đợt Tuyển dụng | CCRPMS</title>
+    <link rel="stylesheet" href="dashboard.css"> 
+    <link rel="stylesheet" href="Campaigns.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-plane-up"></i>
+                <span>CCRPMS</span>
+            </div>
+            
+    <nav class="sidebar-nav">
+    <a href="dashboard.html" class="nav-item">
+        <i class="fas fa-house"></i>
+        <span>Trang chủ</span>
+    </a>
+    <a href="Application.html" class="nav-item">
+        <i class="fas fa-file-lines"></i>
+        <span>Hồ sơ của tôi</span>
+    </a>
+    <a href="Campaigns.html" class="nav-item">
+        <i class="fas fa-briefcase"></i>
+        <span>Các đợt Tuyển dụng</span>
+    </a>
+    <a href="PromotionExam.html" class="nav-item">
+        <i class="fas fa-award"></i>
+        <span>Thi Thăng hạng</span>
+    </a>
+    <a href="ResultHistory.html" class="nav-item">
+        <i class="fas fa-chart-bar"></i>
+        <span>Kết quả</span>
+    </a>
+</nav>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="nav-item">
+                    <i class="fas fa-right-from-bracket"></i>
+                    <span>Đăng xuất</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="top-navbar">
+                <h1>Các Đợt Tuyển dụng & Thăng cấp</h1>
+                <div class="user-menu">
+                    <a href="Notifications.html" class="icon-button" aria-label="Thông báo">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </a>
+                    <div class="user-profile">
+                        <span id="user-display-name">Phạm Đỗ Tiểu Phương</span>
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                </div>
+            </header>
+
+            <div class="campaign-container">
+
+                <div class="filter-bar">
+                    <div class="filter-group">
+                        <label for="campaign-type-filter">Loại Chiến dịch:</label>
+                        <select id="campaign-type-filter">
+                            <option value="all">Tất cả</option>
+                            <option value="recruitment">Tuyển dụng</option>
+                            <option value="promotion">Thăng cấp</option>
+                        </select>
+                    </div>
+                    <div class="search-group">
+                         <input type="text" placeholder="Tìm theo tên vị trí...">
+                        <button class="search-button">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="campaign-grid">
+                    
+                    <div class="campaign-card card type-recruitment status-open">
+                        <div class="card-header">
+                            <span class="campaign-type type-recruitment">Tuyển dụng</span>
+                            <span class="campaign-status status-open">ĐANG MỞ</span>
+                        </div>
+                        <h3>Tiếp viên Hàng không (Đợt 1/2026)</h3>
+                        <p class="description">Tìm kiếm các ứng viên mới có đam mê bay lượn và dịch vụ khách hàng xuất sắc.</p>
+                        
+                        <div class="details">
+                            <p><i class="fas fa-calendar-alt"></i> Hạn chót: <strong>30/11/2025</strong></p>
+                            <p><i class="fas fa-map-marker-alt"></i> Địa điểm PV: Học viện Hàng không</p>
+                        </div>
+                        
+                        <div class="card-actions">
+                            <a href="Application.html?campaignId=1" class="button-primary">
+                                Nộp hồ sơ ngay <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="campaign-card card type-promotion status-upcoming">
+                        <div class="card-header">
+                            <span class="campaign-type type-promotion">Thăng cấp</span>
+                            <span class="campaign-status status-upcoming">SẮP MỞ</span>
+                        </div>
+                        <h3>Thi Thăng cấp T.V. Trưởng (Kỳ 2/2025)</h3>
+                        <p class="description">Dành cho tiếp viên có ít nhất 3 năm kinh nghiệm, thi kiến thức chuyên môn và Anh văn.</p>
+                        
+                        <div class="details">
+                            <p><i class="fas fa-calendar-alt"></i> Mở đơn: <strong>01/12/2025</strong></p>
+                            <p><i class="fas fa-user-tie"></i> Yêu cầu: 3 năm kinh nghiệm</p>
+                        </div>
+                        
+                        <div class="card-actions">
+                            <button class="button-disabled">
+                                Sẽ mở vào 01/12/2025
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="campaign-card card type-recruitment status-closed">
+                        <div class="card-header">
+                            <span class="campaign-type type-recruitment">Tuyển dụng</span>
+                            <span class="campaign-status status-closed">ĐÃ ĐÓNG</span>
+                        </div>
+                        <h3>Tuyển dụng Tiếp viên (Đợt 4/2025)</h3>
+                        <p class="description">Chiến dịch đã kết thúc nhận hồ sơ và đang trong quá trình đánh giá cuối cùng.</p>
+                        
+                        <div class="details">
+                            <p><i class="fas fa-calendar-alt"></i> Ngày đóng: <strong>15/10/2025</strong></p>
+                            <p><i class="fas fa-chart-bar"></i> Kết quả: Sắp có</p>
+                        </div>
+                        
+                        <div class="card-actions">
+                            <a href="#" class="button-secondary">
+                                Xem chi tiết & Kết quả
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+<script>
+    // Logic hiển thị tên từ localStorage (giả định đã được sửa và lưu chính xác)
+    document.addEventListener("DOMContentLoaded", () => {
+        const userFullName = localStorage.getItem('userFullName'); 
+        const displayNameElement = document.getElementById('user-display-name');
+        
+        if (userFullName) {
+            displayNameElement.textContent = userFullName;
+        } else {
+             displayNameElement.textContent = "Ứng viên"; 
+        }
+    });
+</script>
+</body>
+</html>

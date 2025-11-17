@@ -1,0 +1,185 @@
+:root {
+    /* Màu sắc chung (đồng bộ với các file UI khác) */
+    --primary-color: #0d47a1; 
+    --primary-light: #1976d2;
+    --background-color: #f7f9fc;
+    --sidebar-bg: #ffffff;
+    --card-bg: #ffffff;
+    --text-color: #212529;
+    --text-light: #6C757D;
+    --border-color: #e9ecef;
+    --shadow: 0 4px 25px rgba(0, 0, 0, 0.05);
+
+    /* Màu sắc trạng thái thông báo */
+    --status-success: #198754; 
+    --status-warning: #ffc107;
+    --status-danger: #dc3545;
+    --status-info: #0dcaf0;
+    
+    --bg-unread: #f7f9fe; /* Nền nhẹ cho thông báo chưa đọc */
+}
+
+/* RESET CƠ BẢN VÀ BỐ CỤC CHUNG */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+/* Kế thừa các style Layout chính (app-layout, sidebar, main-content, top-navbar) từ dashboard.css */
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+/* NỘI DUNG TRANG THÔNG BÁO */
+.notification-container {
+    padding: 2.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Thanh Hành động (Filter/Actions) */
+.notification-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+}
+
+.button-secondary {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background-color 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+.button-secondary:hover {
+    background-color: var(--background-color);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+.button-secondary.active {
+    background-color: var(--primary-light);
+    color: white;
+    border-color: var(--primary-light);
+}
+
+/* Danh sách Thông báo */
+.notification-list {
+    padding: 0; /* Xóa padding card để các item thông báo sát nhau */
+}
+
+.notification-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.2s;
+}
+.notification-item:last-child {
+    border-bottom: none;
+}
+.notification-item:hover {
+    background-color: #fcfcfc;
+    cursor: pointer;
+}
+
+/* Biểu tượng (Icon) */
+.icon-wrapper {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    margin-right: 1rem;
+    opacity: 0.9;
+}
+
+/* Màu Biểu tượng dựa trên loại thông báo */
+.status-success .icon-wrapper { background-color: rgba(25, 135, 84, 0.1); color: var(--status-success); }
+.status-warning .icon-wrapper { background-color: rgba(255, 193, 7, 0.1); color: var(--status-warning); }
+.status-danger .icon-wrapper { background-color: rgba(220, 53, 69, 0.1); color: var(--status-danger); }
+.status-info .icon-wrapper { background-color: rgba(13, 202, 240, 0.1); color: var(--status-info); }
+
+
+/* Nội dung Thông báo */
+.notification-content {
+    flex-grow: 1;
+}
+.title {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+}
+.title strong {
+    color: var(--primary-color);
+}
+.detail {
+    font-size: 0.95rem;
+    color: var(--text-color);
+    margin-bottom: 0.5rem;
+}
+.time {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+.time i {
+    margin-right: 0.2rem;
+}
+
+/* Thông báo Chưa đọc */
+.notification-item.unread {
+    background-color: var(--bg-unread);
+    border-left: 5px solid var(--primary-light);
+}
+.notification-item.unread .title {
+    color: var(--primary-color);
+}
+
+.action-link {
+    display: inline-block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary-light);
+    text-decoration: none;
+    margin-top: 0.25rem;
+}
+.action-link:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    /* Dùng lại logic responsive của sidebar và top-navbar từ dashboard.css */
+    .notification-container {
+        padding: 1.5rem;
+    }
+    .notification-item {
+        padding: 1rem;
+    }
+    .notification-actions {
+        flex-wrap: wrap;
+    }
+    .button-secondary {
+        flex-grow: 1;
+    }
+}

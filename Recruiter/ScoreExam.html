@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chấm điểm Thi | CCRPMS</title>
+    <link rel="stylesheet" href="Dashboard.css"> 
+    <link rel="stylesheet" href="ScoreExam.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-plane-up"></i>
+                <span>CCRPMS</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="Dashboard.html" class="nav-item">
+                    <i class="fas fa-house"></i>
+                    <span>Trang chủ</span>
+                </a>
+                <a href="Review.html" class="nav-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Duyệt hồ sơ</span>
+                </a>
+                <a href="ScoreExam.html" class="nav-item active">
+                    <i class="fas fa-pencil-alt"></i>
+                    <span>Chấm điểm thi</span>
+                </a>
+                <a href="Reports.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Thống kê</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Đăng xuất</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="top-navbar">
+                <h1>Chấm điểm Thi Tuyển dụng/Thăng hạng</h1>
+                <div class="user-menu">
+                    <a href="Notifications.html" class="icon-button" aria-label="Thông báo">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">5</span>
+                    </a>
+                    <a href="Profiles.html" class="user-profile-link">
+                        <div class="user-profile">
+                            <span id="user-display-name">Giám khảo A</span>
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                    </a>
+                </div>
+            </header>
+
+            <div class="exam-score-container">
+                
+                <h2>Bảng Điểm Thi (Đầu vào & Thăng hạng)</h2>
+
+                <div class="filter-bar">
+                    <div class="filter-group">
+                        <label for="campaign-select">Chọn Chiến dịch:</label>
+                        <select id="campaign-select">
+                            <option>Tiếp viên Hàng không (Đợt 1/2026)</option>
+                            <option>Thăng hạng Tiếp viên Cao cấp</option>
+                            <option>Tuyển dụng Phi công (2025)</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="exam-type-select">Chọn Loại Bài thi:</label>
+                        <select id="exam-type-select">
+                            <option>Bài thi Tiếng Anh</option>
+                            <option>Bài thi Kiến thức chung</option>
+                            <option>Bài thi Toán</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="search-input">Tìm kiếm Ứng viên:</label>
+                        <input type="text" id="search-input" placeholder="Nhập tên hoặc mã hồ sơ">
+                    </div>
+                    <button class="button-filter">
+                        <i class="fas fa-filter"></i> Lọc kết quả
+                    </button>
+                </div>
+                
+                <div class="score-table-wrapper">
+                    <table class="score-table">
+                        <thead>
+                            <tr>
+                                <th>Mã HS</th>
+                                <th>Ứng viên</th>
+                                <th>Ngày thi</th>
+                                <th>Điểm Bài thi (Thang 100)</th>
+                                <th>Tổng điểm TB</th>
+                                <th>Trạng thái</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>CCRPMS-A00102</td>
+                                <td>Nguyễn Văn A</td>
+                                <td>18/11/2025</td>
+                                <td><input type="number" class="score-input" min="0" max="100" placeholder="0-100"></td>
+                                <td><span style="color: var(--text-light);">N/A</span></td>
+                                <td><span class="status-pending">Chưa chấm</span></td>
+                                <td><button class="action-button">Lưu điểm</button></td>
+                            </tr>
+                            <tr>
+                                <td>CCRPMS-A00103</td>
+                                <td>Trần Thị B</td>
+                                <td>18/11/2025</td>
+                                <td><input type="number" class="score-input" value="85" min="0" max="100"></td>
+                                <td>85.0</td>
+                                <td><span class="status-completed">Đã chấm</span></td>
+                                <td><button class="action-button">Duyệt/Sửa</button></td>
+                            </tr>
+                            <tr>
+                                <td>CCRPMS-A00104</td>
+                                <td>Lê Hoàng C</td>
+                                <td>17/11/2025</td>
+                                <td><input type="number" class="score-input" value="55" min="0" max="100" style="border-color: var(--color-fail);"></td>
+                                <td>55.0</td>
+                                <td><span class="status-approved" style="background-color: rgba(220, 53, 69, 0.1); color: var(--color-fail);">KHÔNG ĐẠT</span></td>
+                                <td><button class="action-button">Xem chi tiết</button></td>
+                            </tr>
+                            <tr>
+                                <td>CCRPMS-A00105</td>
+                                <td>Phạm Ngọc D</td>
+                                <td>17/11/2025</td>
+                                <td><input type="number" class="score-input" value="92" min="0" max="100" style="border-color: var(--color-valid);"></td>
+                                <td>92.0</td>
+                                <td><span class="status-approved" style="background-color: rgba(40, 167, 69, 0.1); color: var(--color-valid);">ĐẠT</span></td>
+                                <td><button class="action-button">Xem chi tiết</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="bulk-action-bar">
+                    <button class="button-bulk-save">
+                        <i class="fas fa-check-double"></i> Lưu & Duyệt tất cả điểm đã nhập
+                    </button>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>
