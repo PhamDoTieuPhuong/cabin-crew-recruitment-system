@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Giám Khảo, Lịch Hẹn & Phỏng vấn | CCRPMS</title>
+    <link rel="stylesheet" href="Recruiter_Base.css"> 
+    <link rel="stylesheet" href="Admin_Dashboard.css">
+    <link rel="stylesheet" href="Admin_ManageSchedule.css"> 
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-plane-up"></i>
+                <span>CCRPMS</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="Admin_Dashboard.html" class="nav-item">
+                    <i class="fas fa-house"></i>
+                    <span>Trang chủ</span>
+                </a>
+                <a href="Admin_CandidateManagement.html" class="nav-item"> 
+                    <i class="fas fa-calendar-plus"></i>
+                    <span>Tạo chiến dịch Tuyển mới</span>
+                </a>
+                <a href="Admin_ManageSchedule.html" class="nav-item active">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Cấp tài khoản Giám Khảo</span>
+                </a>
+                <a href="Admin_Reports.html" class="nav-item">
+                    <i class="fas fa-file-contract"></i>
+                    <span>Quản lý Mẫu đánh giá</span>
+                </a>
+                <a href="Admin_UserManagement.html" class="nav-item">
+                    <i class="fas fa-users-gear"></i>
+                    <span>Quản lý Tài khoản</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Đăng xuất</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="top-navbar">
+                <h1>Quản lý Giám Khảo, Lịch Hẹn & Phỏng vấn</h1>
+                <div class="user-menu">
+                    <a href="Admin_Notifications.html" class="icon-button" aria-label="Thông báo">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">12</span>
+                    </a>
+                    <a href="Admin_Profile.html" class="user-profile-link">
+                        <div class="user-profile">
+                            <span id="user-display-name">Quản trị viên</span>
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                    </a>
+                </div>
+            </header>
+
+            <div class="page-container">
+                
+                <section class="reviewer-header-tools">
+                    <button class="btn btn-primary create-reviewer-btn">
+                        <i class="fas fa-user-plus"></i> Cấp Tài khoản Giám Khảo
+                    </button>
+                    <div class="search-filter-group">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Tìm kiếm theo tên, email...">
+                        </div>
+                        <select class="filter-status">
+                            <option value="">Lọc theo Trạng thái</option>
+                            <option value="active">Đang hoạt động</option>
+                            <option value="inactive">Đã khóa</option>
+                        </select>
+                    </div>
+                </section>
+                
+                <section class="reviewer-list-section card">
+                    <h2>Danh sách Giám Khảo Nội bộ</h2>
+                    
+                    <table class="data-table reviewer-table">
+                        <thead>
+                            <tr>
+                                <th>Tên Giám Khảo</th>
+                                <th>Email/Tài khoản</th>
+                                <th>Vai trò/Phòng ban</th>
+                                <th>Lần đăng nhập cuối</th>
+                                <th>Trạng thái</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="reviewer-row active">
+                                <td data-label="Tên">Nguyễn Văn A</td>
+                                <td data-label="Email">nva@company.com</td>
+                                <td data-label="Phòng ban">Trưởng phòng Nhân sự</td>
+                                <td data-label="Cuối">10:30, Hôm nay</td>
+                                <td data-label="Trạng thái"><span class="status-tag active">Hoạt động</span></td>
+                                <td data-label="Hành động" class="actions">
+                                    <button class="btn btn-sm btn-action edit" title="Chỉnh sửa"><i class="fas fa-edit"></i></button>
+                                    <button class="btn btn-sm btn-action lock" title="Khóa/Mở khóa"><i class="fas fa-lock"></i></button>
+                                </td>
+                            </tr>
+                            <tr class="reviewer-row inactive">
+                                <td data-label="Tên">Lê Thị B</td>
+                                <td data-label="Email">ltb@company.com</td>
+                                <td data-label="Phòng ban">Quản lý Tuyển dụng</td>
+                                <td data-label="Cuối">2 ngày trước</td>
+                                <td data-label="Trạng thái"><span class="status-tag closed">Đã khóa</span></td>
+                                <td data-label="Hành động" class="actions">
+                                    <button class="btn btn-sm btn-action edit" title="Chỉnh sửa"><i class="fas fa-edit"></i></button>
+                                    <button class="btn btn-sm btn-action unlock" title="Khóa/Mở khóa"><i class="fas fa-lock-open"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="pagination-footer">
+                        <span>Hiển thị 1 đến 10 trong tổng số 18 tài khoản</span>
+                        <div class="pagination-controls">
+                            <button class="btn btn-secondary" disabled>Trước</button>
+                            <button class="btn btn-primary">1</button>
+                            <button class="btn btn-secondary">2</button>
+                            <button class="btn btn-secondary">Sau</button>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="card schedule-management-section">
+                    <h2><i class="fas fa-calendar-alt"></i> Quản lý Lịch Hẹn & Phỏng vấn</h2>
+                    <p class="text-light">Phần này sẽ hiển thị lịch trình phỏng vấn theo chiến dịch. (Ví dụ: Calendar View hoặc Danh sách các cuộc hẹn).</p>
+                    <div class="schedule-placeholder" style="min-height: 250px; background-color: #f8f9fa; border-radius: 8px; padding: 1.5rem; border: 1px dashed var(--border-color); margin-top: 1rem;">
+                        <p class="text-light">Chức năng Lịch (Calendar View) sẽ được tích hợp tại đây.</p>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="createReviewerModal">
+        <div class="modal-content">
+            
+            <div class="modal-header">
+                <h3><i class="fas fa-user-plus"></i> Cấp Tài khoản Giám Khảo</h3>
+                <button class="modal-close-btn" id="closeReviewerModalBtn"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <form class="modal-body" id="createReviewerForm">
+                
+                <div class="form-group">
+                    <label for="reviewerFullName">Họ và Tên (*)</label>
+                    <input type="text" id="reviewerFullName" placeholder="Nhập họ tên đầy đủ" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="reviewerEmail">Email Công việc (*)</label>
+                    <input type="email" id="reviewerEmail" placeholder="Nhập email nội bộ" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="reviewerDepartment">Phòng ban/Chức danh</label>
+                    <input type="text" id="reviewerDepartment" placeholder="Ví dụ: Trưởng phòng Tuyển dụng">
+                </div>
+                
+                <div class="form-group">
+                    <label for="reviewerPassword">Mật khẩu Khởi tạo (*)</label>
+                    <input type="password" id="reviewerPassword" placeholder="Đặt mật khẩu tạm thời" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reviewerRoleAccess">Phạm vi truy cập/Vai trò</label>
+                    <select id="reviewerRoleAccess">
+                        <option value="basic">Giám Khảo Cơ bản (Chỉ xem hồ sơ/đánh giá)</option>
+                        <option value="manager">Quản lý Tuyển dụng (Thêm tính năng báo cáo)</option>
+                    </select>
+                </div>
+                
+            </form>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelReviewerBtn">Hủy</button>
+                <button type="submit" class="btn btn-primary" form="createReviewerForm">
+                    <i class="fas fa-check-circle"></i> Cấp Tài khoản
+                </button>
+            </div>
+            
+        </div>
+    </div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Lấy tên người dùng
+        const displayNameElement = document.getElementById('user-display-name');
+        displayNameElement.textContent = localStorage.getItem('userFullName') || "Quản trị viên";
+        
+        // --- Script xử lý Modal Cấp tài khoản (Đã xóa xử lý Tabs) ---
+        const reviewerModal = document.getElementById('createReviewerModal');
+        const openReviewerBtn = document.querySelector('.create-reviewer-btn');
+        const closeReviewerBtn = document.getElementById('closeReviewerModalBtn');
+        const cancelReviewerBtn = document.getElementById('cancelReviewerBtn');
+
+        function toggleReviewerModal() {
+            reviewerModal.classList.toggle('show');
+        }
+
+        if (openReviewerBtn) openReviewerBtn.addEventListener('click', toggleReviewerModal);
+        if (closeReviewerBtn) closeReviewerBtn.addEventListener('click', toggleReviewerModal);
+        if (cancelReviewerBtn) cancelReviewerBtn.addEventListener('click', toggleReviewerModal);
+
+        if (reviewerModal) {
+            reviewerModal.addEventListener('click', (e) => {
+                if (e.target === reviewerModal) {
+                    toggleReviewerModal();
+                }
+            });
+        }
+    });
+</script>
+</body>
+</html>

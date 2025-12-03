@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tổng quan Hệ thống | CCRPMS</title>
+    <link rel="stylesheet" href="Recruiter_Base.css"> 
+    <link rel="stylesheet" href="Admin_Dashboard.css">
+    <link rel="stylesheet" href="Recruiter_StatCards.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-plane-up"></i>
+                <span>CCRPMS</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="Admin_Dashboard.html" class="nav-item active">
+                    <i class="fas fa-house"></i>
+                    <span>Trang chủ</span>
+                </a>
+                <a href="Admin_CandidateManagement.html" class="nav-item">
+                    <i class="fas fa-calendar-plus"></i>
+                    <span>Tạo chiến dịch Tuyển mới</span>
+                </a>
+                <a href="Admin_ManageSchedule.html" class="nav-item">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Cấp tài khoản Giám Khảo</span>
+                </a>
+                <a href="Admin_Reports.html" class="nav-item">
+                    <i class="fas fa-file-contract"></i>
+                    <span>Quản lý Mẫu đánh giá</span>
+                </a>
+                <a href="Admin_UserManagement.html" class="nav-item">
+                    <i class="fas fa-users-gear"></i>
+                    <span>Quản lý Tài khoản</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Đăng xuất</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="top-navbar">
+                <h1>Tổng quan Hệ thống</h1>
+                <div class="user-menu">
+                    <a href="Admin_Notifications.html" class="icon-button" aria-label="Thông báo">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">12</span>
+                    </a>
+                    <a href="Admin_Profile.html" class="user-profile-link">
+                        <div class="user-profile">
+                            <span id="user-display-name">Quản trị viên</span>
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                    </a>
+                </div>
+            </header>
+
+            <div class="dashboard-container">
+
+                <div class="stat-cards-grid">
+                    <div class="stat-card total-applications card">
+                        <i class="fas fa-plane-departure"></i>
+                        <p class="stat-label">Tổng Hồ sơ (Năm nay)</p>
+                        <h2 class="stat-value primary">1,250</h2>
+                    </div>
+                    <div class="stat-card active-campaigns card">
+                        <i class="fas fa-briefcase"></i>
+                        <p class="stat-label">Chiến dịch Đang mở</p>
+                        <h2 class="stat-value warning">04</h2>
+                    </div>
+                    <div class="stat-card pending-reviews card">
+                        <i class="fas fa-hourglass-half"></i>
+                        <p class="stat-label">Hồ sơ Cần Duyệt (Tổng)</p>
+                        <h2 class="stat-value warning">150</h2>
+                    </div>
+                    <div class="stat-card total-users card">
+                        <i class="fas fa-users-gear"></i>
+                        <p class="stat-label">Tài khoản Nội bộ</p>
+                        <h2 class="stat-value success">18</h2>
+                    </div>
+                </div>
+
+
+                    <div class="right-widgets-wrapper"> 
+                         <section class="audit-log card">
+                            <h2><i class="fas fa-history"></i> Nhật ký Hệ thống Gần đây</h2>
+                            <ul class="log-list">
+                                <li>[10:00] Admin A đã tạo chiến dịch **TVHK Đợt 2/2026**.</li>
+                                <li>[09:30] Giám khảo B đã phê duyệt 15 hồ sơ.</li>
+                                <li>[08:45] Hệ thống tự động khóa tài khoản `CV100`.</li>
+                                <li>[08:00] Admin A đã cập nhật vai trò của `userX` thành Giám khảo.</li>
+                            </ul>
+                            <a href="Admin_AuditLog.html" class="view-all-link">Xem Nhật ký chi tiết</a>
+                        </section>
+                    </div>
+
+
+                <section class="card quick-actions-widget">
+                    <h2>Hành động nhanh</h2>
+                    <nav class="quick-links">
+                        <a href="Admin_CandidateManagement.html" class="quick-link">
+                            <i class="fas fa-users"></i>
+                            <span>Duyệt Hồ sơ</span>
+                        </a>
+                        <a href="Admin_ManageSchedule.html" class="quick-link">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Quản lý Lịch hẹn</span>
+                        </a>
+                        <a href="Admin_Reports.html" class="quick-link">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Xem Báo cáo</span>
+                        </a>
+                    </nav>
+                </section>
+                
+            </div>
+        </main>
+    </div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Giả lập tên cho vai trò Quản trị viên
+        const displayNameElement = document.getElementById('user-display-name');
+        displayNameElement.textContent = localStorage.getItem('userFullName') || "Quản trị viên";
+    });
+</script>
+</body>
+</html>

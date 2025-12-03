@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Chiến dịch | CCRPMS</title>
+    <link rel="stylesheet" href="Recruiter_Base.css"> 
+    <link rel="stylesheet" href="Admin_Dashboard.css">
+    <link rel="stylesheet" href="Admin_Campaign.css"> 
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-plane-up"></i>
+                <span>CCRPMS</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="Admin_Dashboard.html" class="nav-item">
+                    <i class="fas fa-house"></i>
+                    <span>Trang chủ</span>
+                </a>
+                <a href="Admin_CandidateManagement.html" class="nav-item active"> 
+                    <i class="fas fa-calendar-plus"></i>
+                    <span>Tạo chiến dịch Tuyển mới</span>
+                </a>
+                <a href="Admin_ManageSchedule.html" class="nav-item">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Cấp tài khoản Giám Khảo</span>
+                </a>
+                <a href="Admin_Reports.html" class="nav-item">
+                    <i class="fas fa-file-contract"></i>
+                    <span>Quản lý Mẫu đánh giá</span>
+                </a>
+                <a href="Admin_UserManagement.html" class="nav-item">
+                    <i class="fas fa-users-gear"></i>
+                    <span>Quản lý Tài khoản</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Đăng xuất</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="top-navbar">
+                <h1>Quản lý Chiến dịch & Hồ sơ Ứng viên</h1>
+                <div class="user-menu">
+                    <a href="Admin_Notifications.html" class="icon-button" aria-label="Thông báo">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">12</span>
+                    </a>
+                    <a href="Admin_Profile.html" class="user-profile-link">
+                        <div class="user-profile">
+                            <span id="user-display-name">Quản trị viên</span>
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                    </a>
+                </div>
+            </header>
+
+            <div class="page-container">
+                
+                <section class="campaign-header-tools">
+                    <button class="btn btn-primary create-campaign-btn">
+                        <i class="fas fa-plus"></i> Tạo Chiến dịch Mới
+                    </button>
+                    <div class="search-filter-group">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Tìm kiếm theo tên chiến dịch...">
+                        </div>
+                        <select class="filter-status">
+                            <option value="">Lọc theo Trạng thái</option>
+                            <option value="active">Đang mở</option>
+                            <option value="pending">Sắp diễn ra</option>
+                            <option value="closed">Đã đóng</option>
+                        </select>
+                    </div>
+                </section>
+                
+                
+                <section class="campaign-list-section card">
+                    <h2>Danh sách Chiến dịch</h2>
+                    
+                    <table class="data-table campaign-table">
+                        <thead>
+                            <tr>
+                                <th>Tên Chiến dịch</th>
+                                <th>Thời gian Tuyển</th>
+                                <th>Tổng HS</th>
+                                <th>HS Cần Duyệt</th>
+                                <th>Trạng thái</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="campaign-row active">
+                                <td data-label="Tên">TVHK Đợt 1/2026 (Khối Cabin)</td>
+                                <td data-label="Thời gian">10/01/2026 - 25/02/2026</td>
+                                <td data-label="Tổng HS">450</td>
+                                <td data-label="Cần Duyệt">50</td>
+                                <td data-label="Trạng thái"><span class="status-tag active">Đang mở</span></td>
+                                <td data-label="Hành động" class="actions">
+                                    <button class="btn btn-sm btn-action view-detail" title="Xem chi tiết"><i class="fas fa-eye"></i></button>
+                                    <button class="btn btn-sm btn-action edit" title="Chỉnh sửa"><i class="fas fa-edit"></i></button>
+                                </td>
+                            </tr>
+                            <tr class="campaign-row pending">
+                                <td data-label="Tên">Kỹ sư Bảo trì (Đợt 3)</td>
+                                <td data-label="Thời gian">01/03/2026 - 30/03/2026</td>
+                                <td data-label="Tổng HS">0</td>
+                                <td data-label="Cần Duyệt">0</td>
+                                <td data-label="Trạng thái"><span class="status-tag pending">Sắp diễn ra</span></td>
+                                <td data-label="Hành động" class="actions">
+                                    <button class="btn btn-sm btn-action view-detail" title="Xem chi tiết"><i class="fas fa-eye"></i></button>
+                                    <button class="btn btn-sm btn-action edit" title="Chỉnh sửa"><i class="fas fa-edit"></i></button>
+                                </td>
+                            </tr>
+                            <tr class="campaign-row closed">
+                                <td data-label="Tên">Học viên Phi công (2025)</td>
+                                <td data-label="Thời gian">01/06/2025 - 31/07/2025</td>
+                                <td data-label="Tổng HS">800</td>
+                                <td data-label="Cần Duyệt">0</td>
+                                <td data-label="Trạng thái"><span class="status-tag closed">Đã đóng</span></td>
+                                <td data-label="Hành động" class="actions">
+                                    <button class="btn btn-sm btn-action view-detail" title="Xem chi tiết"><i class="fas fa-eye"></i></button>
+                                    <button class="btn btn-sm btn-action delete" title="Xóa"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="pagination-footer">
+                        <div class="pagination-controls">
+                            <button class="btn btn-secondary" disabled>Trước</button>
+                            <button class="btn btn-primary">1</button>
+                            <button class="btn btn-secondary">2</button>
+                            <button class="btn btn-secondary">3</button>
+                            <button class="btn btn-secondary">Sau</button>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+<div class="modal-overlay" id="createCampaignModal">
+    <div class="modal-content">
+        
+        <div class="modal-header">
+            <h3><i class="fas fa-calendar-plus"></i> Tạo Chiến dịch Tuyển dụng Mới</h3>
+            <button class="modal-close-btn" id="closeModalBtn"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <form class="modal-body" id="createCampaignForm">
+            
+            <div class="form-group">
+                <label for="campaignName">Tên Chiến dịch Tuyển dụng (*)</label>
+                <input type="text" id="campaignName" placeholder="Ví dụ: TVHK Đợt 2/2026 (Khối Cabin)" required>
+            </div>
+
+            <div class="date-range-group">
+                <div class="form-group">
+                    <label for="startDate">Ngày Bắt đầu nhận hồ sơ (*)</label>
+                    <input type="date" id="startDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="endDate">Ngày Kết thúc nhận hồ sơ (*)</label>
+                    <input type="date" id="endDate" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="campaignDepartment">Bộ phận Tuyển dụng (*)</label>
+                <select id="campaignDepartment" required>
+                    <option value="" disabled selected>Chọn bộ phận</option>
+                    <option value="cabin">Tiếp viên Hàng không (Cabin)</option>
+                    <option value="pilot">Phi công</option>
+                    <option value="engineer">Kỹ sư Bảo trì</option>
+                    <option value="ground">Nhân viên Mặt đất</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="campaignDesc">Mô tả Tóm tắt Chiến dịch</label>
+                <textarea id="campaignDesc" rows="3" placeholder="Mô tả chi tiết về yêu cầu và mục tiêu của đợt tuyển dụng này."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="reviewerRole">Vai trò Giám khảo (Mẫu đánh giá)</label>
+                <select id="reviewerRole">
+                    <option value="default">Mẫu đánh giá Tiêu chuẩn</option>
+                    <option value="custom">Mẫu đánh giá Phi công</option>
+                </select>
+            </div>
+            
+        </form>
+
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" id="cancelCampaignBtn">Hủy</button>
+            <button type="submit" class="btn btn-primary" form="createCampaignForm">
+                <i class="fas fa-save"></i> Lưu Chiến dịch
+            </button>
+        </div>
+        
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Giả lập tên cho vai trò Quản trị viên
+        const displayNameElement = document.getElementById('user-display-name');
+        displayNameElement.textContent = localStorage.getItem('userFullName') || "Quản trị viên";
+        
+        // --- Script xử lý Modal ---
+        const modal = document.getElementById('createCampaignModal');
+        const openBtn = document.querySelector('.create-campaign-btn');
+        const closeBtn = document.getElementById('closeModalBtn');
+        const cancelBtn = document.getElementById('cancelCampaignBtn');
+
+        function toggleModal() {
+            modal.classList.toggle('show');
+        }
+
+        if (openBtn) openBtn.addEventListener('click', toggleModal);
+        if (closeBtn) closeBtn.addEventListener('click', toggleModal);
+        if (cancelBtn) cancelBtn.addEventListener('click', toggleModal);
+
+        // Đóng modal khi click ra ngoài (modal-overlay)
+        if (modal) {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    toggleModal();
+                }
+            });
+        }
+    });
+</script>
+</body>
+</html>

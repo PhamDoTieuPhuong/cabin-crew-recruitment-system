@@ -30,3 +30,4 @@ C:\Thực tập tốt nghiệp\CcrpmBackend\obj\Debug\net8.0\refint\CcrpmBackend
 C:\Thực tập tốt nghiệp\CcrpmBackend\obj\Debug\net8.0\CcrpmBackend.pdb
 C:\Thực tập tốt nghiệp\CcrpmBackend\obj\Debug\net8.0\CcrpmBackend.genruntimeconfig.cache
 C:\Thực tập tốt nghiệp\CcrpmBackend\obj\Debug\net8.0\ref\CcrpmBackend.dll
+C:\Thực tập tốt nghiệp\CcrpmBackend\obj\Debug\net8.0\CcrpmBackend.sourcelink.json

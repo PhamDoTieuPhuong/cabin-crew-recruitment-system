@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duyệt Hồ sơ | CCRPMS</title>
+    <link rel="stylesheet" href="Recruiter_Base.css"> 
+    <link rel="stylesheet" href="Recruiter_ReviewList.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+</head>
+<body>
+
+    <div class="app-layout">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-plane-up"></i>
+                <span>CCRPMS</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="Recruiter_Dashboard.html" class="nav-item">
+                    <i class="fas fa-house"></i>
+                    <span>Trang chủ</span>
+                </a>
+                <a href="Recruiter_ReviewList.html" class="nav-item active">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Duyệt hồ sơ</span>
+                </a>
+                <a href="Recruiter_ScoreExam.html" class="nav-item">
+                    <i class="fas fa-pencil-alt"></i>
+                    <span>Chấm điểm thi</span>
+                </a>
+                <a href="Recruiter_Reports.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Thống kê</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Đăng xuất</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="top-navbar">
+                <h1>Duyệt Hồ sơ Ứng viên</h1>
+                <div class="user-menu">
+                    <a href="Recruiter_Notifications.html" class="icon-button" aria-label="Thông báo">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">5</span>
+                    </a>
+                    <a href="Recruiter_Profile.html" class="user-profile-link">
+                        <div class="user-profile">
+                            <span id="user-display-name">Phạm Đỗ Tiểu Phương</span>
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                    </a>
+                </div>
+            </header>
+
+            <div class="review-container">
+
+                <div class="stat-cards-grid">
+                    <div class="stat-card total-applications card">
+                        <i class="fas fa-users-line"></i>
+                        <p class="stat-label">Tổng Hồ sơ Đợt này</p>
+                        <h2 class="stat-value">550</h2>
+                    </div>
+                    <div class="stat-card pending-review card">
+                        <i class="fas fa-hourglass-half"></i>
+                        <p class="stat-label">Cần Duyệt (Mới)</p>
+                        <h2 class="stat-value warning">32</h2>
+                    </div>
+                    <div class="stat-card approval-rate card">
+                        <i class="fas fa-user-check"></i>
+                        <p class="stat-label">Tỷ lệ Chuyển vòng</p>
+                        <h2 class="stat-value success">45%</h2>
+                    </div>
+                    <div class="stat-card interviews-scheduled card">
+                        <i class="fas fa-calendar-check"></i>
+                        <p class="stat-label">Lịch PV Sắp tới</p>
+                        <h2 class="stat-value primary">12</h2>
+                    </div>
+                </div>
+
+
+                <section class="filter-bar card">
+                    <div class="filter-group">
+                        <label for="campaign-select">Chiến dịch:</label>
+                        <select id="campaign-select">
+                            <option value="1">Tiếp viên Hàng không (Đợt 1/2026)</option>
+                            <option value="2">Thi Thăng cấp T.V. Trưởng (Kỳ 2/2025)</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                         <label for="status-select">Trạng thái:</label>
+                        <select id="status-select">
+                            <option value="pending">Cần Duyệt (32)</option>
+                            <option value="approved">Đã Duyệt</option>
+                            <option value="rejected">Đã Loại</option>
+                        </select>
+                    </div>
+                    <div class="search-group">
+                         <input type="text" placeholder="Tìm theo Tên hoặc Mã hồ sơ...">
+                        <button class="search-button">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </section>
+                
+                <div class="application-list">
+                    
+                    <div class="application-item card">
+                        <div class="app-header">
+                            <span class="app-id">CCRPMS-A00102</span>
+                            <span class="app-status status-pending">CHỜ DUYỆT</span>
+                        </div>
+                        <h3>Nguyễn Văn A</h3>
+                        <p class="app-info"><i class="fas fa-envelope"></i> anva@email.com</p>
+                        <p class="app-info"><i class="fas fa-phone"></i> 090xxxx999</p>
+                        <p class="app-note">Hồ sơ nộp ngày: 16/11/2025 | Tình trạng: Đủ giấy tờ</p>
+                        <div class="app-actions">
+                            <a href="Recruiter_ScoreInterview.html" class="button-review">
+                                <i class="fas fa-eye"></i> Xem & Đánh giá
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="application-item card">
+                         <div class="app-header">
+                            <span class="app-id">CCRPMS-A00101</span>
+                            <span class="app-status status-approved">ĐÃ DUYỆT</span>
+                        </div>
+                        <h3>Trần Thị B</h3>
+                        <p class="app-info"><i class="fas fa-envelope"></i> btt@email.com</p>
+                        <p class="app-info"><i class="fas fa-phone"></i> 091xxxx888</p>
+                        <p class="app-note">Đã duyệt bởi Giám khảo C | 17/11/2025</p>
+                        <div class="app-actions">
+                            <a href="#" class="button-detail">
+                                <i class="fas fa-chart-bar"></i> Xem Kết quả
+                            </a>
+                        </div>
+                    </div>
+                    
+                     <div class="application-item card">
+                         <div class="app-header">
+                            <span class="app-id">CCRPMS-A00098</span>
+                            <span class="app-status status-rejected">ĐÃ LOẠI</span>
+                        </div>
+                        <h3>Lê Văn C</h3>
+                        <p class="app-info"><i class="fas fa-envelope"></i> cvl@email.com</p>
+                        <p class="app-info"><i class="fas fa-phone"></i> 098xxxx777</p>
+                        <p class="app-note">Lý do: Thiếu Bằng tốt nghiệp | 15/11/2025</p>
+                        <div class="app-actions">
+                            <a href="#" class="button-detail">
+                                <i class="fas fa-history"></i> Lịch sử
+                            </a>
+                        </div>
+                    </div>
+                </div> 
+
+            </div>
+        </main>
+    </div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Giả lập tên cho vai trò Giám khảo
+        const displayNameElement = document.getElementById('user-display-name');
+        displayNameElement.textContent = localStorage.getItem('userFullName') || "Phạm Đỗ Tiểu Phương";
+    });
+</script>
+</body>
+</html>

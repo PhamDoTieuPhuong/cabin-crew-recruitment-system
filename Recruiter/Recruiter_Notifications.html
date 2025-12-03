@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông báo Giám khảo | CCRPMS</title>
+    
+    <link rel="stylesheet" href="Recruiter_Base.css">
+    <link rel="stylesheet" href="Recruiter_Notifications.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-plane-up"></i>
+                <span>CCRPMS</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="Recruiter_Dashboard.html" class="nav-item">
+                    <i class="fas fa-house"></i>
+                    <span>Trang chủ</span>
+                </a>
+                <a href="Recruiter_ReviewList.html" class="nav-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Duyệt hồ sơ</span>
+                </a>
+                <a href="Recruiter_ScoreExam.html" class="nav-item">
+                    <i class="fas fa-pencil-alt"></i>
+                    <span>Chấm điểm thi</span>
+                </a>
+                <a href="Recruiter_Reports.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Thống kê</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Đăng xuất</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="top-navbar">
+                <h1>Thông báo của tôi</h1>
+                <div class="user-menu">
+                    <a href="Recruiter_Notifications.html" class="icon-button active" aria-label="Thông báo">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">5</span>
+                    </a>
+                    <a href="Recruiter_Profile.html" class="user-profile-link">
+                        <div class="user-profile">
+                            <span id="user-display-name">Giám khảo A</span>
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                    </a>
+                </div>
+            </header>
+
+            <div class="notification-container">
+
+                <div class="notification-actions">
+                    <button class="button-secondary active">
+                        Tất cả (8)
+                    </button>
+                    <button class="button-secondary">
+                        Chưa đọc (5)
+                    </button>
+                    <button class="button-secondary">
+                        Đánh dấu đã đọc tất cả
+                    </button>
+                </div>
+                
+                <div class="notification-list card">
+
+                    <div class="notification-item unread status-pending">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-file-signature"></i>
+                        </div>
+                        <div class="notification-content">
+                            <p class="title">Hồ sơ **CẦN DUYỆT** mới</p>
+                            <p class="detail">Ứng viên Phạm Ngọc D đã nộp hồ sơ cho chiến dịch TVHK (Đợt 1/2026). Vui lòng kiểm tra hồ sơ.</p>
+                            <a href="Recruiter_ReviewList.html" class="action-link">Xem hồ sơ ngay</a>
+                            <span class="time"><i class="fas fa-clock"></i> 5 phút trước</span>
+                        </div>
+                    </div>
+
+                    <div class="notification-item unread status-score-ready">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <div class="notification-content">
+                            <p class="title">**ĐIỂM THI ĐÃ CÓ**</p>
+                            <p class="detail">Kết quả thi Tiếng Anh của 12 ứng viên đã sẵn sàng để Giám khảo chấm/duyệt điểm cuối cùng.</p>
+                            <a href="Recruiter_ScoreExam.html" class="action-link">Chấm điểm thi</a>
+                            <span class="time"><i class="fas fa-clock"></i> 2 giờ trước</span>
+                        </div>
+                    </div>
+
+                    <div class="notification-item status-info">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="notification-content">
+                            <p class="title">Lịch Phỏng vấn **ĐÃ CHỐT**</p>
+                            <p class="detail">Lịch phỏng vấn TVHK (Vòng 1) ngày 25/11 đã được xác nhận bởi HR. Vui lòng kiểm tra lịch của bạn.</p>
+                            <span class="time"><i class="fas fa-clock"></i> Hôm qua, 15:30</span>
+                        </div>
+                    </div>
+
+                    <div class="notification-item unread status-pending">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <div class="notification-content">
+                            <p class="title">NHẮC NHỞ: Deadline Duyệt</p>
+                            <p class="detail">Deadline duyệt hồ sơ sơ loại cho Đợt 1/2026 sẽ kết thúc sau 48 giờ nữa.</p>
+                            <span class="time"><i class="fas fa-clock"></i> Hôm qua, 09:00</span>
+                        </div>
+                    </div>
+
+                </div>
+                
+            </div>
+        </main>
+    </div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Giả lập tên cho vai trò Giám khảo
+        const displayNameElement = document.getElementById('user-display-name');
+        displayNameElement.textContent = localStorage.getItem('userFullName') || "Giám khảo A";
+    });
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông báo Giám khảo | CCRPMS</title>
+    
+    <link rel="stylesheet" href="Recruiter_Base.css">
+    <link rel="stylesheet" href="Recruiter_Notifications.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-plane-up"></i>
+                <span>CCRPMS</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="Recruiter_Dashboard.html" class="nav-item">
+                    <i class="fas fa-house"></i>
+                    <span>Trang chủ</span>
+                </a>
+                <a href="Recruiter_ReviewList.html" class="nav-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Duyệt hồ sơ</span>
+                </a>
+                <a href="Recruiter_ScoreExam.html" class="nav-item">
+                    <i class="fas fa-pencil-alt"></i>
+                    <span>Chấm điểm thi</span>
+                </a>
+                <a href="Recruiter_Reports.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Thống kê</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Đăng xuất</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="top-navbar">
+                <h1>Thông báo của tôi</h1>
+                <div class="user-menu">
+                    <a href="Recruiter_Notifications.html" class="icon-button active" aria-label="Thông báo">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">5</span>
+                    </a>
+                    <a href="Recruiter_Profile.html" class="user-profile-link">
+                        <div class="user-profile">
+                            <span id="user-display-name">Giám khảo A</span>
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                    </a>
+                </div>
+            </header>
+
+            <div class="notification-container">
+
+                <div class="notification-actions">
+                    <button class="button-secondary active">
+                        Tất cả (8)
+                    </button>
+                    <button class="button-secondary">
+                        Chưa đọc (5)
+                    </button>
+                    <button class="button-secondary">
+                        Đánh dấu đã đọc tất cả
+                    </button>
+                </div>
+                
+                <div class="notification-list card">
+
+                    <div class="notification-item unread status-pending">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-file-signature"></i>
+                        </div>
+                        <div class="notification-content">
+                            <p class="title">Hồ sơ **CẦN DUYỆT** mới</p>
+                            <p class="detail">Ứng viên Phạm Ngọc D đã nộp hồ sơ cho chiến dịch TVHK (Đợt 1/2026). Vui lòng kiểm tra hồ sơ.</p>
+                            <a href="Recruiter_ReviewList.html" class="action-link">Xem hồ sơ ngay</a>
+                            <span class="time"><i class="fas fa-clock"></i> 5 phút trước</span>
+                        </div>
+                    </div>
+
+                    <div class="notification-item unread status-score-ready">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <div class="notification-content">
+                            <p class="title">**ĐIỂM THI ĐÃ CÓ**</p>
+                            <p class="detail">Kết quả thi Tiếng Anh của 12 ứng viên đã sẵn sàng để Giám khảo chấm/duyệt điểm cuối cùng.</p>
+                            <a href="Recruiter_ScoreExam.html" class="action-link">Chấm điểm thi</a>
+                            <span class="time"><i class="fas fa-clock"></i> 2 giờ trước</span>
+                        </div>
+                    </div>
+
+                    <div class="notification-item status-info">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="notification-content">
+                            <p class="title">Lịch Phỏng vấn **ĐÃ CHỐT**</p>
+                            <p class="detail">Lịch phỏng vấn TVHK (Vòng 1) ngày 25/11 đã được xác nhận bởi HR. Vui lòng kiểm tra lịch của bạn.</p>
+                            <span class="time"><i class="fas fa-clock"></i> Hôm qua, 15:30</span>
+                        </div>
+                    </div>
+
+                    <div class="notification-item unread status-pending">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <div class="notification-content">
+                            <p class="title">NHẮC NHỞ: Deadline Duyệt</p>
+                            <p class="detail">Deadline duyệt hồ sơ sơ loại cho Đợt 1/2026 sẽ kết thúc sau 48 giờ nữa.</p>
+                            <span class="time"><i class="fas fa-clock"></i> Hôm qua, 09:00</span>
+                        </div>
+                    </div>
+
+                </div>
+                
+            </div>
+        </main>
+    </div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Giả lập tên cho vai trò Giám khảo
+        const displayNameElement = document.getElementById('user-display-name');
+        displayNameElement.textContent = localStorage.getItem('userFullName') || "Giám khảo A";
+    });
+</script>
+</body>
+</html>

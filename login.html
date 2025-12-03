@@ -67,9 +67,9 @@
                 <div class="input-group">
                     <label for="reg-role">Chức vụ đăng ký</label>
                     <select id="reg-role" name="role" required>
-                        <option value="" selected>Ứng viên ()</option>
-                        <option value="recruiter" disabled>Giám khảo (Chỉ HR cấp)</option>
-                        <option value="admin" disabled>Quản trị viên (Chỉ HR cấp)</option>
+                        <option value="Candidate" selected>Ứng viên (Candidate)</option>
+                        <option value="Recruiter">Giám khảo (Chỉ HR cấp)</option>
+                        <option value="Admin">Quản trị viên (Chỉ HR cấp)</option>
                     </select>
                 </div>
                 
@@ -82,7 +82,7 @@
                     <label for="reg-password">Mật khẩu</label>
                     <input type="password" id="reg-password" name="password" required>
                 </div>
-                 
+                  
                 <button type="submit" class="auth-button">Tạo tài khoản</button>
                 
                 <p class="toggle-link">
@@ -94,99 +94,116 @@
     </div>
 
 <script>
-        // --- PHẦN 1: CHUYỂN ĐỔI FORM (TOGGLE) ---
-        const showRegisterBtn = document.getElementById('show-register');
-        const showLoginBtn = document.getElementById('show-login');
-        const loginForm = document.getElementById('login-form');
-        const registerForm = document.getElementById('register-form');
+    // URL API giả lập (phải khớp với cổng của Backend giả định)
+    const BASE_API_URL = 'http://localhost:5148/api/auth'; 
 
-        showRegisterBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            loginForm.classList.remove('active');
-            registerForm.classList.add('active');
-        });
+    // Các biến tham chiếu đến các phần tử form
+    const loginForm = document.getElementById('login-form');
+    const registerForm = document.getElementById('register-form');
+    const showRegisterBtn = document.getElementById('show-register');
+    const showLoginBtn = document.getElementById('show-login');
 
-        showLoginBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            registerForm.classList.remove('active');
-            loginForm.classList.add('active');
-        });
+    // Chuyển đổi giữa Đăng nhập và Đăng ký 
+    showRegisterBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        loginForm.classList.remove('active');
+        registerForm.classList.add('active');
+    });
 
-        
-        // --- PHẦN 2: XỬ LÝ ĐĂNG NHẬP (GỌI API) ---
-        loginForm.addEventListener('submit', async (event) => {
-            event.preventDefault(); 
-            const email = document.getElementById('login-email').value;
-            const password = document.getElementById('login-password').value;
-            const api_url = 'http://localhost:5148/api/auth/login';
-            
-            // Lấy tên đã đăng ký cố định (từ bước sửa lỗi trước)
-            const tempRegisteredName = localStorage.getItem('tempRegisteredName'); 
+    showLoginBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        registerForm.classList.remove('active');
+        loginForm.classList.add('active');
+    });
 
-            try {
-                const response = await fetch(api_url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: email, password: password })
-                });
 
-                if (response.ok) {
-                    const data = await response.json();
-                    
-                    // Ưu tiên tên đã đăng ký nếu có, nếu không dùng data.fullName
-                    const userFullName = tempRegisteredName || data.fullName; 
-                    
-                    localStorage.setItem('jwtToken', data.token);
-                    localStorage.setItem('userFullName', userFullName); 
-                    
-                    // CẦN THÊM LOGIC CHUYỂN HƯỚNG TÙY VAI TRÒ Ở ĐÂY
-                    window.location.href = 'dashboard.html'; 
-                } else {
-                    alert('Email hoặc mật khẩu không đúng!');
+    // --- PHẦN 1: XỬ LÝ ĐĂNG NHẬP (CÓ PHÂN QUYỀN VÀ CHUYỂN HƯỚNG) ---
+    loginForm.addEventListener('submit', async (event) => {
+        event.preventDefault(); 
+        const email = document.getElementById('login-email').value;
+        const password = document.getElementById('login-password').value;
+        const api_url = `${BASE_API_URL}/login`;
+
+        try {
+            const response = await fetch(api_url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: email, password: password })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                // 1. LƯU THÔNG TIN (TOKEN, TÊN, VÀ VAI TRÒ)
+                localStorage.setItem('jwtToken', data.token);
+                localStorage.setItem('userFullName', data.fullName);
+                localStorage.setItem('userRole', data.role); 
+                
+                // 2. CHUYỂN HƯỚNG DỰA TRÊN VAI TRÒ
+                let redirectUrl = 'login.html'; // Mặc định
+
+                switch (data.role) {
+                    case 'Candidate':
+                        redirectUrl = 'Candidate_Dashboard.html'; // Dashboard Ứng viên (Đã sửa)
+                        break;
+                    case 'Recruiter':
+                    case 'Admin':
+                        // Chuyển hướng đến Dashboard Giám khảo/Quản trị (Đã sửa)
+                        redirectUrl = 'Recruiter_Dashboard.html'; 
+                        break;
+                    default:
+                        console.error("Vai trò không xác định:", data.role);
+                        alert("Đăng nhập thành công, nhưng vai trò không hợp lệ.");
+                        return;
                 }
-            } catch (error) {
-                console.error('Lỗi kết nối:', error);
-                alert('Không thể kết nối đến máy chủ API.');
+                
+                // 3. Thực hiện chuyển hướng
+                window.location.href = redirectUrl;
+
+            } else {
+                alert(data.message || 'Đăng nhập thất bại.');
             }
-        });
+        } catch (error) {
+            console.error('Lỗi kết nối:', error);
+            alert('Không thể kết nối đến máy chủ API.');
+        }
+    });
 
-        // --- PHẦN 3: XỬ LÝ ĐĂNG KÝ (GỌI API) ---
-        registerForm.addEventListener('submit', async (event) => {
-            event.preventDefault(); 
-            const fullName = document.getElementById('reg-fullname').value;
-            const email = document.getElementById('reg-email').value;
-            const password = document.getElementById('reg-password').value;
-            const role = document.getElementById('reg-role').value; // Lấy vai trò
-            const api_url = 'http://localhost:5148/api/auth/register';
+    // --- PHẦN 2: XỬ LÝ ĐĂNG KÝ (GỌI API) ---
+    // *LƯU Ý: Đang sử dụng giá trị được chọn trong dropdown cho mục đích kiểm thử*
+    registerForm.addEventListener('submit', async (event) => {
+        event.preventDefault(); 
+        const fullName = document.getElementById('reg-fullname').value;
+        const email = document.getElementById('reg-email').value;
+        const password = document.getElementById('reg-password').value;
+        // Lấy giá trị vai trò được chọn (đã mở khóa)
+        const role = document.getElementById('reg-role').value; 
+        const api_url = `${BASE_API_URL}/register`;
 
-            // Yêu cầu API cần được cập nhật để nhận trường "role"
-            try {
-                const response = await fetch(api_url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ 
-                        fullName: fullName,
-                        email: email, 
-                        password: password,
-                        role: role // Gửi vai trò đã chọn
-                    })
-                });
+        try {
+            const response = await fetch(api_url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    fullName: fullName,
+                    email: email, 
+                    password: password,
+                    role: role // Gửi vai trò đã chọn
+                })
+            });
 
-                if (response.ok) {
-                    alert('Đăng ký tài khoản thành công! Vui lòng đăng nhập.');
-                    // Lưu tên tạm sau khi đăng ký thành công (đã sửa lỗi trước)
-                    localStorage.setItem('tempRegisteredName', fullName); 
-                    showLoginBtn.click();
-                } else {
-                    alert('Đăng ký thất bại. Email có thể đã được sử dụng.');
-                }
-            } catch (error) {
-                console.error('Lỗi kết nối:', error);
-                alert('Không thể kết nối đến máy chủ API.');
+            const data = await response.json();
+
+            if (response.ok) {
+                alert('Đăng ký tài khoản thành công! Vui lòng đăng nhập.');
+                showLoginBtn.click();
+            } else {
+                alert(data.message || 'Đăng ký thất bại. Email có thể đã được sử dụng.');
             }
-        });
+        } catch (error) {
+            console.error('Lỗi kết nối:', error);
+            alert('Không thể kết nối đến máy chủ API.');
+        }
+    });
 
-    </script>
-
-</body>
-</html>
+</script>

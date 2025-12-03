@@ -1,0 +1,110 @@
+:root {
+    --primary-color: #0d47a1;
+    --primary-light: #1976d2;
+    --background-color: #f7f9fc;
+    --sidebar-bg: #ffffff;
+    --card-bg: #ffffff;
+    --text-color: #212529;
+    --text-light: #6C757D;
+    --border-color: #e9ecef;
+    --shadow: 0 4px 25px rgba(0, 0, 0, 0.05);
+    --status-pending: #ffc107;
+    --status-approved: #28a745;
+    --priority-high: #dc3545;
+    --priority-medium: #ffc107;
+    --priority-low: #0dcaf0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+.app-layout { display: flex; min-height: 100vh; }
+.main-content { flex-grow: 1; overflow-y: auto; }
+
+/* SIDEBAR BASICS */
+.sidebar {
+    width: 260px;
+    background-color: var(--card-bg);
+    border-right: 1px solid var(--border-color);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+}
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+.sidebar-nav { flex-grow: 1; padding: 0 1.5rem; }
+.nav-item {
+    display: flex;
+    align-items: center;
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    transition: background-color 0.2s, color 0.2s;
+}
+.nav-item i { width: 30px; font-size: 1.1rem; margin-right: 0.75rem; }
+.nav-item:hover { background-color: #f1f3f5; color: var(--text-color); }
+.nav-item.active { background-color: var(--primary-light); color: white; }
+.sidebar-footer { padding: 1.5rem; border-top: 1px solid var(--border-color); }
+
+/* TOP NAVBAR BASICS */
+.top-navbar {
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+.user-menu { display: flex; align-items: center; gap: 1.5rem; }
+.user-profile-link { text-decoration: none; color: var(--text-color); }
+.user-profile { display: flex; align-items: center; gap: 0.75rem; font-weight: 600; }
+.user-profile i { font-size: 1.75rem; color: var(--primary-color); }
+.badge {
+  position: absolute;
+  top: -5px;
+  right: -10px;
+  background-color: #e11d48;
+  color: white;
+  font-size: 0.7rem;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* CONTAINER CHÍNH & CARD BASICS */
+.dashboard-container { padding: 2.5rem; }
+.card {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    margin-bottom: 1rem;
+}
+
+/* Responsive (Chỉ hiển thị phần Admin/Recruiter base, không có style chi tiết) */
+@media (max-width: 768px) {
+    .sidebar { display: none; }
+}
