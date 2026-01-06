@@ -1,0 +1,112 @@
+:root {
+    /* Kế thừa màu sắc chính từ Admin_Dashboard.css */
+    --primary-color: #1a73e8; 
+    --primary-light: #4285f4;
+    --card-bg: #ffffff;
+    --text-color: #202124;
+    --text-light: #70757a;
+    --border-color: #dadce0;
+    
+    --success-color: #0c9f56; 
+    --warning-color: #fbbc05; 
+    --danger-color: #ea4335; 
+    --color-info: #0dcaf0;
+    --bg-unread: #f7f9fe; 
+}
+
+/* CONTAINER CHÍNH */
+.notification-container {
+    padding: 2.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* ACTIONS BAR */
+.notification-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+}
+.btn-secondary {
+    background-color: #f1f3f4;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+}
+.btn-secondary.active {
+    background-color: var(--primary-light);
+    color: white;
+    border-color: var(--primary-light);
+}
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+}
+
+/* NOTIFICATION LIST */
+.notification-list { padding: 0; }
+.notification-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.2s;
+    cursor: pointer;
+}
+.notification-item:hover { background-color: #fcfcfc; }
+.notification-item:last-child { border-bottom: none; }
+
+/* ICONS */
+.icon-wrapper {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    margin-right: 1.5rem;
+    opacity: 0.9;
+}
+
+/* CONTENT */
+.notification-content { flex-grow: 1; }
+.title { font-weight: 700; font-size: 1rem; margin-bottom: 0.25rem; }
+.detail { font-size: 0.95rem; color: var(--text-color); margin-bottom: 0.5rem; }
+.time { display: block; font-size: 0.8rem; color: var(--text-light); }
+.action-link {
+    display: inline-block;
+    color: var(--primary-light);
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+.action-link:hover {
+    text-decoration: underline;
+}
+
+
+/* --- TRẠNG THÁI --- */
+.notification-item.unread {
+    background-color: var(--bg-unread);
+    border-left: 5px solid var(--primary-light);
+}
+
+.status-danger .icon-wrapper { background-color: rgba(234, 67, 53, 0.1); color: var(--danger-color); }
+.status-warning .icon-wrapper { background-color: rgba(251, 188, 5, 0.1); color: var(--warning-color); }
+.status-success .icon-wrapper { background-color: rgba(12, 159, 86, 0.1); color: var(--success-color); }
+.status-info .icon-wrapper { background-color: rgba(66, 133, 244, 0.1); color: var(--primary-light); }
+
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .notification-container { padding: 1.5rem; }
+    .notification-actions { flex-wrap: wrap; }
+    .btn-secondary, .btn-primary { flex-grow: 1; }
+}

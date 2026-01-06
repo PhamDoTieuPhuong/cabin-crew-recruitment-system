@@ -1,142 +1,230 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tổng quan Hệ thống | CCRPMS</title>
-    <link rel="stylesheet" href="Recruiter_Base.css"> 
-    <link rel="stylesheet" href="Admin_Dashboard.css">
-    <link rel="stylesheet" href="Recruiter_StatCards.css">
-    
+    <title>Admin Dashboard | CCRPMS</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
+
 <body>
 
     <div class="app-layout">
-        
         <aside class="sidebar">
             <div class="sidebar-header">
-                <i class="fas fa-plane-up"></i>
-                <span>CCRPMS</span>
+                <i class="fas fa-plane-up"></i> <span>CCRPMS</span>
             </div>
-            
             <nav class="sidebar-nav">
-                <a href="Admin_Dashboard.html" class="nav-item active">
-                    <i class="fas fa-house"></i>
-                    <span>Trang chủ</span>
+                <a href="Admin_Dashboard.html" class="nav-item active"><i class="fas fa-house"></i> <span>Trang
+                        chủ</span></a>
+                <a href="Admin_Campaign.html" class="nav-item"><i class="fas fa-calendar-plus"></i> <span>Chiến
+                        dịch</span></a>
+                <a href="Admin_CandidateManagement.html" class="nav-item"><i class="fas fa-users"></i> <span>Hồ sơ Ứng
+                        viên</span></a>
+                <a href="Admin_ManageSchedule.html" class="nav-item"><i class="fas fa-calendar-alt"></i> <span>Lịch
+                        hẹn</span></a>
+                <a href="Admin_UserManagement.html" class="nav-item"><i class="fas fa-users-gear"></i> <span>Tài
+                        khoản</span></a>
+                <a href="Admin_ManageTests.html" class="nav-item"><i class="fas fa-file-pen"></i> <span>Quản lý Đề thi</span>
                 </a>
-                <a href="Admin_CandidateManagement.html" class="nav-item">
-                    <i class="fas fa-calendar-plus"></i>
-                    <span>Tạo chiến dịch Tuyển mới</span>
-                </a>
-                <a href="Admin_ManageSchedule.html" class="nav-item">
-                    <i class="fas fa-user-plus"></i>
-                    <span>Cấp tài khoản Giám Khảo</span>
-                </a>
-                <a href="Admin_Reports.html" class="nav-item">
-                    <i class="fas fa-file-contract"></i>
-                    <span>Quản lý Mẫu đánh giá</span>
-                </a>
-                <a href="Admin_UserManagement.html" class="nav-item">
-                    <i class="fas fa-users-gear"></i>
-                    <span>Quản lý Tài khoản</span>
-                </a>
+                <a href="Admin_EvaluationTemplates.html" class="nav-item"><i class="fas fa-file-contract"></i> <span>Mẫu
+                        đánh giá</span></a>
+                <a href="Admin_Reports.html" class="nav-item"><i class="fas fa-chart-pie"></i> <span>Báo cáo</span></a>
+                <a href="Admin_AuditLog.html" class="nav-item"><i class="fas fa-clipboard-list"></i> <span>Nhật
+                        ký</span></a>
             </nav>
-
             <div class="sidebar-footer">
-                <a href="login.html" class="nav-item">
-                    <i class="fas fa-sign-out-alt"></i>
-                    <span>Đăng xuất</span>
-                </a>
+                <a href="#" id="logout-link" class="nav-item"><i class="fas fa-sign-out-alt"></i> <span>Đăng
+                        xuất</span></a>
             </div>
         </aside>
 
         <main class="main-content">
-            
             <header class="top-navbar">
-                <h1>Tổng quan Hệ thống</h1>
+                <h1>Tổng Quan Hệ Thống</h1>
                 <div class="user-menu">
-                    <a href="Admin_Notifications.html" class="icon-button" aria-label="Thông báo">
+                    <a href="Admin_Notifications.html" class="icon-button"
+                        style="color:var(--color-text-muted); font-size:1.2rem;">
                         <i class="fas fa-bell"></i>
-                        <span class="badge">12</span>
                     </a>
-                    <a href="Admin_Profile.html" class="user-profile-link">
-                        <div class="user-profile">
-                            <span id="user-display-name">Quản trị viên</span>
-                            <i class="fas fa-user-shield"></i>
-                        </div>
-                    </a>
+                    <div class="user-profile">
+                        <span id="user-display-name">Quản trị viên</span>
+                        <i class="fas fa-user-circle" style="font-size: 2rem; color: var(--color-primary);"></i>
+                    </div>
                 </div>
             </header>
 
-            <div class="dashboard-container">
-
-                <div class="stat-cards-grid">
-                    <div class="stat-card total-applications card">
-                        <i class="fas fa-plane-departure"></i>
-                        <p class="stat-label">Tổng Hồ sơ (Năm nay)</p>
-                        <h2 class="stat-value primary">1,250</h2>
+            <div class="page-container">
+                <div class="grid-4"
+                    style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                    <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+                        <div>
+                            <h3 id="total-candidates" style="font-size:2rem; margin-bottom:0;">...</h3>
+                            <p style="color:var(--color-text-muted)">Tổng Ứng viên</p>
+                        </div>
+                        <i class="fas fa-users" style="font-size:2.5rem; color:var(--color-info); opacity:0.3;"></i>
                     </div>
-                    <div class="stat-card active-campaigns card">
-                        <i class="fas fa-briefcase"></i>
-                        <p class="stat-label">Chiến dịch Đang mở</p>
-                        <h2 class="stat-value warning">04</h2>
+                    <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+                        <div>
+                            <h3 id="active-campaigns" style="font-size:2rem; margin-bottom:0;">...</h3>
+                            <p style="color:var(--color-text-muted)">Chiến dịch Active</p>
+                        </div>
+                        <i class="fas fa-plane-departure"
+                            style="font-size:2.5rem; color:var(--color-success); opacity:0.3;"></i>
                     </div>
-                    <div class="stat-card pending-reviews card">
-                        <i class="fas fa-hourglass-half"></i>
-                        <p class="stat-label">Hồ sơ Cần Duyệt (Tổng)</p>
-                        <h2 class="stat-value warning">150</h2>
+                    <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+                        <div>
+                            <h3 id="pending-apps" style="font-size:2rem; margin-bottom:0;">...</h3>
+                            <p style="color:var(--color-text-muted)">Hồ sơ Chờ duyệt</p>
+                        </div>
+                        <i class="fas fa-clock" style="font-size:2.5rem; color:var(--color-warning); opacity:0.3;"></i>
                     </div>
-                    <div class="stat-card total-users card">
-                        <i class="fas fa-users-gear"></i>
-                        <p class="stat-label">Tài khoản Nội bộ</p>
-                        <h2 class="stat-value success">18</h2>
+                    <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+                        <div>
+                            <h3 id="upcoming-schedules" style="font-size:2rem; margin-bottom:0;">...</h3>
+                            <p style="color:var(--color-text-muted)">Lịch Phỏng vấn</p>
+                        </div>
+                        <i class="fas fa-calendar-check" style="font-size:2.5rem; color:#9b59b6; opacity:0.3;"></i>
                     </div>
                 </div>
 
-
-                    <div class="right-widgets-wrapper"> 
-                         <section class="audit-log card">
-                            <h2><i class="fas fa-history"></i> Nhật ký Hệ thống Gần đây</h2>
-                            <ul class="log-list">
-                                <li>[10:00] Admin A đã tạo chiến dịch **TVHK Đợt 2/2026**.</li>
-                                <li>[09:30] Giám khảo B đã phê duyệt 15 hồ sơ.</li>
-                                <li>[08:45] Hệ thống tự động khóa tài khoản `CV100`.</li>
-                                <li>[08:00] Admin A đã cập nhật vai trò của `userX` thành Giám khảo.</li>
-                            </ul>
-                            <a href="Admin_AuditLog.html" class="view-all-link">Xem Nhật ký chi tiết</a>
-                        </section>
+                <div class="grid-2">
+                    <div class="card">
+                        <h2><i class="fas fa-chart-bar"></i> Hồ sơ theo Chiến dịch</h2>
+                        <div style="height: 300px;"><canvas id="campaignChart"></canvas></div>
                     </div>
-
-
-                <section class="card quick-actions-widget">
-                    <h2>Hành động nhanh</h2>
-                    <nav class="quick-links">
-                        <a href="Admin_CandidateManagement.html" class="quick-link">
-                            <i class="fas fa-users"></i>
-                            <span>Duyệt Hồ sơ</span>
-                        </a>
-                        <a href="Admin_ManageSchedule.html" class="quick-link">
-                            <i class="fas fa-calendar-alt"></i>
-                            <span>Quản lý Lịch hẹn</span>
-                        </a>
-                        <a href="Admin_Reports.html" class="quick-link">
-                            <i class="fas fa-chart-line"></i>
-                            <span>Xem Báo cáo</span>
-                        </a>
-                    </nav>
-                </section>
-                
+                    <div class="card">
+                        <h2><i class="fas fa-chart-pie"></i> Trạng thái Hồ sơ</h2>
+                        <div style="height: 300px;"><canvas id="statusChart"></canvas></div>
+                    </div>
+                </div>
             </div>
         </main>
     </div>
 
-<script>
-    document.addEventListener("DOMContentLoaded", () => {
-        // Giả lập tên cho vai trò Quản trị viên
-        const displayNameElement = document.getElementById('user-display-name');
-        displayNameElement.textContent = localStorage.getItem('userFullName') || "Quản trị viên";
-    });
-</script>
+    <script>
+        const API_BASE_URL = 'http://localhost:5148/api';
+
+        // Hàm helper để gọi API có xác thực
+        async function fetchWithAuth(endpoint) {
+            const token = localStorage.getItem('jwtToken');
+            if (!token) {
+                alert("Bạn chưa đăng nhập!");
+                window.location.href = '../login.html';
+                return null;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (response.status === 401) {
+                    alert("Phiên đăng nhập hết hạn.");
+                    localStorage.clear();
+                    window.location.href = '../login.html';
+                    return null;
+                }
+
+                if (!response.ok) throw new Error('API Error');
+                return await response.json();
+            } catch (error) {
+                console.error("Fetch error:", error);
+                return null;
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            // 1. Hiển thị tên người dùng
+            const userFullName = localStorage.getItem('fullName'); // Sửa lại key theo login.html (fullName)
+            document.getElementById('user-display-name').textContent = userFullName || "Admin User";
+
+            // 2. Xử lý đăng xuất
+            document.getElementById('logout-link').addEventListener('click', (e) => {
+                e.preventDefault();
+                localStorage.clear();
+                window.location.href = '../login.html';
+            });
+
+            // 3. Tải dữ liệu Thống kê (Summary)
+            const summaryData = await fetchWithAuth('/Dashboard/summary');
+            if (summaryData) {
+                // Kiểm tra key trả về từ API (thường là camelCase trong .NET Core)
+                document.getElementById('total-candidates').textContent = summaryData.totalCandidates || summaryData.TotalCandidates || 0;
+                document.getElementById('active-campaigns').textContent = summaryData.activeCampaigns || summaryData.ActiveCampaigns || 0;
+                document.getElementById('pending-apps').textContent = summaryData.pendingApplications || summaryData.PendingApplications || 0;
+                document.getElementById('upcoming-schedules').textContent = summaryData.upcomingSchedules || summaryData.UpcomingSchedules || 0;
+            }
+
+            // 4. Tải dữ liệu Biểu đồ (Chart Data)
+            const chartData = await fetchWithAuth('/Dashboard/chart-data');
+
+            if (chartData) {
+                // --- Biểu đồ Chiến dịch ---
+                // Xử lý dữ liệu trả về: campaigns list
+                const campaigns = chartData.campaigns || chartData.Campaigns || [];
+                const campaignLabels = campaigns.map(c => c.name || c.Name);
+                const campaignValues = campaigns.map(c => c.appCount || c.AppCount);
+
+                const ctx1 = document.getElementById('campaignChart').getContext('2d');
+                new Chart(ctx1, {
+                    type: 'bar',
+                    data: {
+                        labels: campaignLabels,
+                        datasets: [{
+                            label: 'Số lượng hồ sơ',
+                            data: campaignValues,
+                            backgroundColor: '#1976d2',
+                            borderRadius: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } }
+                    }
+                });
+
+                // --- Biểu đồ Trạng thái ---
+                // Xử lý dữ liệu trả về: statusDistribution list
+                const statuses = chartData.statusDistribution || chartData.StatusDistribution || [];
+                const statusLabels = statuses.map(s => s.status || s.Status);
+                const statusValues = statuses.map(s => s.count || s.Count);
+
+                // Màu sắc tương ứng cho các trạng thái phổ biến
+                const statusColors = statusLabels.map(status => {
+                    const s = status.toLowerCase();
+                    if (s.includes('pass') || s.includes('đạt') || s.includes('hire')) return '#10b981'; // Xanh lá
+                    if (s.includes('fail') || s.includes('loại') || s.includes('reject')) return '#ef4444'; // Đỏ
+                    if (s.includes('wait') || s.includes('chờ') || s.includes('pend')) return '#f59e0b'; // Vàng
+                    return '#3b82f6'; // Xanh dương mặc định
+                });
+
+                const ctx2 = document.getElementById('statusChart').getContext('2d');
+                new Chart(ctx2, {
+                    type: 'doughnut',
+                    data: {
+                        labels: statusLabels,
+                        datasets: [{
+                            data: statusValues,
+                            backgroundColor: statusColors,
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                });
+            }
+        });
+    </script>
 </body>
+
 </html>

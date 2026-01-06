@@ -1,0 +1,95 @@
+/* LAYOUT CONTAINER */
+.app-layout { display: flex; min-height: 100vh; }
+
+/* SIDEBAR - Fixed Position */
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  position: fixed;
+  top: 0; left: 0;
+  background-color: var(--color-bg-surface);
+  border-right: 1px solid var(--color-border);
+  display: flex; flex-direction: column;
+  z-index: 50;
+  transition: var(--transition-base);
+  box-shadow: var(--shadow-sm);
+}
+
+.sidebar-header {
+  height: 70px;
+  display: flex; align-items: center; padding: 0 var(--space-lg);
+  font-size: 1.5rem; font-weight: 800; color: var(--color-primary);
+  border-bottom: 1px solid var(--color-border);
+}
+.sidebar-header i { margin-right: 0.75rem; }
+
+.sidebar-nav { flex: 1; padding: var(--space-md) 0; overflow-y: auto; }
+
+/* Navigation Items */
+.nav-item {
+  display: flex; align-items: center;
+  padding: 0.85rem var(--space-lg);
+  color: var(--color-text-muted);
+  font-weight: 500;
+  border-left: 4px solid transparent; 
+  transition: var(--transition-base);
+  margin-bottom: 2px;
+}
+.nav-item i { width: 24px; margin-right: 0.75rem; text-align: center; font-size: 1.1rem; }
+
+.nav-item:hover {
+  background-color: #f1f5f9;
+  color: var(--color-primary);
+  padding-left: calc(var(--space-lg) + 6px); /* Hiệu ứng trượt nhẹ */
+}
+
+.nav-item.active {
+  background-color: #eff6ff; 
+  color: var(--color-primary);
+  border-left-color: var(--color-primary);
+  font-weight: 600;
+}
+
+.sidebar-footer { padding: var(--space-md); border-top: 1px solid var(--color-border); }
+
+/* MAIN CONTENT - Offset for Sidebar */
+.main-content {
+  margin-left: 260px;
+  flex: 1;
+  display: flex; flex-direction: column;
+  background-color: var(--color-bg-body);
+  width: calc(100% - 260px);
+  min-height: 100vh;
+}
+
+/* TOP NAVBAR - Sticky */
+.top-navbar {
+  height: 70px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--space-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.top-navbar h1 { font-size: 1.25rem; font-weight: 700; color: var(--color-text-main); margin: 0; }
+
+.user-menu { display: flex; align-items: center; gap: var(--space-lg); }
+
+.user-profile { 
+    display: flex; align-items: center; gap: 0.75rem; 
+    font-weight: 600; cursor: pointer; color: var(--color-text-main);
+    padding: 5px 10px; border-radius: var(--radius-sm);
+    transition: var(--transition-base);
+}
+.user-profile:hover { background-color: #f1f5f9; }
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+  .sidebar { transform: translateX(-100%); }
+  .main-content { margin-left: 0; width: 100%; }
+  .top-navbar { padding: 0 var(--space-md); }
+  /* Có thể thêm nút toggle menu ở đây nếu cần */
+}

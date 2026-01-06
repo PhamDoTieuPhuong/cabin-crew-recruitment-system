@@ -1,8 +1,9 @@
+namespace CcrpmBackend.Models;
+
 public class Role
 {
     public int RoleID { get; set; }
-    public string RoleName { get; set; }
+    public string RoleName { get; set; } = string.Empty;
 
-    // Một Role có thể thuộc về nhiều UserRoles
-    public ICollection<UserRole> UserRoles { get; set; }
+    public ICollection<UserRole> UserRoles { get; set; } = new List<UserRole>();
 }

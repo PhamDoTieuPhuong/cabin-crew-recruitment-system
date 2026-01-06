@@ -120,6 +120,14 @@
     border-color: var(--primary-light);
     outline: none;
 }
+/* CUSTOM STYLES cho input */
+.score-input[style*="border-color: var(--color-valid)"] {
+    border-width: 2px;
+}
+.score-input[style*="border-color: var(--color-fail)"] {
+    border-width: 2px;
+}
+
 
 /* STATUS TAGS */
 .status-tag {
@@ -131,8 +139,13 @@
     text-transform: uppercase;
 }
 .status-pending { background-color: rgba(255, 193, 7, 0.1); color: var(--color-warning); }
+/* ĐÃ DUYỆT / ĐẠT */
+.status-approved { background-color: rgba(40, 167, 69, 0.1); color: var(--color-valid); } 
+/* ĐÃ CHẤM (CHUNG) */
 .status-completed { background-color: rgba(40, 167, 69, 0.1); color: var(--color-valid); }
-.status-approved { background-color: rgba(13, 71, 161, 0.1); color: var(--primary-color); }
+/* KHÔNG ĐẠT */
+.status-rejected { background-color: rgba(220, 53, 69, 0.1); color: var(--color-fail); }
+
 
 /* BUTTON HÀNH ĐỘNG */
 .action-button {

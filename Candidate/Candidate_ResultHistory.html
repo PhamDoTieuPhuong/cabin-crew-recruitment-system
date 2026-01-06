@@ -1,173 +1,187 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lịch sử Kết quả | CCRPMS</title>
-    <link rel="stylesheet" href="Candidate_Base.css"> 
-    <link rel="stylesheet" href="Candidate_ResultHistory.css">
+    <title>Lịch sử & Kết quả | CCRPMS</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
+
 <body>
-
     <div class="app-layout">
-        
         <aside class="sidebar">
-            <div class="sidebar-header">
-                <i class="fas fa-plane-up"></i>
-                <span>CCRPMS</span>
-            </div>
-            
+            <div class="sidebar-header"><i class="fas fa-plane-up"></i> <span>CCRPMS</span></div>
             <nav class="sidebar-nav">
-                <a href="Candidate_Dashboard.html" class="nav-item">
-                    <i class="fas fa-house"></i>
-                    <span>Trang chủ</span>
-                </a>
-                <a href="Candidate_Profile.html" class="nav-item">
-                    <i class="fas fa-file-lines"></i>
-                    <span>Hồ sơ của tôi</span>
-                </a>
-                <a href="Candidate_Campaigns.html" class="nav-item">
-                    <i class="fas fa-briefcase"></i>
-                    <span>Các đợt Tuyển dụng</span>
-                </a>
-                <a href="Candidate_PromotionExam.html" class="nav-item">
-                    <i class="fas fa-award"></i>
-                    <span>Thi Thăng hạng</span>
-                </a>
-                <a href="Candidate_ResultHistory.html" class="nav-item active">
-                    <i class="fas fa-chart-bar"></i>
-                    <span>Kết quả</span>
-                </a>
+                <a href="Candidate_Dashboard.html" class="nav-item"><i class="fas fa-house"></i> <span>Trang
+                        chủ</span></a>
+                <a href="Candidate_Profile.html" class="nav-item"><i class="fas fa-id-card"></i> <span>Hồ sơ cá
+                        nhân</span></a>
+                <a href="Candidate_Campaigns.html" class="nav-item"><i class="fas fa-briefcase"></i> <span>Đợt tuyển
+                        dụng</span></a>
+                <a href="Candidate_Schedule.html" class="nav-item"><i class="fas fa-calendar-alt"></i> <span>Lịch
+                        trình</span></a>
+                <a href="Candidate_PromotionExam.html" class="nav-item"><i class="fas fa-laptop-code"></i> <span>Thi
+                        thăng hạng</span></a>
+                <a href="Candidate_ResultHistory.html" class="nav-item active"><i class="fas fa-history"></i> <span>Kết
+                        quả</span></a>
             </nav>
-
             <div class="sidebar-footer">
-                <a href="login.html" class="nav-item">
-                    <i class="fas fa-right-from-bracket"></i>
-                    <span>Đăng xuất</span>
-                </a>
+                <a href="#" id="logout-link" class="nav-item"><i class="fas fa-sign-out-alt"></i> <span>Đăng
+                        xuất</span></a>
             </div>
         </aside>
 
         <main class="main-content">
-            
             <header class="top-navbar">
-                <h1>Lịch sử Kết quả Tuyển dụng & Thi cử</h1>
+                <h1>Lịch sử Ứng tuyển & Kết quả</h1>
                 <div class="user-menu">
-                    <a href="Candidate_Notifications.html" class="icon-button" aria-label="Thông báo">
+                    <a href="Candidate_Notifications.html" class="icon-button"
+                        style="color:var(--color-text-muted); font-size:1.2rem;">
                         <i class="fas fa-bell"></i>
-                        <span class="badge">3</span>
+                        <span class="badge"
+                            style="display:none; position:absolute; top:-5px; right:-5px; background:red; color:white; font-size:0.7rem; padding:2px 6px; border-radius:10px;">0</span>
                     </a>
-                    <div class="user-profile">
-                        <span id="user-display-name">Phạm Đỗ Tiểu Phương</span>
-                        <i class="fas fa-user-circle"></i>
+
+                    <div class="user-profile" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                        <i class="fas fa-user-circle" style="font-size: 2rem; color: var(--color-primary);"></i>
+                        <span id="user-display-name" style="font-weight: 600; font-size: 1rem;">...</span>
                     </div>
                 </div>
-            </header>
+    </div>
+    </header>
 
-            <div class="result-history-container">
-                
-                <div class="stat-cards-grid">
-                    <div class="stat-card total-applications card">
-                        <i class="fas fa-briefcase"></i>
-                        <p class="stat-label">Tổng số lần ứng tuyển</p>
-                        <h2 class="stat-value">5</h2>
-                    </div>
-                    <div class="stat-card total-pass card">
-                        <i class="fas fa-check-circle"></i>
-                        <p class="stat-label">Đã Đỗ (PASS)</p>
-                        <h2 class="stat-value pass">3</h2>
-                    </div>
-                    <div class="stat-card total-fail card">
-                        <i class="fas fa-times-circle"></i>
-                        <p class="stat-label">Không Đạt (FAIL)</p>
-                        <h2 class="stat-value fail">2</h2>
-                    </div>
-                    <div class="stat-card pass-rate card">
-                        <i class="fas fa-percent"></i>
-                        <p class="stat-label">Tỷ lệ Đỗ</p>
-                        <h2 class="stat-value pass">60%</h2>
-                    </div>
+    <div class="page-container">
+        <div class="header-tools">
+            <div class="search-filter-group">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Tìm tên chiến dịch...">
                 </div>
-
-                <section class="section-group">
-                    <h2><i class="fas fa-history"></i> Chi tiết Lịch sử</h2>
-                    
-                    <div class="results-wrapper">
-
-                        <div class="result-timeline-item status-pass card">
-                            <div class="status-icon">
-                                <i class="fas fa-check"></i>
-                            </div>
-                            <div class="result-content">
-                                <span class="result-type pass">Tuyển dụng ĐỖ (PASS)</span>
-                                <h3>Tiếp viên Hàng không (Đợt 4/2025)</h3>
-                                <p class="summary-detail">Đã đạt yêu cầu qua các vòng Phỏng vấn và Khám sức khỏe.</p>
-                                
-                                <div class="key-metrics">
-                                    <div><strong>Điểm PV:</strong> 85/100</div>
-                                    <div><strong>Xếp hạng:</strong> Top 15%</div>
-                                    <div><strong>Ngày công bố:</strong> 30/11/2025</div>
-                                </div>
-
-                                <a href="Candidate_ReviewDetail.html" class="detail-link"><i class="fas fa-eye"></i> Xem Chi tiết Đánh giá</a>
-                            </div>
-                        </div>
-                        
-                        <div class="result-timeline-item status-fail card">
-                            <div class="status-icon">
-                                <i class="fas fa-times"></i>
-                            </div>
-                            <div class="result-content">
-                                <span class="result-type fail">Thăng cấp KHÔNG ĐẠT (FAIL)</span>
-                                <h3>Thi Thăng cấp - T.V. Trưởng (Kỳ 1/2025)</h3>
-                                <p class="summary-detail">Không đạt yêu cầu điểm tối thiểu môn Kiến thức Chuyên môn.</p>
-                                
-                                <div class="key-metrics">
-                                    <div><strong>Điểm Chuyên môn:</strong> 65/100 (Yêu cầu 70)</div>
-                                    <div><strong>Điểm Anh văn:</strong> 80/100</div>
-                                    <div><strong>Ngày thi:</strong> 15/10/2025</div>
-                                </div>
-                                
-                                <a href="Candidate_ReviewDetail.html" class="detail-link"><i class="fas fa-eye"></i> Xem Chi tiết Điểm số</a>
-                            </div>
-                        </div>
-
-                        <div class="result-timeline-item status-pending card">
-                            <div class="status-icon">
-                                <i class="fas fa-clock"></i>
-                            </div>
-                            <div class="result-content">
-                                <span class="result-type pending">Tuyển dụng CHỜ</span>
-                                <h3>Tuyển dụng Tiếp viên (Đợt 1/2026)</h3>
-                                <p class="summary-detail">Hồ sơ đã hoàn tất phỏng vấn, đang chờ quyết định cuối cùng từ Ban Lãnh đạo.</p>
-                                
-                                <div class="key-metrics">
-                                    <div><strong>Trạng thái:</strong> Đang chờ</div>
-                                    <div><strong>Vòng cuối:</strong> Phỏng vấn Vòng 3</div>
-                                </div>
-                                
-                                <a href="#" class="detail-link"><i class="fas fa-arrow-right"></i> Theo dõi trạng thái</a>
-                            </div>
-                        </div>
-                        
-                    </div>
-                    
-                </section>
-
             </div>
-        </main>
+        </div>
+
+        <div class="card table-container" style="padding: 0; border: none;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Chiến dịch</th>
+                        <th>Ngày nộp</th>
+                        <th>Giai đoạn hiện tại</th>
+                        <th>Điểm Phỏng vấn</th>
+                        <th>Trạng thái</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody id="history-table-body">
+                    <tr>
+                        <td colspan="6" style="text-align:center">Đang tải dữ liệu...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    </main>
     </div>
 
-<script>
-    // Logic hiển thị tên từ localStorage 
-    document.addEventListener("DOMContentLoaded", () => {
-        const userFullName = localStorage.getItem('userFullName') || 'Ứng viên'; 
-        const displayNameElement = document.getElementById('user-display-name');
-        if (displayNameElement) {
-            displayNameElement.textContent = userFullName;
+    <script>
+        const API_BASE_URL = 'http://localhost:5148/api';
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const token = localStorage.getItem('jwtToken');
+            if (!token) { window.location.href = '../login.html'; return; }
+            const fullName = localStorage.getItem('fullName');
+            const nameEl = document.getElementById('user-display-name');
+            if (nameEl) nameEl.textContent = fullName || "Ứng viên";
+
+            document.getElementById('logout-link').addEventListener('click', () => {
+                localStorage.clear(); window.location.href = '../login.html';
+            });
+
+            loadHistory(token);
+            updateNotificationCount(token); // Gọi hàm cập nhật thông báo
+        });
+
+        async function loadHistory(token) {
+            const tbody = document.getElementById('history-table-body');
+            try {
+                const res = await fetch(`${API_BASE_URL}/Application/my-history`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (res.ok) {
+                    const data = await res.json();
+                    renderTable(data, tbody);
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:red">Không thể tải dữ liệu.</td></tr>';
+                }
+            } catch (e) {
+                console.error(e);
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:red">Lỗi kết nối.</td></tr>';
+            }
         }
-    });
-</script>
+
+        function renderTable(data, tbody) {
+            tbody.innerHTML = '';
+
+            if (data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center">Bạn chưa tham gia chiến dịch nào.</td></tr>';
+                return;
+            }
+
+            data.forEach(item => {
+                const date = new Date(item.appliedAt).toLocaleDateString('vi-VN');
+
+                let badgeClass = 'status-pending';
+                let statusLabel = 'Đang chờ';
+
+                if (item.status === 'Approved') { badgeClass = 'status-approved'; statusLabel = 'Đã duyệt HS'; }
+                else if (item.status === 'Passed') { badgeClass = 'status-passed'; statusLabel = 'ĐẬU'; }
+                else if (item.status === 'Rejected') { badgeClass = 'status-rejected'; statusLabel = 'Bị từ chối'; }
+                else if (item.status === 'Failed') { badgeClass = 'status-failed'; statusLabel = 'TRƯỢT'; }
+
+                const stageMap = {
+                    'Review': 'Xét duyệt hồ sơ',
+                    'Interview': 'Phỏng vấn',
+                    'Exam': 'Thi kiểm tra',
+                    'Closed': 'Kết thúc'
+                };
+                const stageName = stageMap[item.currentStage] || item.currentStage;
+                const scoreDisplay = (item.interviewScore > 0) ? `<strong>${item.interviewScore}</strong>` : '<span style="color:#ccc">---</span>';
+
+                const row = `
+                    <tr>
+                        <td><strong>${item.campaignName}</strong></td>
+                        <td>${date}</td>
+                        <td class="stage-info">${stageName}</td>
+                        <td>${scoreDisplay}</td>
+                        <td><span class="status-badge ${badgeClass}">${statusLabel}</span></td>
+                        <td>
+                            <a href="Candidate_ReviewDetail.html?appId=${item.applicationID}" style="color:#3498db; text-decoration:none;">Xem</a>
+                        </td>
+                    </tr>
+                `;
+                tbody.insertAdjacentHTML('beforeend', row);
+            });
+        }
+
+        async function updateNotificationCount(token) {
+            try {
+                const res = await fetch(`${API_BASE_URL}/Notification/unread-count`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    const badge = document.querySelector('.badge');
+                    if (badge && data.count > 0) {
+                        badge.style.display = 'flex';
+                        badge.textContent = data.count > 99 ? '99+' : data.count;
+                    }
+                }
+            } catch (e) { }
+        }
+    </script>
 </body>
+
 </html>

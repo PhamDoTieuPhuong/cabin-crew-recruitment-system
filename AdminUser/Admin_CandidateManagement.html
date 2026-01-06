@@ -1,50 +1,37 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quản lý Chiến dịch | CCRPMS</title>
-    <link rel="stylesheet" href="Recruiter_Base.css"> 
-    <link rel="stylesheet" href="Admin_Dashboard.css">
-    <link rel="stylesheet" href="Admin_Campaign.css"> 
-    
+    <title>Quản lý Hồ sơ | CCRPMS</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
+
 <body>
-
     <div class="app-layout">
-        
         <aside class="sidebar">
-            <div class="sidebar-header">
-                <i class="fas fa-plane-up"></i>
-                <span>CCRPMS</span>
-            </div>
-            
+            <div class="sidebar-header"><i class="fas fa-plane-up"></i> <span>CCRPMS</span></div>
             <nav class="sidebar-nav">
-                <a href="Admin_Dashboard.html" class="nav-item">
-                    <i class="fas fa-house"></i>
-                    <span>Trang chủ</span>
+                <a href="Admin_Dashboard.html" class="nav-item"><i class="fas fa-house"></i> <span>Trang chủ</span></a>
+                <a href="Admin_Campaign.html" class="nav-item"><i class="fas fa-calendar-plus"></i> <span>Chiến
+                        dịch</span></a>
+                <a href="Admin_CandidateManagement.html" class="nav-item active"><i class="fas fa-users"></i> <span>Hồ
+                        sơ Ứng viên</span></a>
+                <a href="Admin_ManageSchedule.html" class="nav-item"><i class="fas fa-calendar-alt"></i> <span>Lịch
+                        hẹn</span></a>
+                <a href="Admin_UserManagement.html" class="nav-item"><i class="fas fa-users-gear"></i> <span>Tài
+                        khoản</span></a>
+                <a href="Admin_ManageTests.html" class="nav-item"><i class="fas fa-file-pen"></i> <span>Quản lý Đề thi</span>
                 </a>
-                <a href="Admin_CandidateManagement.html" class="nav-item active"> 
-                    <i class="fas fa-calendar-plus"></i>
-                    <span>Tạo chiến dịch Tuyển mới</span>
-                </a>
-                <a href="Admin_ManageSchedule.html" class="nav-item">
-                    <i class="fas fa-user-plus"></i>
-                    <span>Cấp tài khoản Giám Khảo</span>
-                </a>
-                <a href="Admin_Reports.html" class="nav-item">
-                    <i class="fas fa-file-contract"></i>
-                    <span>Quản lý Mẫu đánh giá</span>
-                </a>
-                <a href="Admin_UserManagement.html" class="nav-item">
-                    <i class="fas fa-users-gear"></i>
-                    <span>Quản lý Tài khoản</span>
-                </a>
+                <a href="Admin_EvaluationTemplates.html" class="nav-item"><i class="fas fa-file-contract"></i> <span>Mẫu
+                        đánh giá</span></a>
+                <a href="Admin_Reports.html" class="nav-item"><i class="fas fa-chart-pie"></i> <span>Báo cáo</span></a>
+                <a href="Admin_AuditLog.html" class="nav-item"><i class="fas fa-clipboard-list"></i> <span>Nhật
+                        ký</span></a>
             </nav>
-
             <div class="sidebar-footer">
-                <a href="login.html" class="nav-item">
+                <a href="#" id="logout-link" class="nav-item">
                     <i class="fas fa-sign-out-alt"></i>
                     <span>Đăng xuất</span>
                 </a>
@@ -52,201 +39,206 @@
         </aside>
 
         <main class="main-content">
-            
             <header class="top-navbar">
-                <h1>Quản lý Chiến dịch & Hồ sơ Ứng viên</h1>
+                <h1>Quản lý Hồ sơ & Vòng duyệt</h1>
                 <div class="user-menu">
-                    <a href="Admin_Notifications.html" class="icon-button" aria-label="Thông báo">
+                    <a href="Admin_Notifications.html" class="icon-button"
+                        style="color:var(--color-text-muted); font-size:1.2rem;">
                         <i class="fas fa-bell"></i>
-                        <span class="badge">12</span>
                     </a>
-                    <a href="Admin_Profile.html" class="user-profile-link">
-                        <div class="user-profile">
-                            <span id="user-display-name">Quản trị viên</span>
-                            <i class="fas fa-user-shield"></i>
-                        </div>
-                    </a>
+                    <div class="user-profile">
+                        <span id="user-display-name">Quản trị viên</span>
+                        <i class="fas fa-user-circle" style="font-size: 2rem; color: var(--color-primary);"></i>
+                    </div>
                 </div>
             </header>
 
             <div class="page-container">
-                
-                <section class="campaign-header-tools">
-                    <button class="btn btn-primary create-campaign-btn">
-                        <i class="fas fa-plus"></i> Tạo Chiến dịch Mới
-                    </button>
-                    <div class="search-filter-group">
+                <div class="header-tools">
+                    <div class="search-filter-group" style="width: 100%; justify-content: space-between;">
+                        <div style="display: flex; gap: 10px;">
+                            <select id="campaignFilter" class="form-control" style="width: 200px;">
+                                <option value="">Tất cả Chiến dịch</option>
+                            </select>
+                            <select id="roundFilter" class="form-control" style="width: 180px;">
+                                <option value="">Tất cả Vòng</option>
+                                <option value="Review">Sơ tuyển (CV)</option>
+                                <option value="Test">Kiểm tra (Test)</option>
+                                <option value="Interview">Phỏng vấn</option>
+                                <option value="Closed">Đã đóng</option>
+                            </select>
+                        </div>
                         <div class="search-box">
                             <i class="fas fa-search"></i>
-                            <input type="text" placeholder="Tìm kiếm theo tên chiến dịch...">
+                            <input type="text" id="searchInput" placeholder="Tìm tên, email ứng viên...">
                         </div>
-                        <select class="filter-status">
-                            <option value="">Lọc theo Trạng thái</option>
-                            <option value="active">Đang mở</option>
-                            <option value="pending">Sắp diễn ra</option>
-                            <option value="closed">Đã đóng</option>
-                        </select>
                     </div>
-                </section>
-                
-                
-                <section class="campaign-list-section card">
-                    <h2>Danh sách Chiến dịch</h2>
-                    
-                    <table class="data-table campaign-table">
+                </div>
+
+                <div class="card table-container" style="padding: 0; border: none;">
+                    <table>
                         <thead>
                             <tr>
-                                <th>Tên Chiến dịch</th>
-                                <th>Thời gian Tuyển</th>
-                                <th>Tổng HS</th>
-                                <th>HS Cần Duyệt</th>
+                                <th>ID</th>
+                                <th>Ứng viên</th>
+                                <th>Chiến dịch</th>
+                                <th>Vòng hiện tại</th>
                                 <th>Trạng thái</th>
+                                <th>Ngày nộp</th>
                                 <th>Hành động</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr class="campaign-row active">
-                                <td data-label="Tên">TVHK Đợt 1/2026 (Khối Cabin)</td>
-                                <td data-label="Thời gian">10/01/2026 - 25/02/2026</td>
-                                <td data-label="Tổng HS">450</td>
-                                <td data-label="Cần Duyệt">50</td>
-                                <td data-label="Trạng thái"><span class="status-tag active">Đang mở</span></td>
-                                <td data-label="Hành động" class="actions">
-                                    <button class="btn btn-sm btn-action view-detail" title="Xem chi tiết"><i class="fas fa-eye"></i></button>
-                                    <button class="btn btn-sm btn-action edit" title="Chỉnh sửa"><i class="fas fa-edit"></i></button>
-                                </td>
-                            </tr>
-                            <tr class="campaign-row pending">
-                                <td data-label="Tên">Kỹ sư Bảo trì (Đợt 3)</td>
-                                <td data-label="Thời gian">01/03/2026 - 30/03/2026</td>
-                                <td data-label="Tổng HS">0</td>
-                                <td data-label="Cần Duyệt">0</td>
-                                <td data-label="Trạng thái"><span class="status-tag pending">Sắp diễn ra</span></td>
-                                <td data-label="Hành động" class="actions">
-                                    <button class="btn btn-sm btn-action view-detail" title="Xem chi tiết"><i class="fas fa-eye"></i></button>
-                                    <button class="btn btn-sm btn-action edit" title="Chỉnh sửa"><i class="fas fa-edit"></i></button>
-                                </td>
-                            </tr>
-                            <tr class="campaign-row closed">
-                                <td data-label="Tên">Học viên Phi công (2025)</td>
-                                <td data-label="Thời gian">01/06/2025 - 31/07/2025</td>
-                                <td data-label="Tổng HS">800</td>
-                                <td data-label="Cần Duyệt">0</td>
-                                <td data-label="Trạng thái"><span class="status-tag closed">Đã đóng</span></td>
-                                <td data-label="Hành động" class="actions">
-                                    <button class="btn btn-sm btn-action view-detail" title="Xem chi tiết"><i class="fas fa-eye"></i></button>
-                                    <button class="btn btn-sm btn-action delete" title="Xóa"><i class="fas fa-trash"></i></button>
-                                </td>
+                        <tbody id="candidate-table-body">
+                            <tr>
+                                <td colspan="7" style="text-align:center;">Đang tải dữ liệu...</td>
                             </tr>
                         </tbody>
                     </table>
-                    
-                    <div class="pagination-footer">
-                        <div class="pagination-controls">
-                            <button class="btn btn-secondary" disabled>Trước</button>
-                            <button class="btn btn-primary">1</button>
-                            <button class="btn btn-secondary">2</button>
-                            <button class="btn btn-secondary">3</button>
-                            <button class="btn btn-secondary">Sau</button>
-                        </div>
-                    </div>
-                </section>
-
+                </div>
             </div>
         </main>
     </div>
 
-<div class="modal-overlay" id="createCampaignModal">
-    <div class="modal-content">
-        
-        <div class="modal-header">
-            <h3><i class="fas fa-calendar-plus"></i> Tạo Chiến dịch Tuyển dụng Mới</h3>
-            <button class="modal-close-btn" id="closeModalBtn"><i class="fas fa-times"></i></button>
-        </div>
-        
-        <form class="modal-body" id="createCampaignForm">
-            
-            <div class="form-group">
-                <label for="campaignName">Tên Chiến dịch Tuyển dụng (*)</label>
-                <input type="text" id="campaignName" placeholder="Ví dụ: TVHK Đợt 2/2026 (Khối Cabin)" required>
-            </div>
+    <script>
+        const API_BASE_URL = 'http://localhost:5148/api';
+        const tableBody = document.getElementById('candidate-table-body');
+        const campaignSelect = document.getElementById('campaignFilter');
 
-            <div class="date-range-group">
-                <div class="form-group">
-                    <label for="startDate">Ngày Bắt đầu nhận hồ sơ (*)</label>
-                    <input type="date" id="startDate" required>
-                </div>
-                <div class="form-group">
-                    <label for="endDate">Ngày Kết thúc nhận hồ sơ (*)</label>
-                    <input type="date" id="endDate" required>
-                </div>
-            </div>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const token = localStorage.getItem('jwtToken');
+            if (!token) {
+                window.location.href = '../login.html';
+                return;
+            }
 
-            <div class="form-group">
-                <label for="campaignDepartment">Bộ phận Tuyển dụng (*)</label>
-                <select id="campaignDepartment" required>
-                    <option value="" disabled selected>Chọn bộ phận</option>
-                    <option value="cabin">Tiếp viên Hàng không (Cabin)</option>
-                    <option value="pilot">Phi công</option>
-                    <option value="engineer">Kỹ sư Bảo trì</option>
-                    <option value="ground">Nhân viên Mặt đất</option>
-                </select>
-            </div>
-            
-            <div class="form-group">
-                <label for="campaignDesc">Mô tả Tóm tắt Chiến dịch</label>
-                <textarea id="campaignDesc" rows="3" placeholder="Mô tả chi tiết về yêu cầu và mục tiêu của đợt tuyển dụng này."></textarea>
-            </div>
+            // Hiển thị tên Admin
+            document.getElementById('user-display-name').textContent = localStorage.getItem('userFullName') || "Quản trị viên";
+            document.getElementById('logout-link').addEventListener('click', () => { localStorage.clear(); window.location.href = '../login.html'; });
 
-            <div class="form-group">
-                <label for="reviewerRole">Vai trò Giám khảo (Mẫu đánh giá)</label>
-                <select id="reviewerRole">
-                    <option value="default">Mẫu đánh giá Tiêu chuẩn</option>
-                    <option value="custom">Mẫu đánh giá Phi công</option>
-                </select>
-            </div>
-            
-        </form>
+            // 1. Tải danh sách chiến dịch để nạp vào Dropdown Filter
+            await loadCampaignsOptions();
 
-        <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" id="cancelCampaignBtn">Hủy</button>
-            <button type="submit" class="btn btn-primary" form="createCampaignForm">
-                <i class="fas fa-save"></i> Lưu Chiến dịch
-            </button>
-        </div>
-        
-    </div>
-</div>
+            // 2. Tải danh sách ứng viên (Applications)
+            loadApplications();
 
-<script>
-    document.addEventListener("DOMContentLoaded", () => {
-        // Giả lập tên cho vai trò Quản trị viên
-        const displayNameElement = document.getElementById('user-display-name');
-        displayNameElement.textContent = localStorage.getItem('userFullName') || "Quản trị viên";
-        
-        // --- Script xử lý Modal ---
-        const modal = document.getElementById('createCampaignModal');
-        const openBtn = document.querySelector('.create-campaign-btn');
-        const closeBtn = document.getElementById('closeModalBtn');
-        const cancelBtn = document.getElementById('cancelCampaignBtn');
+            // 3. Gắn sự kiện lọc
+            document.getElementById('searchInput').addEventListener('input', debounce(loadApplications, 500));
+            document.getElementById('campaignFilter').addEventListener('change', loadApplications);
+            document.getElementById('roundFilter').addEventListener('change', loadApplications);
+        });
 
-        function toggleModal() {
-            modal.classList.toggle('show');
+        // Hàm tiện ích Debounce
+        function debounce(func, delay) {
+            let timeout;
+            return function (...args) {
+                clearTimeout(timeout);
+                timeout = setTimeout(() => func.apply(this, args), delay);
+            };
         }
 
-        if (openBtn) openBtn.addEventListener('click', toggleModal);
-        if (closeBtn) closeBtn.addEventListener('click', toggleModal);
-        if (cancelBtn) cancelBtn.addEventListener('click', toggleModal);
-
-        // Đóng modal khi click ra ngoài (modal-overlay)
-        if (modal) {
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) {
-                    toggleModal();
+        // Tải danh sách chiến dịch cho dropdown
+        async function loadCampaignsOptions() {
+            try {
+                const res = await fetch(`${API_BASE_URL}/Campaign`, {
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem('jwtToken')}` }
+                });
+                if (res.ok) {
+                    const campaigns = await res.json();
+                    campaigns.forEach(camp => {
+                        const option = document.createElement('option');
+                        option.value = camp.campaignID; // Đảm bảo đúng tên biến ID
+                        option.textContent = camp.name;
+                        campaignSelect.appendChild(option);
+                    });
                 }
+            } catch (e) { console.error("Lỗi tải chiến dịch:", e); }
+        }
+
+        // Tải danh sách hồ sơ (Applications)
+        async function loadApplications() {
+            tableBody.innerHTML = `
+        <tr>
+            <td colspan="7" style="text-align:center; padding: 20px;">
+                <i class="fas fa-spinner fa-spin"></i> Đang cập nhật dữ liệu...
+            </td>
+        </tr>`;
+
+            const search = document.getElementById('searchInput').value;
+            const campaignId = document.getElementById('campaignFilter').value;
+            const round = document.getElementById('roundFilter').value;
+
+            // Xây dựng URL với Query String
+            // LƯU Ý: Bạn cần đảm bảo Backend có API GET /Application hỗ trợ lọc
+            // Nếu chưa có, bạn cần vào ApplicationController.cs thêm [HttpGet] nhận params
+            let url = `${API_BASE_URL}/Application?search=${encodeURIComponent(search)}`;
+            if (campaignId) url += `&campaignId=${campaignId}`;
+            if (round) url += `&round=${encodeURIComponent(round)}`;
+
+            try {
+                const res = await fetch(url, {
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem('jwtToken')}` }
+                });
+
+                if (res.ok) {
+                    const apps = await res.json();
+                    renderTable(apps);
+                } else {
+                    tableBody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:red;">Không thể tải dữ liệu.</td></tr>';
+                }
+            } catch (error) {
+                console.error(error);
+                tableBody.innerHTML = '<tr><td colspan="7" style="text-align:center;">Lỗi kết nối Server.</td></tr>';
+            }
+        }
+
+        function renderTable(applications) {
+            tableBody.innerHTML = '';
+            if (applications.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="7" style="text-align:center;">Không tìm thấy hồ sơ nào.</td></tr>';
+                return;
+            }
+
+            applications.forEach(app => {
+                // Xử lý màu sắc trạng thái
+                let statusClass = 'tag-examiner'; // Mặc định màu vàng
+                if (app.status === 'Passed' || app.status === 'Approved') statusClass = 'tag-candidate'; // Xanh lá
+                if (app.status === 'Rejected') statusClass = 'tag-admin'; // Đỏ
+
+                // Xử lý dữ liệu an toàn (tránh null)
+                const candidateName = app.candidate ? app.candidate.fullName : 'N/A';
+                const candidateEmail = app.candidate ? app.candidate.email : '';
+                const campaignName = app.campaign ? app.campaign.name : 'N/A';
+                const date = new Date(app.appliedDate).toLocaleDateString('vi-VN');
+
+                const row = `
+                    <tr>
+                        <td data-label="ID">${app.applicationID}</td>
+                        <td data-label="Ứng viên">
+                            <strong>${candidateName}</strong><br>
+                            <span style="font-size:0.85em; color:#666;">${candidateEmail}</span>
+                        </td>
+                        <td data-label="Chiến dịch">${campaignName}</td>
+                        <td data-label="Vòng">${app.currentRound || 'CV'}</td>
+                        <td data-label="Trạng thái"><span class="tag ${statusClass}">${app.status}</span></td>
+                        <td data-label="Ngày nộp">${date}</td>
+                        <td data-label="Hành động">
+                            <button class="btn btn-secondary btn-sm" onclick="viewDetail('${app.applicationID}')">
+                                <i class="fas fa-eye"></i> Xem
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                tableBody.insertAdjacentHTML('beforeend', row);
             });
         }
-    });
-</script>
+
+        window.viewDetail = (id) => {
+            // Chuyển hướng đến trang chi tiết (Bạn sẽ cần tạo trang này sau hoặc dùng Modal)
+            // Tạm thời alert
+            alert("Tính năng xem chi tiết ID: " + id + " đang phát triển.");
+            // window.location.href = `Admin_ApplicationDetail.html?id=${id}`;
+        };
+    </script>
 </body>
+
 </html>

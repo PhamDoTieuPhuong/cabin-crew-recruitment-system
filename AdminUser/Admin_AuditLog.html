@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Nhật ký Hệ thống | CCRPMS</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header"><i class="fas fa-plane-up"></i> <span>CCRPMS</span></div>
+            <nav class="sidebar-nav">
+                <a href="Admin_Dashboard.html" class="nav-item"><i class="fas fa-house"></i> <span>Trang chủ</span></a>
+                <a href="Admin_Campaign.html" class="nav-item"><i class="fas fa-calendar-plus"></i> <span>Chiến
+                        dịch</span></a>
+                <a href="Admin_CandidateManagement.html" class="nav-item"><i class="fas fa-users"></i> <span>Hồ sơ Ứng
+                        viên</span></a>
+                <a href="Admin_ManageSchedule.html" class="nav-item"><i class="fas fa-calendar-alt"></i> <span>Lịch
+                        hẹn</span></a>
+                <a href="Admin_UserManagement.html" class="nav-item"><i class="fas fa-users-gear"></i> <span>Tài
+                        khoản</span></a>
+                <a href="Admin_ManageTests.html" class="nav-item"><i class="fas fa-file-pen"></i> <span>Quản lý Đề thi</span>
+                </a>
+                <a href="Admin_EvaluationTemplates.html" class="nav-item"><i class="fas fa-file-contract"></i> <span>Mẫu
+                        đánh giá</span></a>
+                <a href="Admin_Reports.html" class="nav-item"><i class="fas fa-chart-pie"></i> <span>Báo cáo</span></a>
+                <a href="Admin_AuditLog.html" class="nav-item active"><i class="fas fa-clipboard-list"></i> <span>Nhật
+                        ký</span></a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" id="logout-link" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Đăng xuất</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-navbar">
+                <h1>Nhật ký Hệ thống (Audit Log)</h1>
+                <div class="user-menu">
+                    <a href="Admin_Notifications.html" class="icon-button"
+                        style="color:var(--color-text-muted); font-size:1.2rem;">
+                        <i class="fas fa-bell"></i>
+                    </a>
+                    <div class="user-profile">
+                        <span id="user-display-name">Quản trị viên</span>
+                        <i class="fas fa-user-circle" style="font-size: 2rem; color: var(--color-primary);"></i>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-container">
+                <div class="header-tools">
+                    <div class="search-filter-group" style="width:100%">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="Tìm kiếm log...">
+                        </div>
+                        <select id="actionFilter" class="form-control" style="width: auto;">
+                            <option value="">Tất cả hành động</option>
+                            <option value="CREATE">CREATE</option>
+                            <option value="UPDATE">UPDATE</option>
+                            <option value="DELETE">DELETE</option>
+                        </select>
+                        <input type="date" id="startDate" class="form-control" style="width: auto;">
+                        <input type="date" id="endDate" class="form-control" style="width: auto;">
+                    </div>
+                </div>
+
+                <div class="card table-container" style="padding: 0; border: none;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Thời gian</th>
+                                <th>Người dùng</th>
+                                <th>Hành động</th>
+                                <th>Đối tượng</th>
+                                <th>Mô tả</th>
+                                <th>Chi tiết</th>
+                            </tr>
+                        </thead>
+                        <tbody id="audit-table-body">
+                            <tr>
+                                <td colspan="6" style="text-align:center">Đang tải...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="detailModal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3>Chi tiết Log</h3>
+                <button class="btn-secondary btn-sm"
+                    onclick="document.getElementById('detailModal').classList.remove('show')"><i
+                        class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <pre id="jsonContent"
+                    style="background: #f8f9fa; padding: 1rem; border-radius: 8px; overflow: auto; max-height: 400px; font-family: monospace;"></pre>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:5148/api';
+        const tbody = document.getElementById('audit-table-body');
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const token = localStorage.getItem('jwtToken');
+            if (!token) {
+                window.location.href = '../login.html';
+                return;
+            }
+
+            // 1. Auth & Logout Logic
+            const userFullName = localStorage.getItem('userFullName');
+            document.getElementById('user-display-name').textContent = userFullName || "Quản trị viên";
+            document.getElementById('logout-link').addEventListener('click', (e) => {
+                e.preventDefault();
+                localStorage.clear();
+                window.location.href = '../login.html';
+            });
+
+            // Close modal when click outside
+            const modal = document.getElementById('detailModal');
+            if (modal) {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.classList.remove('show');
+                    }
+                });
+            }
+
+            // 2. Load dữ liệu lần đầu & Gắn sự kiện filter
+            loadAuditLogs();
+
+            // 3. Xử lý Tìm kiếm/Filter
+            document.getElementById('actionFilter').addEventListener('change', loadAuditLogs);
+            document.getElementById('startDate').addEventListener('change', loadAuditLogs);
+            document.getElementById('endDate').addEventListener('change', loadAuditLogs);
+
+            const searchInput = document.getElementById('searchInput');
+            let timeout = null;
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    clearTimeout(timeout);
+                    timeout = setTimeout(() => {
+                        loadAuditLogs();
+                    }, 500);
+                });
+            }
+        });
+
+        async function loadAuditLogs() {
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center">Đang tải dữ liệu...</td></tr>';
+
+            const searchTerm = document.getElementById('searchInput').value;
+            const actionType = document.getElementById('actionFilter').value;
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            const token = localStorage.getItem('jwtToken');
+
+            const params = new URLSearchParams();
+            if (searchTerm) params.append('search', searchTerm);
+            if (actionType) params.append('action', actionType);
+            if (startDate) params.append('startDate', startDate);
+            if (endDate) params.append('endDate', endDate);
+
+            // Giữ nguyên API GET /Audit
+            const url = `${API_BASE_URL}/Audit?${params.toString()}`;
+
+            try {
+                const res = await fetch(url, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (res.ok) {
+                    const logs = await res.json();
+                    renderTable(logs);
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:red">Lỗi tải dữ liệu.</td></tr>';
+                }
+            } catch (e) {
+                console.error(e);
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:red">Lỗi kết nối server.</td></tr>';
+            }
+        }
+
+        function renderTable(logs) {
+            tbody.innerHTML = '';
+
+            if (logs.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center">Không tìm thấy nhật ký nào.</td></tr>';
+                return;
+            }
+
+            logs.forEach(log => {
+                // Format ngày giờ
+                const date = new Date(log.timestamp).toLocaleString('vi-VN');
+
+                // Lấy class tag từ Admin_AuditLog.css
+                const actionClass = log.action && log.action.toLowerCase().includes('create') ? 'tag-create' :
+                    log.action && log.action.toLowerCase().includes('update') ? 'tag-update' :
+                        log.action && log.action.toLowerCase().includes('delete') ? 'tag-delete' :
+                            'tag-user';
+
+                // Encode JSON để truyền vào nút Xem
+                const safeDetails = encodeURIComponent(log.details || "{}");
+
+                const row = `
+                <tr>
+                    <td data-label="Thời gian">${date}</td>
+                    <td data-label="Người dùng"><strong>${log.userName || log.userId || 'N/A'}</strong></td>
+                    <td data-label="Loại hành động"><span class="tag ${actionClass}">${log.action || 'N/A'}</span></td>
+                    <td data-label="Đối tượng">${log.entityType || 'N/A'}: ${log.entityId || 'N/A'}</td>
+                    <td data-label="Mô tả" style="max-width:300px;">${log.description || 'Không có mô tả chi tiết'}</td>
+                    <td data-label="Chi tiết">
+                        <button class="btn btn-secondary btn-sm" onclick="viewDetail('${safeDetails}')">
+                            <i class="fas fa-eye"></i> Xem
+                        </button>
+                    </td>
+                </tr>
+            `;
+                tbody.insertAdjacentHTML('beforeend', row);
+            });
+        }
+
+        // Hàm global để nút trong HTML gọi được
+        window.viewDetail = (encodedJson) => {
+            const modal = document.getElementById('detailModal');
+            try {
+                const jsonStr = decodeURIComponent(encodedJson);
+                const jsonObj = JSON.parse(jsonStr);
+                document.getElementById('jsonContent').textContent = JSON.stringify(jsonObj, null, 4); // Pretty print
+                modal.classList.add('show');
+            } catch (e) {
+                document.getElementById('jsonContent').textContent = decodeURIComponent(encodedJson);
+                modal.classList.add('show');
+            }
+        };
+    </script>
+</body>
+
+</html>

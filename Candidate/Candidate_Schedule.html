@@ -1,136 +1,162 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lịch hẹn | CCRPMS</title>
-    <link rel="stylesheet" href="Candidate_Schedule.css">
-    
+    <title>Lịch trình của tôi | CCRPMS</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
+
 <body>
-
     <div class="app-layout">
-        
         <aside class="sidebar">
-            <div class="sidebar-header">
-                <i class="fas fa-plane-up"></i>
-                <span>CCRPMS</span>
-            </div>
-            
+            <div class="sidebar-header"><i class="fas fa-plane-up"></i> <span>CCRPMS</span></div>
             <nav class="sidebar-nav">
-                <a href="Candidate_Dashboard.html" class="nav-item"> <i class="fas fa-house"></i>
-                    <span>Trang chủ</span>
-                </a>
-                <a href="Candidate_Profile.html" class="nav-item">
-                    <i class="fas fa-file-lines"></i>
-                    <span>Hồ sơ của tôi</span>
-                </a>
-                <a href="Candidate_Campaigns.html" class="nav-item">
-                    <i class="fas fa-briefcase"></i>
-                    <span>Các đợt Tuyển dụng</span>
-                </a>
-                <a href="Candidate_PromotionExam.html" class="nav-item">
-                    <i class="fas fa-award"></i>
-                    <span>Thi Thăng hạng</span>
-                </a>
-                <a href="Candidate_ResultHistory.html" class="nav-item">
-                    <i class="fas fa-chart-bar"></i>
-                    <span>Kết quả</span>
-                </a>
+                <a href="Candidate_Dashboard.html" class="nav-item"><i class="fas fa-house"></i> <span>Trang
+                        chủ</span></a>
+                <a href="Candidate_Profile.html" class="nav-item"><i class="fas fa-id-card"></i> <span>Hồ sơ cá
+                        nhân</span></a>
+                <a href="Candidate_Campaigns.html" class="nav-item"><i class="fas fa-briefcase"></i> <span>Đợt tuyển
+                        dụng</span></a>
+                <a href="Candidate_Schedule.html" class="nav-item active"><i class="fas fa-calendar-alt"></i> <span>Lịch
+                        trình</span></a>
+                <a href="Candidate_PromotionExam.html" class="nav-item"><i class="fas fa-laptop-code"></i> <span>Thi
+                        thăng hạng</span></a>
+                <a href="Candidate_ResultHistory.html" class="nav-item"><i class="fas fa-history"></i> <span>Kết
+                        quả</span></a>
             </nav>
-
-            <div class="sidebar-footer">
-                <a href="login.html" class="nav-item"> <i class="fas fa-right-from-bracket"></i>
-                    <span>Đăng xuất</span>
-                </a>
-            </div>
+            <div class="sidebar-footer"><a href="#" id="logout-link" class="nav-item"><i
+                        class="fas fa-sign-out-alt"></i> <span>Đăng xuất</span></a></div>
         </aside>
 
         <main class="main-content">
-            
             <header class="top-navbar">
-                <h1>Lịch hẹn của tôi</h1>
+                <h1>Lịch Phỏng vấn & Kiểm tra</h1>
                 <div class="user-menu">
-                    <a href="Candidate_Notifications.html" class="icon-button" aria-label="Thông báo">
+                    <a href="Candidate_Notifications.html" class="icon-button"
+                        style="color:var(--color-text-muted); font-size:1.2rem; position: relative;">
                         <i class="fas fa-bell"></i>
-                        <span class="badge">3</span>
+                        <span class="badge"
+                            style="display:none; position:absolute; top:-5px; right:-5px; background:red; color:white; font-size:0.7rem; padding:2px 6px; border-radius:10px;">0</span>
                     </a>
-                    <div class="user-profile">
-                        <span>Lâm Minh Thành</span>
-                        <i class="fas fa-user-circle"></i>
+                    <div class="user-profile" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                        <i class="fas fa-user-circle" style="font-size:2rem; color:var(--color-primary)"></i>
+                        <span id="user-display-name" style="font-weight: 600; font-size: 1rem;">Đang tải...</span>
                     </div>
                 </div>
             </header>
 
-            <div class="schedule-container">
-
-                <section class="schedule-group">
-                    <h2>Lịch hẹn sắp tới</h2>
-                    
-                    <div class="schedule-item">
-                        <div class="schedule-date-card">
-                            <span class="month">Tháng 11</span>
-                            <span class="day">25</span>
-                            <span class="weekday">Thứ Ba</span>
-                        </div>
-                        <div class="schedule-details-card">
-                            <span class="schedule-status upcoming">Sắp diễn ra</span>
-                            <h3>Phỏng vấn Vòng 1 - Tiếp viên Hàng không (Đợt 1/2026)</h3>
-                            <div class="schedule-info">
-                                <p><i class="fas fa-clock"></i> 09:30 Sáng - 10:00 Sáng</p>
-                                <p><i class="fas fa-map-marker-alt"></i> P.102, Tòa nhà A, Học viện Hàng không</p>
-                            </div>
-                            <div class="schedule-actions">
-                                <a href="#" class="button-secondary">Thêm vào lịch</a>
-                                <a href="#" class="button-secondary">Xem chi tiết</a> 
-                            </div>
-                        </div>
+            <div class="page-container">
+                <div id="schedule-list" class="schedule-container">
+                    <div style="text-align: center; color: #666; margin-top: 50px;">
+                        <i class="fas fa-spinner fa-spin fa-2x"></i>
+                        <p style="margin-top: 10px;">Đang tải lịch trình...</p>
                     </div>
-                    
-                </section>
-
-                <section class="schedule-group">
-                    <h2>Lịch sử hẹn</h2>
-                    
-                    <div class="schedule-item history">
-                        <div class="schedule-date-card">
-                            <span class="month">Tháng 10</span>
-                            <span class="day">30</span>
-                            <span class="weekday">Thứ Năm</span>
-                        </div>
-                        <div class="schedule-details-card">
-                            <span class="schedule-status completed">Đã hoàn thành</span>
-                            <h3>Kiểm tra Sức khỏe (Đầu vào)</h3>
-                            <div class="schedule-info">
-                                <p><i class="fas fa-clock"></i> 14:00 Chiều</p>
-                                <p><i class="fas fa-map-marker-alt"></i> Trung tâm Y tế Hàng không</p>
-                            </div>
-                            <div class="schedule-actions">
-                                <a href="Candidate_ReviewDetail.html" class="button-secondary">Xem kết quả</a> 
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="schedule-item history">
-                        <div class="schedule-date-card">
-                            <span class="month">Tháng 10</span>
-                            <span class="day">15</span>
-                            <span class="weekday">Thứ Tư</span>
-                        </div>
-                        <div class="schedule-details-card">
-                            <span class="schedule-status cancelled">Đã hủy</span>
-                            <h3>Phỏng vấn (Đợt 9/2025)</h3>
-                            <div class="schedule-info">
-                                <p><i class="fas fa-clock"></i> 10:00 Sáng</p>
-                            </div>
-                        </div>
-                    </div>
-
-                </section>
+                </div>
             </div>
         </main>
     </div>
 
+    <script>
+        const API_BASE_URL = 'http://localhost:5148/api';
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            const token = localStorage.getItem('jwtToken');
+            if (!token) { window.location.href = '../login.html'; return; }
+
+            // --- CẬP NHẬT TÊN HIỂN THỊ ---
+            const fullName = localStorage.getItem('fullName');
+            const nameEl = document.getElementById('user-display-name');
+            if (nameEl) nameEl.textContent = fullName || "Ứng viên";
+
+            // Logic Đăng xuất
+            document.getElementById('logout-link').addEventListener('click', () => {
+                localStorage.clear(); window.location.href = '../login.html';
+            });
+
+            await loadMySchedule(token);
+            updateNotificationCount(token);
+        });
+
+        async function loadMySchedule(token) {
+            const container = document.getElementById('schedule-list');
+            try {
+                // Gọi API lấy lịch hẹn thật
+                const res = await fetch(`${API_BASE_URL}/Schedule/my-schedule`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (res.ok) {
+                    const schedules = await res.json();
+                    container.innerHTML = ''; // Xóa loading spinner
+
+                    if (schedules.length === 0) {
+                        container.innerHTML = `
+                            <div class="empty-state" style="text-align:center; padding:50px; color: #888;">
+                                <i class="far fa-calendar-times fa-3x" style="margin-bottom:15px; opacity:0.5;"></i>
+                                <p>Bạn chưa có lịch hẹn nào.</p>
+                            </div>`;
+                        return;
+                    }
+
+                    schedules.forEach(s => {
+                        const dateObj = new Date(s.startTime);
+                        const day = dateObj.getDate();
+                        const month = dateObj.toLocaleString('vi-VN', { month: 'long' });
+                        const time = dateObj.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+
+                        // Map loại lịch sang màu sắc/icon
+                        let iconClass = 'fa-calendar-check';
+                        let typeLabel = 'Phỏng vấn';
+                        let colorClass = 'tag-upcoming'; // Class CSS mặc định (có thể cần style thêm)
+
+                        if (s.type === 'OnlineTest') { iconClass = 'fa-laptop'; typeLabel = 'Thi Online'; colorClass = 'tag-warning'; }
+                        if (s.type === 'HealthCheck') { iconClass = 'fa-heartbeat'; typeLabel = 'Khám sức khỏe'; colorClass = 'tag-info'; }
+
+                        const html = `
+                            <div class="card" style="display: flex; gap: 1.5rem; align-items: center; margin-bottom: 1.5rem;">
+                                <div style="background: var(--color-bg-body, #f8f9fa); padding: 1rem; border-radius: 8px; text-align: center; min-width: 90px; border: 1px solid var(--color-border, #ddd);">
+                                    <span style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--color-text-muted, #6c757d); text-transform: uppercase;">${month}</span>
+                                    <span style="display: block; font-size: 2rem; font-weight: 700; color: var(--color-primary, #0d6efd);">${day}</span>
+                                </div>
+                                <div style="flex: 1;">
+                                    <h3 style="margin-bottom: 0.5rem; font-size: 1.1rem;">${s.title}</h3>
+                                    <p style="color: var(--color-text-muted, #6c757d); margin-bottom: 0.5rem; font-size: 0.95rem;">
+                                        <i class="far fa-clock"></i> ${time} &nbsp;|&nbsp;
+                                        <i class="fas fa-map-marker-alt"></i> ${s.location || 'Online'}
+                                    </p>
+                                    <span class="tag ${colorClass}" style="display:inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; background: #e7f1ff; color: #0d6efd;">${typeLabel}</span>
+                                </div>
+                                <button class="btn btn-secondary" onclick="alert('Chi tiết: ${s.description || 'Không có mô tả thêm.'}')">Chi tiết</button>
+                            </div>
+                        `;
+                        container.insertAdjacentHTML('beforeend', html);
+                    });
+                } else {
+                    container.innerHTML = '<p style="color:red; text-align:center; padding: 20px;">Không thể tải dữ liệu lịch trình.</p>';
+                }
+            } catch (e) {
+                console.error(e);
+                container.innerHTML = '<p style="color:red; text-align:center; padding: 20px;">Lỗi kết nối đến máy chủ.</p>';
+            }
+        }
+
+        async function updateNotificationCount(token) {
+            try {
+                const res = await fetch(`${API_BASE_URL}/Notification/unread-count`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    const badge = document.querySelector('.badge'); // Lưu ý: HTML header chưa có class .badge, cần thêm nếu muốn hiện
+                    // Nếu badge chưa tồn tại trong HTML tĩnh, đoạn này sẽ không chạy lỗi nhưng cũng không hiện gì.
+                    // Đã thêm thẻ badge ảo vào JS ở trên nhưng HTML gốc chưa có. 
+                    // Nếu muốn hiện badge, cần thêm thẻ span vào icon chuông trong header HTML.
+                }
+            } catch (e) { }
+        }
+    </script>
 </body>
+
 </html>

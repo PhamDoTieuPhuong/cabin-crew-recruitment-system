@@ -1,119 +1,177 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thi Thăng hạng | CCRPMS</title>
-    <link rel="stylesheet" href="Candidate_Base.css"> 
-    <link rel="stylesheet" href="Candidate_PromotionExam.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
+
 <body>
-
     <div class="app-layout">
-        
         <aside class="sidebar">
-            <div class="sidebar-header">
-                <i class="fas fa-plane-up"></i>
-                <span>CCRPMS</span>
-            </div>
-            
-    <nav class="sidebar-nav">
-    <a href="Candidate_Dashboard.html" class="nav-item">
-        <i class="fas fa-house"></i>
-        <span>Trang chủ</span>
-    </a>
-    <a href="Candidate_Profile.html" class="nav-item">
-        <i class="fas fa-file-lines"></i>
-        <span>Hồ sơ của tôi</span>
-    </a>
-    <a href="Candidate_Campaigns.html" class="nav-item">
-        <i class="fas fa-briefcase"></i>
-        <span>Các đợt Tuyển dụng</span>
-    </a>
-    <a href="Candidate_PromotionExam.html" class="nav-item active">
-        <i class="fas fa-award"></i>
-        <span>Thi Thăng hạng</span>
-    </a>
-    <a href="Candidate_ResultHistory.html" class="nav-item">
-        <i class="fas fa-chart-bar"></i>
-        <span>Kết quả</span>
-    </a>
-</nav>
-
-            <div class="sidebar-footer">
-                <a href="login.html" class="nav-item">
-                    <i class="fas fa-right-from-bracket"></i>
-                    <span>Đăng xuất</span>
-                </a>
-            </div>
+            <div class="sidebar-header"><i class="fas fa-plane-up"></i> <span>CCRPMS</span></div>
+            <nav class="sidebar-nav">
+                <a href="Candidate_Dashboard.html" class="nav-item"><i class="fas fa-house"></i> <span>Trang
+                        chủ</span></a>
+                <a href="Candidate_Profile.html" class="nav-item"><i class="fas fa-id-card"></i> <span>Hồ sơ cá
+                        nhân</span></a>
+                <a href="Candidate_Campaigns.html" class="nav-item"><i class="fas fa-briefcase"></i> <span>Đợt tuyển
+                        dụng</span></a>
+                <a href="Candidate_Schedule.html" class="nav-item"><i class="fas fa-calendar-alt"></i> <span>Lịch
+                        trình</span></a>
+                <a href="Candidate_PromotionExam.html" class="nav-item active"><i class="fas fa-laptop-code"></i>
+                    <span>Thi thăng hạng</span></a>
+                <a href="Candidate_ResultHistory.html" class="nav-item"><i class="fas fa-history"></i> <span>Kết
+                        quả</span></a>
+            </nav>
+            <div class="sidebar-footer"><a href="#" id="logout-link" class="nav-item"><i
+                        class="fas fa-sign-out-alt"></i> <span>Đăng xuất</span></a></div>
         </aside>
 
         <main class="main-content">
-            
             <header class="top-navbar">
-                <h1>Quản lý Bài thi Thăng hạng</h1>
+                <h1>Hệ thống Bài thi Trực tuyến</h1>
                 <div class="user-menu">
-                    <a href="Candidate_Notifications.html" class="icon-button" aria-label="Thông báo">
+                    <a href="Candidate_Notifications.html" class="icon-button"
+                        style="color:var(--color-text-muted); font-size:1.2rem; position: relative;">
                         <i class="fas fa-bell"></i>
-                        <span class="badge">3</span>
+                        <span class="badge"
+                            style="display:none; position:absolute; top:-5px; right:-5px; background:red; color:white; font-size:0.7rem; padding:2px 6px; border-radius:10px;">0</span>
                     </a>
-                    <div class="user-profile">
-                        <span id="user-display-name">Phạm Đỗ Tiểu Phương</span>
-                        <i class="fas fa-user-circle"></i>
+                    <div class="user-profile" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                        <i class="fas fa-user-circle" style="font-size:2rem; color:var(--color-primary)"></i>
+                        <span id="user-display-name" style="font-weight: 600; font-size: 1rem;">Đang tải...</span>
                     </div>
                 </div>
             </header>
 
-            <div class="exam-result-container">
-                
-                <section class="section-group">
-                    <h2><i class="fas fa-pencil-alt"></i> Bài thi Sắp tới / Đang chờ</h2>
-                    
-                    <div class="exam-item card status-ready">
-                        <div class="exam-info">
-                            <h3>Kiến thức Chuyên môn T.V. Trưởng (Kỳ 2/2025)</h3>
-                            <p class="exam-detail"><i class="fas fa-calendar-day"></i> Ngày thi: <strong>28/11/2025</strong> | 08:00 Sáng</p>
-                            <p class="exam-detail"><i class="fas fa-clock"></i> Thời gian: 90 phút | Hình thức: Online</p>
-                        </div>
-                        <div class="exam-actions">
-                            <span class="status-badge ready">Sẵn sàng</span>
-                            <a href="#" class="button-primary">
-                                <i class="fas fa-sign-in-alt"></i> Bắt đầu Thi
-                            </a>
-                        </div>
+            <div class="page-container">
+                <div class="grid-2" id="exam-list-container">
+                    <div style="grid-column: 1/-1; text-align: center; margin-top: 50px; color: #666;">
+                        <i class="fas fa-spinner fa-spin fa-2x"></i>
+                        <p style="margin-top: 15px;">Đang tải danh sách bài thi...</p>
                     </div>
-                    
-                    <div class="exam-item card status-pending">
-                        <div class="exam-info">
-                            <h3>Kiểm tra Anh Văn (Kỳ 2/2025)</h3>
-                            <p class="exam-detail"><i class="fas fa-calendar-day"></i> Ngày thi: <strong>05/12/2025</strong> | 14:00 Chiều</p>
-                            <p class="exam-detail"><i class="fas fa-clock"></i> Thời gian: 60 phút | Hình thức: Online</p>
-                        </div>
-                        <div class="exam-actions">
-                            <span class="status-badge pending">Chưa mở</span>
-                            <button class="button-disabled">
-                                Chưa đến giờ
-                            </button>
-                        </div>
-                    </div>
-                </section>
-
+                </div>
             </div>
         </main>
     </div>
 
-<script>
-    document.addEventListener("DOMContentLoaded", () => {
-        const userFullName = localStorage.getItem('userFullName'); 
-        const displayNameElement = document.getElementById('user-display-name');
-        
-        if (userFullName) {
-            displayNameElement.textContent = userFullName;
-        } else {
-             displayNameElement.textContent = "Ứng viên"; 
+    <script>
+        const API_BASE_URL = 'http://localhost:5148/api';
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            const token = localStorage.getItem('jwtToken');
+            if (!token) { window.location.href = '../login.html'; return; }
+
+            // --- CẬP NHẬT TÊN HIỂN THỊ ---
+            const fullName = localStorage.getItem('fullName');
+            const nameEl = document.getElementById('user-display-name');
+            if (nameEl) nameEl.textContent = fullName || "Ứng viên";
+
+            // Logic Đăng xuất
+            document.getElementById('logout-link').addEventListener('click', () => {
+                localStorage.clear(); window.location.href = '../login.html';
+            });
+
+            // Gọi API lấy bài thi
+            await loadMyTests(token);
+            updateNotificationCount(token);
+        });
+
+        async function loadMyTests(token) {
+            const container = document.getElementById('exam-list-container');
+
+            try {
+                // API lấy danh sách bài thi
+                const res = await fetch(`${API_BASE_URL}/Promotion/my-tests`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (res.ok) {
+                    const tests = await res.json();
+                    container.innerHTML = ''; // Xóa loading spinner
+
+                    if (tests.length === 0) {
+                        container.innerHTML = `
+                            <div style="grid-column: 1/-1; text-align: center; color: #666; margin-top: 50px;">
+                                <i class="fas fa-clipboard-check fa-3x" style="opacity: 0.5; margin-bottom: 15px;"></i>
+                                <p>Hiện tại bạn không có bài thi nào cần hoàn thành.</p>
+                            </div>`;
+                        return;
+                    }
+
+                    // Render dữ liệu thật ra HTML (Sử dụng cấu trúc .card chuẩn)
+                    tests.forEach(t => {
+                        const html = `
+                            <div class="card" style="display: flex; gap: 1rem;">
+                                <div style="font-size: 2.5rem; color: var(--color-primary, #0d6efd); padding: 0.5rem;">
+                                    <i class="fas fa-file-signature"></i>
+                                </div>
+                                <div style="flex: 1;">
+                                    <h3 style="margin-bottom: 0.5rem;">${t.testName}</h3>
+                                    <p style="color: var(--color-text-muted, #6c757d); margin-bottom: 0.5rem;">
+                                        <i class="fas fa-tag"></i> ${t.campaignName}
+                                    </p>
+                                    <div style="display: flex; gap: 1rem; font-size: 0.9rem; margin-bottom: 1rem; color: #555;">
+                                        <span><i class="fas fa-clock"></i> ${t.durationMinutes} phút</span>
+                                        <span><i class="fas fa-question-circle"></i> Trắc nghiệm</span>
+                                    </div>
+                                    <a href="Candidate_Exam.html?testId=${t.testID}" class="btn btn-primary" 
+                                       style="display: inline-block; padding: 0.5rem 1rem; background: var(--color-primary, #0d6efd); color: white; text-decoration: none; border-radius: 5px; font-weight: 600;">
+                                        <i class="fas fa-play"></i> Bắt đầu làm bài
+                                    </a>
+                                </div>
+                            </div>
+                        `;
+                        container.insertAdjacentHTML('beforeend', html);
+                    });
+                } else {
+                    container.innerHTML = '<p style="color:red; text-align:center; grid-column: 1/-1;">Lỗi tải dữ liệu bài thi.</p>';
+                }
+            } catch (e) {
+                console.error(e);
+                container.innerHTML = '<p style="color:red; text-align:center; grid-column: 1/-1;">Lỗi kết nối đến máy chủ.</p>';
+            }
         }
-    });
-</script>
+
+        async function updateNotificationCount(token) {
+            try {
+                const res = await fetch(`${API_BASE_URL}/Notification/unread-count`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    // Tạo badge ảo nếu chưa có trong HTML tĩnh
+                    let badge = document.querySelector('.badge');
+                    if (!badge) {
+                        const iconBtn = document.querySelector('.icon-button');
+                        if (iconBtn) {
+                            badge = document.createElement('span');
+                            badge.className = 'badge';
+                            badge.style.display = 'none';
+                            badge.style.position = 'absolute';
+                            badge.style.top = '-5px';
+                            badge.style.right = '-5px';
+                            badge.style.background = 'red';
+                            badge.style.color = 'white';
+                            badge.style.fontSize = '0.7rem';
+                            badge.style.padding = '2px 6px';
+                            badge.style.borderRadius = '10px';
+                            iconBtn.style.position = 'relative';
+                            iconBtn.appendChild(badge);
+                        }
+                    }
+
+                    if (badge && data.count > 0) {
+                        badge.style.display = 'flex';
+                        badge.textContent = data.count > 99 ? '99+' : data.count;
+                    }
+                }
+            } catch (e) { }
+        }
+    </script>
 </body>
+
 </html>

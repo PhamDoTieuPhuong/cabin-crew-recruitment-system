@@ -1,156 +1,229 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chi tiết Đánh giá | CCRPMS</title>
-    <link rel="stylesheet" href="Candidate_Base.css"> 
-    <link rel="stylesheet" href="Candidate_ReviewDetail.css">
+    <title>Thông báo của tôi | CCRPMS</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <link rel="stylesheet" href="Candidate_Notifications.css">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
+
 <body>
-
     <div class="app-layout">
-        
         <aside class="sidebar">
-            <div class="sidebar-header">
-                <i class="fas fa-plane-up"></i>
-                <span>CCRPMS</span>
-            </div>
-            
+            <div class="sidebar-header"><i class="fas fa-plane-up"></i> <span>CCRPMS</span></div>
             <nav class="sidebar-nav">
-                <a href="Candidate_Dashboard.html" class="nav-item">
-                    <i class="fas fa-house"></i>
-                    <span>Trang chủ</span>
-                </a>
-                <a href="Candidate_Profile.html" class="nav-item">
-                    <i class="fas fa-file-lines"></i>
-                    <span>Hồ sơ của tôi</span>
-                </a>
-                <a href="Candidate_Campaigns.html" class="nav-item">
-                    <i class="fas fa-briefcase"></i>
-                    <span>Các đợt Tuyển dụng</span>
-                </a>
-                <a href="Candidate_PromotionExam.html" class="nav-item">
-                    <i class="fas fa-award"></i>
-                    <span>Thi Thăng hạng</span>
-                </a>
-                <a href="Candidate_ResultHistory.html" class="nav-item active">
-                    <i class="fas fa-chart-bar"></i>
-                    <span>Kết quả</span>
-                </a>
+                <a href="Candidate_Dashboard.html" class="nav-item"><i class="fas fa-house"></i> <span>Trang
+                        chủ</span></a>
+                <a href="Candidate_Profile.html" class="nav-item"><i class="fas fa-id-card"></i> <span>Hồ sơ cá
+                        nhân</span></a>
+                <a href="Candidate_Campaigns.html" class="nav-item"><i class="fas fa-briefcase"></i> <span>Đợt tuyển
+                        dụng</span></a>
+                <a href="Candidate_Schedule.html" class="nav-item"><i class="fas fa-calendar-alt"></i> <span>Lịch
+                        trình</span></a>
+                <a href="Candidate_PromotionExam.html" class="nav-item"><i class="fas fa-laptop-code"></i> <span>Thi
+                        thăng hạng</span></a>
+                <a href="Candidate_ResultHistory.html" class="nav-item"><i class="fas fa-history"></i> <span>Kết
+                        quả</span></a>
             </nav>
-
             <div class="sidebar-footer">
-                <a href="login.html" class="nav-item">
-                    <i class="fas fa-right-from-bracket"></i>
-                    <span>Đăng xuất</span>
-                </a>
+                <a href="#" id="logout-link" class="nav-item"><i class="fas fa-sign-out-alt"></i> <span>Đăng
+                        xuất</span></a>
             </div>
         </aside>
 
         <main class="main-content">
-            
             <header class="top-navbar">
-                <h1>Chi tiết Đánh giá Hồ sơ</h1>
+                <h1>Thông Báo</h1>
                 <div class="user-menu">
-                    <a href="Candidate_Notifications.html" class="icon-button" aria-label="Thông báo">
+                    <a href="Candidate_Notifications.html" class="icon-button"
+                        style="color:var(--color-text-muted); font-size:1.2rem; position: relative;">
                         <i class="fas fa-bell"></i>
-                        <span class="badge">3</span>
+                        <span class="badge"
+                            style="display:none; position:absolute; top:-5px; right:-5px; background:red; color:white; font-size:0.7rem; padding:2px 6px; border-radius:10px;">0</span>
                     </a>
-                    <a href="Candidate_Profile.html" class="user-profile-link">
-                        <div class="user-profile">
-                            <span id="user-display-name">Phạm Đỗ Tiểu Phương</span>
-                            <i class="fas fa-user-circle"></i>
-                        </div>
-                    </a>
+                    <div class="user-profile" style="display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-user-circle" style="font-size:2rem; color:var(--color-primary)"></i>
+                        <span id="user-display-name" style="font-weight: 600; font-size: 1rem;">Đang tải...</span>
+                    </div>
                 </div>
             </header>
 
-            <div class="detail-container">
-
-                <div class="review-summary-header card status-pass">
-                    <div class="header-content">
-                        <h2>Đánh giá Phỏng vấn Vòng 1</h2>
-                        <p class="campaign-info">Chiến dịch: <strong>Tiếp viên Hàng không (Đợt 4/2025)</strong></p>
-                        <p class="reviewer-info"><i class="fas fa-user-tie"></i> Giám khảo: **Đã ẩn tên** | Ngày đánh giá: 30/11/2025</p>
+            <div class="page-container">
+                <div class="actions-bar">
+                    <div class="filter-group">
+                        <select id="filter-type" onchange="loadNotifications()">
+                            <option value="all">Tất cả thông báo</option>
+                            <option value="unread">Chưa đọc</option>
+                        </select>
                     </div>
-                    <div class="final-status-box">
-                        <span class="status-label">Trạng thái Cuối cùng</span>
-                        <h3 class="status-text pass">ĐỖ (PASS)</h3>
-                        <p class="final-score">Tổng điểm: <strong>85/100</strong></p>
+                    <button class="btn btn-primary" onclick="markAllAsRead()">
+                        <i class="fas fa-check-double"></i> Đánh dấu đã đọc tất cả
+                    </button>
+                </div>
+
+                <div id="notification-container" class="notification-container">
+                    <div class="notification-item">
+                        <div class="notif-header">
+                            <div style="width: 200px; height: 20px; background: #eee; border-radius: 4px;"></div>
+                        </div>
+                        <div style="width: 100%; height: 15px; background: #eee; border-radius: 4px; margin-top: 10px;">
+                        </div>
                     </div>
                 </div>
-                
-                <div class="score-detail-grid">
-                    
-                    <div class="score-panel">
-                        <section class="card">
-                            <h3><i class="fas fa-list-ol"></i> Điểm số Chi tiết</h3>
-                            
-                            <table class="score-table">
-                                <thead>
-                                    <tr>
-                                        <th>Tiêu chí Đánh giá</th>
-                                        <th class="text-center">Thang điểm</th>
-                                        <th class="text-center">Điểm Đạt được</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr class="pass-row">
-                                        <td>1. Ngoại hình & Tiêu chuẩn Cơ thể</td>
-                                        <td class="text-center">20</td>
-                                        <td class="text-center score-value">18</td>
-                                    </tr>
-                                    <tr class="pass-row">
-                                        <td>2. Tiếng Anh Giao tiếp & Phát âm</td>
-                                        <td class="text-center">30</td>
-                                        <td class="text-center score-value">25</td>
-                                    </tr>
-                                     <tr class="pass-row">
-                                        <td>3. Kỹ năng Giao tiếp & Ứng xử</td>
-                                        <td class="text-center">50</td>
-                                        <td class="text-center score-value">42</td>
-                                    </tr>
-                                </tbody>
-                                <tfoot>
-                                     <tr>
-                                        <td colspan="2" class="total-label">Tổng cộng</td>
-                                        <td class="text-center final-total">85/100</td>
-                                    </tr>
-                                </tfoot>
-                            </table>
-                        </section>
-                    </div>
-
-                    <div class="comment-panel">
-                        <section class="card">
-                            <h3><i class="fas fa-comment-dots"></i> Nhận xét Chung của Giám khảo</h3>
-                            
-                            <div class="comment-group">
-                                <h4>Nhận xét về Tiếng Anh (Điểm: 25/30)</h4>
-                                <p class="comment-text">Ứng viên có ngữ âm rõ ràng, sử dụng từ vựng phong phú. Cần cải thiện tốc độ nói trong các tình huống áp lực.</p>
-                            </div>
-                            
-                            <div class="comment-group">
-                                <h4>Nhận xét về Giao tiếp (Điểm: 42/50)</h4>
-                                <p class="comment-text">Khả năng xử lý tình huống tốt, thể hiện sự điềm tĩnh và thái độ chuyên nghiệp. Ngoại hình đạt chuẩn, phù hợp với tiêu chí của Hàng không.</p>
-                            </div>
-
-                             <div class="comment-group">
-                                <h4>Khuyến nghị (Mục này thường chỉ Giám khảo xem)</h4>
-                                <p class="comment-text text-light">Đề xuất chuyển thẳng sang vòng Khám sức khỏe, không cần thêm vòng phỏng vấn kỹ năng.</p>
-                            </div>
-                        </section>
-                    </div>
-                </div>
-                
-                <a href="Candidate_ResultHistory.html" class="button-back">
-                    <i class="fas fa-arrow-left"></i> Quay lại Lịch sử Kết quả
-                </a>
-
             </div>
         </main>
     </div>
+
+    <script src="../js/api.js"></script>
+    <script>
+        const API_BASE_URL = 'http://localhost:5148/api';
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            const token = localStorage.getItem('jwtToken');
+            if (!token) { window.location.href = '../login.html'; return; }
+
+            // 1. Hiển thị tên user
+            const savedName = localStorage.getItem('fullName');
+            if (document.getElementById('user-display-name')) {
+                document.getElementById('user-display-name').textContent = savedName || "Ứng viên";
+            }
+
+            // 2. Xử lý Logout
+            document.getElementById('logout-link').addEventListener('click', () => {
+                localStorage.clear(); window.location.href = '../login.html';
+            });
+
+            // 3. Tải dữ liệu
+            await loadNotifications(token);
+            updateNotificationCount(token);
+        });
+
+        async function loadNotifications(token) {
+            token = token || localStorage.getItem('jwtToken');
+            const container = document.getElementById('notification-container');
+            const filter = document.getElementById('filter-type').value;
+
+            try {
+                // Gọi API lấy thông báo
+                const res = await fetch(`${API_BASE_URL}/Notification`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (res.ok) {
+                    let data = await res.json();
+
+                    // Lọc dữ liệu phía Client (nếu API trả về hết)
+                    if (filter === 'unread') {
+                        data = data.filter(n => !n.isRead);
+                    }
+
+                    // Sắp xếp mới nhất lên đầu
+                    data.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+                    renderNotifications(data);
+                } else {
+                    container.innerHTML = '<div class="empty-state">Không thể tải danh sách thông báo</div>';
+                }
+            } catch (e) {
+                console.error(e);
+                container.innerHTML = '<div class="empty-state">Lỗi kết nối máy chủ</div>';
+            }
+        }
+
+        function renderNotifications(notifications) {
+            const container = document.getElementById('notification-container');
+            container.innerHTML = '';
+
+            if (!notifications || notifications.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-bell-slash"></i>
+                        <p>Bạn không có thông báo nào phù hợp.</p>
+                    </div>`;
+                return;
+            }
+
+            notifications.forEach(notif => {
+                const item = document.createElement('div');
+                // Thêm class 'unread' nếu chưa đọc
+                item.className = `notification-item ${notif.isRead ? '' : 'unread'}`;
+
+                // Sự kiện click để đọc
+                item.onclick = () => markAsRead(notif.id, item);
+
+                const time = new Date(notif.createdAt).toLocaleString('vi-VN');
+
+                item.innerHTML = `
+                    <div class="notif-header">
+                        <div class="notif-title">${notif.title}</div>
+                        <div class="notif-time"><i class="far fa-clock"></i> ${time}</div>
+                    </div>
+                    <div class="notif-body">${notif.message}</div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        // Đánh dấu 1 tin là đã đọc
+        async function markAsRead(id, element) {
+            if (!element.classList.contains('unread')) return;
+
+            try {
+                const token = localStorage.getItem('jwtToken');
+                await fetch(`${API_BASE_URL}/Notification/${id}/read`, {
+                    method: 'PUT',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                // Cập nhật giao diện ngay
+                element.classList.remove('unread');
+                updateNotificationCount(token);
+            } catch (e) { console.error(e); }
+        }
+
+        // Đánh dấu tất cả đã đọc
+        async function markAllAsRead() {
+            try {
+                const token = localStorage.getItem('jwtToken');
+                const res = await fetch(`${API_BASE_URL}/Notification/read-all`, {
+                    method: 'PUT',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (res.ok) {
+                    await loadNotifications(token);
+                    updateNotificationCount(token);
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        // Cập nhật số trên chuông
+        async function updateNotificationCount(token) {
+            try {
+                const res = await fetch(`${API_BASE_URL}/Notification/unread-count`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    const badge = document.querySelector('.badge');
+                    if (badge) {
+                        if (data.count > 0) {
+                            badge.style.display = 'flex';
+                            badge.textContent = data.count > 99 ? '99+' : data.count;
+                        } else {
+                            badge.style.display = 'none';
+                        }
+                    }
+                }
+            } catch (e) { }
+        }
+    </script>
 </body>
+
 </html>

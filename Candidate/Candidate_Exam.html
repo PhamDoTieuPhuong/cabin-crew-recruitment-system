@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Làm bài thi | CCRPMS</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        .exam-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            height: calc(100vh - 70px);
+        }
+
+        .question-palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+        }
+
+        .q-btn {
+            width: 100%;
+            aspect-ratio: 1;
+            border: 1px solid var(--color-border);
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .q-btn.active {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+
+        .q-btn.answered {
+            background: var(--color-success);
+            color: white;
+            border-color: var(--color-success);
+        }
+
+        .q-btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body style="height: 100vh; display: flex; flex-direction: column;">
+
+    <header class="top-navbar" style="position: relative;">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <h2 style="margin: 0; font-size: 1.25rem;">Bài Kiểm Tra Kiến Thức Chung</h2>
+        </div>
+        <div style="display: flex; align-items: center; gap: 2rem;">
+            <div style="text-align: center;">
+                <span style="font-size: 0.8rem; color: var(--color-text-muted);">Thời gian còn lại</span>
+                <div id="timer" style="font-size: 1.5rem; font-weight: 800; color: var(--color-danger);">45:00</div>
+            </div>
+            <button id="submit-btn" class="btn btn-primary" style="background: var(--color-danger);">Nộp Bài</button>
+        </div>
+    </header>
+
+    <div class="exam-layout">
+        <aside class="card" style="margin: 0; overflow-y: auto;">
+            <h3>Danh sách câu hỏi</h3>
+            <div class="question-palette-grid" id="palette">
+            </div>
+            <div style="margin-top: 1rem; font-size: 0.85rem;">
+                <span
+                    style="display:inline-block; width:10px; height:10px; background:var(--color-success); margin-right:5px;"></span>
+                Đã làm <br>
+                <span
+                    style="display:inline-block; width:10px; height:10px; background:var(--color-primary); margin-right:5px;"></span>
+                Đang chọn <br>
+                <span
+                    style="display:inline-block; width:10px; height:10px; background:white; border:1px solid #ccc; margin-right:5px;"></span>
+                Chưa làm
+            </div>
+        </aside>
+
+        <main class="card" style="margin: 0; display: flex; flex-direction: column;">
+            <div style="flex: 1;" id="questions-container">
+                <p style="text-align:center; margin-top:20px;">Đang tải đề thi...</p>
+            </div>
+
+            <div
+                style="display: flex; justify-content: space-between; margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                <button id="prev-btn" class="btn btn-secondary"><i class="fas fa-chevron-left"></i> Câu trước</button>
+                <button id="next-btn" class="btn btn-secondary">Câu sau <i class="fas fa-chevron-right"></i></button>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:5148/api';
+        let currentTestId = 0;
+        let questionsData = [];
+        let userAnswers = {}; // Lưu trữ: { questionId: optionId }
+        let currentQuestionIndex = 0;
+        let timerInterval;
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            const token = localStorage.getItem('jwtToken');
+            if (!token) {
+                alert("Bạn chưa đăng nhập!");
+                window.location.href = '../login.html';
+                return;
+            }
+            document.getElementById('candidate-name').innerText = "Thí sinh: " + (localStorage.getItem('fullName') || "Bạn");
+
+            // 1. Lấy TestID từ URL
+            const urlParams = new URLSearchParams(window.location.search);
+            // Hỗ trợ cả 'testId' và 'examId' đề phòng trường hợp URL khác nhau
+            currentTestId = urlParams.get('testId') || urlParams.get('examId');
+
+            if (!currentTestId) {
+                alert("Không tìm thấy mã bài thi.");
+                window.location.href = 'Candidate_PromotionExam.html';
+                return;
+            }
+
+            // 2. Tải đề thi
+            await loadTestContent(currentTestId, token);
+        });
+
+        async function loadTestContent(testId, token) {
+            try {
+                // Gọi API lấy đề thi thật
+                const res = await fetch(`${API_BASE_URL}/Promotion/take-test/${testId}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (res.ok) {
+                    const data = await res.json();
+                    questionsData = data.questions;
+
+                    // Render giao diện
+                    document.getElementById('test-name').innerText = data.testName;
+                    renderQuestions(questionsData);
+                    renderPalette(questionsData.length);
+                    startTimer(data.durationMinutes);
+
+                    // Hiển thị nội dung, ẩn loading
+                    document.getElementById('loading-overlay').style.display = 'none';
+                    document.getElementById('exam-content').style.display = 'flex';
+                } else {
+                    const err = await res.json();
+                    alert("Lỗi: " + (err.message || "Không thể tải đề thi."));
+                    window.location.href = 'Candidate_PromotionExam.html';
+                }
+            } catch (e) {
+                console.error(e);
+                alert("Lỗi kết nối đến máy chủ.");
+            }
+        }
+
+        // --- RENDER GIAO DIỆN ---
+        function renderQuestions(questions) {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+
+            questions.forEach((q, index) => {
+                const activeClass = index === 0 ? 'active' : '';
+
+                let optionsHtml = '';
+                q.options.forEach(opt => {
+                    optionsHtml += `
+                        <label class="option-item">
+                            <input type="radio" name="question_${q.questionID}" value="${opt.optionID}" onchange="selectAnswer(${q.questionID}, ${opt.optionID}, ${index})">
+                            <span class="option-text">${opt.optionText}</span>
+                        </label>
+                    `;
+                });
+
+                const html = `
+                    <div class="question-item ${activeClass}" id="q-index-${index}" data-id="${q.questionID}">
+                        <div class="question-header">
+                            <span class="q-number">Câu ${index + 1}</span>
+                            <span class="q-score">(${q.points} điểm)</span>
+                        </div>
+                        <div class="question-content">
+                            <p>${q.questionText}</p>
+                        </div>
+                        <div class="options-list">
+                            ${optionsHtml}
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', html);
+            });
+        }
+
+        function renderPalette(total) {
+            const palette = document.getElementById('question-palette');
+            palette.innerHTML = '';
+            for (let i = 0; i < total; i++) {
+                palette.innerHTML += `<div class="palette-item ${i === 0 ? 'current' : ''}" id="p-item-${i}" onclick="goToQuestion(${i})">${i + 1}</div>`;
+            }
+        }
+
+        // --- XỬ LÝ LOGIC ---
+
+        // Khi chọn đáp án
+        window.selectAnswer = (qId, optId, index) => {
+            userAnswers[qId] = optId; // Lưu đáp án
+
+            // Đổi màu palette
+            document.getElementById(`p-item-${index}`).classList.add('answered');
+        };
+
+        // Điều hướng câu hỏi
+        window.goToQuestion = (index) => {
+            // Ẩn câu hiện tại
+            document.querySelector('.question-item.active').classList.remove('active');
+            document.querySelector('.palette-item.current')?.classList.remove('current');
+
+            // Hiện câu mới
+            currentQuestionIndex = index;
+            document.getElementById(`q-index-${index}`).classList.add('active');
+            document.getElementById(`p-item-${index}`).classList.add('current');
+
+            // Cập nhật nút Next/Prev
+            document.getElementById('prev-btn').disabled = index === 0;
+            const nextBtn = document.getElementById('next-btn');
+            if (index === questionsData.length - 1) {
+                nextBtn.innerHTML = 'Nộp bài <i class="fas fa-check"></i>';
+                nextBtn.onclick = confirmSubmit; // Đổi hành động nút
+            } else {
+                nextBtn.innerHTML = 'Câu sau <i class="fas fa-chevron-right"></i>';
+                nextBtn.onclick = () => goToQuestion(index + 1); // Reset hành động nút
+            }
+        };
+
+        document.getElementById('prev-btn').addEventListener('click', () => {
+            if (currentQuestionIndex > 0) goToQuestion(currentQuestionIndex - 1);
+        });
+
+        // Xử lý nút Next mặc định
+        document.getElementById('next-btn').addEventListener('click', () => {
+            if (currentQuestionIndex < questionsData.length - 1) {
+                goToQuestion(currentQuestionIndex + 1);
+            } else {
+                confirmSubmit();
+            }
+        });
+
+        document.getElementById('submit-exam-btn').addEventListener('click', confirmSubmit);
+
+        function confirmSubmit() {
+            const answered = Object.keys(userAnswers).length;
+            const total = questionsData.length;
+            if (confirm(`Bạn đã làm ${answered}/${total} câu. Bạn có chắc muốn nộp bài?`)) {
+                submitExam();
+            }
+        }
+
+        // --- ĐỒNG HỒ ĐẾM NGƯỢC ---
+        function startTimer(minutes) {
+            let time = minutes * 60;
+            const display = document.getElementById('timer');
+
+            timerInterval = setInterval(() => {
+                const m = Math.floor(time / 60);
+                const s = time % 60;
+                display.textContent = `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+
+                if (--time < 0) {
+                    clearInterval(timerInterval);
+                    alert("Hết giờ làm bài! Hệ thống sẽ tự động nộp bài.");
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        // --- NỘP BÀI (GỌI API) ---
+        async function submitExam() {
+            clearInterval(timerInterval);
+
+            // Chuẩn bị payload khớp với SubmitTestDto.cs
+            const payload = {
+                TestId: parseInt(currentTestId),
+                Answers: Object.keys(userAnswers).map(qId => ({
+                    QuestionId: parseInt(qId),
+                    SelectedOptionId: userAnswers[qId]
+                }))
+            };
+
+            const btn = document.getElementById('submit-exam-btn');
+            btn.innerText = "Đang nộp...";
+            btn.disabled = true;
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/Promotion/submit-test`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('jwtToken')}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await res.json();
+
+                if (res.ok) {
+                    // Hiển thị kết quả ngay lập tức
+                    alert(`Nộp bài thành công!\n\nKết quả: ${result.score} điểm\nSố câu đúng: ${result.correctAnswers}/${result.totalQuestions}\nTrạng thái: ${result.isPassed ? 'ĐẠT (PASS)' : 'KHÔNG ĐẠT (FAIL)'}`);
+                    window.location.href = 'Candidate_PromotionExam.html';
+                } else {
+                    alert("Lỗi nộp bài: " + result.message);
+                    btn.disabled = false;
+                    btn.innerText = "Nộp bài lại";
+                }
+            } catch (e) {
+                console.error(e);
+                alert("Lỗi kết nối. Vui lòng kiểm tra mạng và thử lại.");
+                btn.disabled = false;
+                btn.innerText = "Nộp bài lại";
+            }
+        }
+    </script>
+</body>
+
+</html>

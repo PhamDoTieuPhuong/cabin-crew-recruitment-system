@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tạo Đề thi Mới | CCRPMS</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <link rel="stylesheet" href="Admin_CreateTest.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-plane-up"></i> <span>CCRPMS</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="Admin_Dashboard.html" class="nav-item"><i class="fas fa-house"></i> <span>Trang chủ</span></a>
+                <a href="Admin_Campaign.html" class="nav-item"><i class="fas fa-calendar-plus"></i> <span>Chiến
+                        dịch</span></a>
+                <a href="Admin_CandidateManagement.html" class="nav-item"><i class="fas fa-users"></i> <span>Hồ sơ Ứng
+                        viên</span></a>
+                <a href="Admin_ManageSchedule.html" class="nav-item"><i class="fas fa-calendar-alt"></i> <span>Lịch
+                        hẹn</span></a>
+                <a href="Admin_UserManagement.html" class="nav-item"><i class="fas fa-users-gear"></i> <span>Tài
+                        khoản</span></a>
+
+                <a href="Admin_ManageTests.html" class="nav-item active">
+                    <i class="fas fa-file-pen"></i> <span>Quản lý Đề thi</span>
+                </a>
+
+                <a href="Admin_EvaluationTemplates.html" class="nav-item"><i class="fas fa-file-contract"></i> <span>Mẫu
+                        đánh giá</span></a>
+                <a href="Admin_Reports.html" class="nav-item"><i class="fas fa-chart-pie"></i> <span>Báo cáo</span></a>
+                <a href="Admin_AuditLog.html" class="nav-item"><i class="fas fa-clipboard-list"></i> <span>Nhật
+                        ký</span></a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" id="logout-link" class="nav-item"><i class="fas fa-sign-out-alt"></i> <span>Đăng
+                        xuất</span></a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-navbar">
+                <h1>Tạo Đề thi Tuyển dụng</h1>
+                <div class="user-menu">
+                    <a href="Admin_Notifications.html" class="icon-button"
+                        style="color:var(--text-secondary); font-size:1.2rem; margin-right: 15px;">
+                        <i class="fas fa-bell"></i>
+                    </a>
+                    <div class="user-profile">
+                        <span id="user-display-name">Admin</span>
+                        <i class="fas fa-user-circle" style="font-size: 2rem; color: var(--color-primary);"></i>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-container">
+                <div class="header-tools">
+                    <div class="left-tools">
+                        <a href="Admin_ManageTests.html" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Quay lại
+                        </a>
+                        <h2 class="page-sub-title">Thiết lập đề thi mới</h2>
+                    </div>
+
+                    <button type="button" class="btn btn-primary" onclick="saveTest()">
+                        <i class="fas fa-save"></i> Lưu Bài Thi
+                    </button>
+                </div>
+
+                <div class="grid-layout">
+                    <div class="col-left">
+                        <div class="card info-card">
+                            <h3 class="card-title"><i class="fas fa-info-circle"></i> Thông tin chung</h3>
+                            <form id="testInfoForm">
+                                <div class="form-group">
+                                    <label class="form-label">Tên bài thi <span class="required">*</span></label>
+                                    <input type="text" id="testName" class="form-control"
+                                        placeholder="VD: Đề thi IQ Đợt 1 2025" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Thuộc Chiến dịch <span class="required">*</span></label>
+                                    <select id="campaignSelect" class="form-control" required>
+                                        <option value="">-- Chọn chiến dịch --</option>
+                                    </select>
+                                </div>
+
+                                <div class="row-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Thời gian (phút)</label>
+                                        <input type="number" id="duration" class="form-control" value="45" min="15">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Điểm đạt (%)</label>
+                                        <input type="number" id="passScore" class="form-control" value="50" min="0"
+                                            max="100">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Mô tả</label>
+                                    <textarea id="description" class="form-control" rows="4"
+                                        placeholder="Nhập hướng dẫn làm bài..."></textarea>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="col-right">
+                        <div class="card question-card">
+                            <div class="card-header-action">
+                                <h3 class="card-title"><i class="fas fa-list-ol"></i> Danh sách câu hỏi</h3>
+                                <button class="btn btn-secondary btn-sm" onclick="addQuestion()">
+                                    <i class="fas fa-plus"></i> Thêm câu hỏi
+                                </button>
+                            </div>
+
+                            <div id="questions-container" class="questions-list">
+                                <div class="empty-state">
+                                    <i class="fas fa-clipboard-question"></i>
+                                    <p>Chưa có câu hỏi nào. Hãy thêm câu hỏi mới!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <template id="question-template">
+        <div class="question-item" data-index="{index}">
+            <div class="question-header">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span class="q-number">Câu {number}</span>
+                    <select class="form-control form-control-sm q-type" style="width: 130px; font-weight: bold;"
+                        onchange="toggleQuestionType(this)">
+                        <option value="0">Trắc nghiệm</option>
+                        <option value="1">Tự luận</option>
+                    </select>
+                </div>
+                <button class="btn-icon delete-q" onclick="removeQuestion(this)"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="question-body">
+                <input type="text" class="form-control q-text" placeholder="Nhập nội dung câu hỏi..." required>
+
+                <div class="q-options multiple-choice-area">
+                    <div class="option-row">
+                        <input type="radio" name="correct-{index}" title="Chọn làm đáp án đúng">
+                        <input type="text" class="form-control form-control-sm" placeholder="Đáp án A">
+                    </div>
+                    <div class="option-row">
+                        <input type="radio" name="correct-{index}" title="Chọn làm đáp án đúng">
+                        <input type="text" class="form-control form-control-sm" placeholder="Đáp án B">
+                    </div>
+                    <div class="option-row">
+                        <input type="radio" name="correct-{index}" title="Chọn làm đáp án đúng">
+                        <input type="text" class="form-control form-control-sm" placeholder="Đáp án C">
+                    </div>
+                    <div class="option-row">
+                        <input type="radio" name="correct-{index}" title="Chọn làm đáp án đúng">
+                        <input type="text" class="form-control form-control-sm" placeholder="Đáp án D">
+                    </div>
+                </div>
+
+                <div class="essay-area"
+                    style="display: none; padding: 15px; background: #f1f3f5; border: 1px dashed #ccc; border-radius: 6px; margin-top: 10px; text-align: center; color: #666;">
+                    <i class="fas fa-paragraph"></i>
+                    <span>Thí sinh sẽ nhập câu trả lời dạng văn bản cho câu hỏi này.</span>
+                </div>
+
+                <div class="q-footer">
+                    <label>Điểm số:</label>
+                    <input type="number" class="form-control form-control-sm q-score" value="1" style="width: 80px;">
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:5148/api';
+        let questionCount = 0;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // 1. Hiển thị tên Admin
+            const userFullName = localStorage.getItem('fullName');
+            if (document.getElementById('user-display-name')) {
+                document.getElementById('user-display-name').textContent = userFullName || "Admin";
+            }
+
+            // 2. Tải danh sách chiến dịch
+            loadCampaigns();
+
+            // 3. Thêm 1 câu hỏi mặc định khi vào trang
+            addQuestion();
+        });
+
+        // --- QUẢN LÝ GIAO DIỆN CÂU HỎI ---
+
+        function addQuestion() {
+            questionCount++;
+            const template = document.getElementById('question-template').innerHTML;
+            // Thay thế placeholder {index} và {number} bằng số thứ tự thực
+            const html = template.replace(/{index}/g, questionCount).replace(/{number}/g, questionCount);
+
+            const container = document.getElementById('questions-container');
+
+            // Xóa thông báo "Chưa có câu hỏi" nếu đang hiện
+            if (container.querySelector('.empty-state')) {
+                container.innerHTML = '';
+            }
+
+            const div = document.createElement('div');
+            div.innerHTML = html;
+            const newQuestion = div.firstElementChild;
+            container.appendChild(newQuestion);
+
+            // Mặc định gọi toggle để setup giao diện đúng theo loại câu hỏi đang chọn (thường là trắc nghiệm)
+            const typeSelect = newQuestion.querySelector('.q-type');
+            toggleQuestionType(typeSelect);
+
+            // Cuộn xuống dưới cùng để thấy câu hỏi mới
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function removeQuestion(btn) {
+            const item = btn.closest('.question-item');
+            item.remove();
+
+            // Nếu xóa hết thì hiện lại thông báo rỗng
+            const container = document.getElementById('questions-container');
+            if (container.children.length === 0) {
+                container.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-clipboard-question"></i>
+                    <p>Chưa có câu hỏi nào. Hãy thêm câu hỏi mới!</p>
+                </div>`;
+                questionCount = 0;
+            }
+            // (Optional) Bạn có thể viết thêm logic để đánh lại số thứ tự câu hỏi ở đây nếu muốn
+        }
+
+        function toggleQuestionType(selectElement) {
+            // Tìm thẻ cha chứa câu hỏi này
+            const questionItem = selectElement.closest('.question-item');
+
+            // Lấy 2 vùng hiển thị
+            const mcArea = questionItem.querySelector('.multiple-choice-area');
+            const essayArea = questionItem.querySelector('.essay-area');
+
+            if (selectElement.value === "0") {
+                // Chọn Trắc nghiệm (Value 0): Hiện đáp án, Ẩn tự luận
+                mcArea.style.display = 'block'; // hoặc 'grid' tùy CSS
+                essayArea.style.display = 'none';
+            } else {
+                // Chọn Tự luận (Value 1): Ẩn đáp án, Hiện thông báo tự luận
+                mcArea.style.display = 'none';
+                essayArea.style.display = 'block';
+            }
+        }
+
+        // --- TƯƠNG TÁC API ---
+
+        async function loadCampaigns() {
+            try {
+                const token = localStorage.getItem('jwtToken');
+                const res = await fetch(`${API_BASE_URL}/Campaign`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (!res.ok) throw new Error("Lỗi tải chiến dịch");
+
+                const data = await res.json();
+                const select = document.getElementById('campaignSelect');
+
+                // Reset dropdown
+                select.innerHTML = '<option value="">-- Chọn chiến dịch --</option>';
+
+                data.forEach(c => {
+                    const option = document.createElement('option');
+                    option.value = c.campaignID;
+                    // Sửa lỗi hiển thị tên: dùng c.name thay vì c.campaignName
+                    option.textContent = c.name;
+                    select.appendChild(option);
+                });
+            } catch (e) {
+                console.error(e);
+                // Có thể hiện thông báo lỗi nhẹ nếu cần
+            }
+        }
+
+        async function saveTest() {
+            // 1. Lấy thông tin chung
+            const name = document.getElementById('testName').value.trim();
+            const campaignId = document.getElementById('campaignSelect').value;
+            const duration = document.getElementById('duration').value;
+            const passScore = document.getElementById('passScore').value;
+            const description = document.getElementById('description').value;
+
+            // Validate cơ bản
+            if (!name || !campaignId) {
+                Swal.fire('Thiếu thông tin', 'Vui lòng nhập tên bài thi và chọn chiến dịch.', 'warning');
+                return;
+            }
+
+            // 2. Thu thập dữ liệu câu hỏi
+            const questionItems = document.querySelectorAll('.question-item');
+            const questions = [];
+
+            questionItems.forEach((item) => {
+                const text = item.querySelector('.q-text').value.trim();
+                const score = item.querySelector('.q-score').value;
+                const type = parseInt(item.querySelector('.q-type').value); // 0: MC, 1: Essay
+
+                // Nếu câu hỏi không có nội dung thì bỏ qua (hoặc báo lỗi tùy logic)
+                if (!text) return;
+
+                let options = [];
+
+                // Chỉ thu thập Options nếu là Trắc nghiệm (Type = 0)
+                if (type === 0) {
+                    const optionInputs = item.querySelectorAll('.multiple-choice-area input[type="text"]');
+                    const radioInputs = item.querySelectorAll('.multiple-choice-area input[type="radio"]');
+
+                    optionInputs.forEach((input, i) => {
+                        if (input.value.trim()) {
+                            options.push({
+                                optionText: input.value.trim(),
+                                isCorrect: radioInputs[i].checked
+                            });
+                        }
+                    });
+
+                    // Validate trắc nghiệm: phải có ít nhất 2 đáp án và 1 đáp án đúng
+                    // (Bạn có thể mở đoạn này nếu muốn chặt chẽ hơn)
+                    /*
+                    if(options.length < 2) {
+                       // Cảnh báo...
+                    }
+                    */
+                }
+
+                // Tạo object câu hỏi đúng chuẩn DTO Backend
+                questions.push({
+                    questionText: text,        // Backend: QuestionText
+                    points: parseInt(score),   // Backend: Points
+                    type: type,                // Backend: Type (Enum)
+                    options: options           // Backend: Options (List)
+                });
+            });
+
+            if (questions.length === 0) {
+                Swal.fire('Chưa có câu hỏi', 'Vui lòng thêm ít nhất một câu hỏi hợp lệ.', 'warning');
+                return;
+            }
+
+            // 3. Tạo payload gửi đi
+            const payload = {
+                testName: name,
+                campaignId: parseInt(campaignId),
+                durationMinutes: parseInt(duration),
+                passingScore: parseInt(passScore), // Backend: PassingScore
+                description: description,
+                questions: questions
+            };
+
+            // 4. Gửi API
+            try {
+                Swal.fire({
+                    title: 'Đang lưu...',
+                    allowOutsideClick: false,
+                    didOpen: () => Swal.showLoading()
+                });
+
+                const token = localStorage.getItem('jwtToken');
+                const res = await fetch(`${API_BASE_URL}/Promotion/create`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                    Swal.fire('Thành công', 'Đã lưu bài thi mới!', 'success')
+                        .then(() => window.location.href = 'Admin_ManageTests.html');
+                } else {
+                    Swal.fire('Lỗi', data.message || 'Không thể lưu bài thi.', 'error');
+                }
+            } catch (e) {
+                console.error(e);
+                Swal.fire('Lỗi kết nối', 'Vui lòng kiểm tra server và thử lại.', 'error');
+            }
+        }
+    </script>
+</body>
+
+</html>

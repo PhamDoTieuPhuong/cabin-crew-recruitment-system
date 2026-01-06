@@ -1,292 +1,103 @@
-:root {
-    /* MÀU SẮC CHÍNH */
-  --primary-color: #1a73e8; /* Blue của Google, hiện đại */
-  --primary-light: #4285f4;
-  
-    /* BACKGROUNDS */
-  --background-color: #f0f2f5; /* Nền ứng dụng nhẹ nhàng */
-  --sidebar-bg: #ffffff;
-  --card-bg: #ffffff;
-  
-    /* TEXT & VIỀN */
-  --text-color: #202124; /* Đen đậm */
-  --text-light: #70757a; /* Xám nhẹ */
-  --border-color: #dadce0; 
-  
-    /* SHADOW */
-  --shadow: 0 1px 4px rgba(0, 0, 0, 0.08); /* Shadow nhẹ, phẳng */
-  --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.15); /* Shadow sâu hơn khi hover */
-    
-    /* MÀU TRẠNG THÁI */
-  --success-color: #0c9f56; 
-  --warning-color: #fbbc05; 
-  --danger-color: #ea4335; 
+/* DASHBOARD CONTAINER */
+.dashboard-container {
+    padding: var(--space-xl);
+    animation: fadeIn 0.5s ease-out;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-body {
-    /* Đã giữ nguyên font-family */
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: var(--background-color);
-    color: var(--text-color);
-    line-height: 1.6;
-}
-.app-layout { display: flex; min-height: 100vh; }
-.main-content { flex-grow: 1; overflow-y: auto; }
-
-
-/* ================================== */
-/* 🚀 TYPOGRAPHY & HEADER */
-/* ================================== */
-h1 { font-size: 1.8rem; font-weight: 700; color: var(--text-color); }
-h2 { font-size: 1.4rem; font-weight: 600; margin-bottom: 1.25rem; color: var(--text-color); }
-
-
-/* ================================== */
-/* 🧭 SIDEBAR */
-/* ================================== */
-.sidebar {
-    width: 260px;
-    background-color: var(--sidebar-bg);
-    border-right: 1px solid var(--border-color);
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-}
-.sidebar-header {
-    display: flex;
-    align-items: center;
-    padding: 1.5rem 2rem;
-    font-size: 1.75rem;
-    font-weight: 700;
-    color: var(--primary-color);
-    /* Thêm đường kẻ chia nhẹ nhàng */
-    border-bottom: 1px solid var(--border-color); 
-}
-.sidebar-header i { margin-right: 0.75rem; }
-
-.sidebar-nav { flex-grow: 1; padding: 1rem 1.5rem; }
-
-.nav-item {
-    display: flex;
-    align-items: center;
-    padding: 0.8rem 1rem; /* Tinh chỉnh padding */
-    border-radius: 8px;
-    text-decoration: none;
-    color: var(--text-light);
-    font-weight: 500; /* Trọng lượng nhẹ hơn */
-    margin-bottom: 0.35rem; 
-    transition: background-color 0.2s, color 0.2s;
-}
-.nav-item i { width: 30px; font-size: 1.1rem; margin-right: 0.75rem; }
-
-.nav-item:hover { 
-    background-color: #e8f0fe; /* Màu nền nhẹ hơn cho hover */
-    color: var(--primary-color);
-}
-.nav-item.active { 
-    background-color: var(--primary-color); 
-    color: white; 
-    font-weight: 600;
-    /* Dùng box-shadow đồng nhất với card active */
-    box-shadow: 0 2px 4px rgba(26, 115, 232, 0.2); 
-}
-.nav-item.active i { color: white; }
-.nav-item.active:hover {
-    background-color: var(--primary-light);
-    color: white;
-}
-.sidebar-footer { padding: 1.5rem; border-top: 1px solid var(--border-color); }
-
-
-/* ================================== */
-/* ⚡ TOP NAVBAR */
-/* ================================== */
-.top-navbar {
-    background-color: var(--card-bg);
-    padding: 1rem 2.5rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 999;
-    box-shadow: var(--shadow); /* Áp dụng shadow mới */
-    border-bottom: none; 
-}
-.user-menu { display: flex; align-items: center; gap: 1.5rem; }
-
-.icon-button {
-    position: relative;
-    color: var(--text-light);
-    font-size: 1.25rem;
-    padding: 0.5rem;
-    border-radius: 50%;
-    transition: background-color 0.2s;
-}
-.icon-button:hover { background-color: #f1f3f5; color: var(--text-color);}
-
-.badge {
-  background-color: var(--danger-color); 
-  top: 0;
-  right: 0;
-}
-.user-profile-link { text-decoration: none; color: var(--text-color); }
-.user-profile-link:hover { opacity: 0.8; }
-.user-profile { display: flex; align-items: center; gap: 0.75rem; font-weight: 600; }
-.user-profile i { 
-    font-size: 1.5rem; 
-    color: var(--primary-color); 
-}
-#user-display-name {
-    font-size: 0.95rem;
-    color: var(--text-color);
-}
-
-
-/* ================================== */
-/* 📊 DASHBOARD LAYOUT & CARDS */
-/* ================================== */
-.dashboard-container { 
-    padding: 2.5rem; 
+/* 1. STATS GRID (Thẻ thống kê) */
+.stats-grid {
     display: grid;
-    /* Giữ nguyên bố cục lưới 2 hàng */
-    grid-template-columns: repeat(3, 1fr); 
-    gap: 1.5rem;
-    grid-template-areas: 
-        "stats stats stats"
-        "quick-actions audit-log audit-log"; 
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-lg);
+    margin-bottom: var(--space-xl);
 }
 
-.stat-cards-grid {
-    grid-area: stats;
+.stat-card {
+    background: var(--color-bg-surface);
+    padding: var(--space-lg);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
     display: flex;
-    gap: 1.5rem;
-}
-.quick-actions-widget { grid-area: quick-actions; }
-.right-widgets-wrapper { 
-    grid-area: audit-log; 
-}
-
-.card {
-    background-color: var(--card-bg);
-    border-radius: 12px; /* Tăng border radius */
-    padding: 1.5rem;
-    box-shadow: var(--shadow);
-    border: none; 
-    margin-bottom: 0; /* Đảm bảo không có margin dưới thừa */
-    transition: all 0.3s ease;
-}
-.card:hover {
-    box-shadow: var(--shadow-hover);
-    transform: translateY(-3px); /* Hiệu ứng nâng nhẹ khi hover */
+    align-items: center;
+    justify-content: space-between;
+    transition: var(--transition-base);
+    border: 1px solid transparent;
+    position: relative;
+    overflow: hidden;
 }
 
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-border);
+}
 
-/* --- Widget Hành động nhanh (Quick Actions) --- */
-.quick-actions-widget h2 {
-    color: var(--primary-color);
-    margin-bottom: 1.25rem;
+/* Đường kẻ trang trí bên trái thẻ */
+.stat-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background-color: var(--color-primary); opacity: 0.5;
 }
-.quick-links {
-    display: flex;
-    gap: 1.5rem; /* Tăng khoảng cách */
-    margin-top: 1rem;
+.stat-card:nth-child(1)::before { background-color: var(--color-info); }
+.stat-card:nth-child(2)::before { background-color: var(--color-success); }
+.stat-card:nth-child(3)::before { background-color: var(--color-warning); }
+.stat-card:nth-child(4)::before { background-color: #9b59b6; }
+
+.stat-info h3 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-text-main);
+    line-height: 1.2;
 }
-.quick-link {
-    flex: 1;
+
+.stat-info p {
+    margin: 5px 0 0;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    opacity: 0.2; /* Làm mờ icon nền */
+    transition: var(--transition-base);
+}
+.stat-card:hover .stat-icon { opacity: 0.4; transform: scale(1.1); }
+
+
+/* 2. CHARTS SECTION */
+.charts-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Tỉ lệ 2/3 và 1/3 */
+    gap: var(--space-lg);
+}
+
+.chart-box {
+    background: var(--color-bg-surface);
+    padding: var(--space-lg);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 1.5rem 1rem; /* Tăng padding */
-    border-radius: 10px;
-    text-decoration: none;
-    color: var(--text-color);
-    background-color: #f8f9fa;
-    border: 1px solid var(--border-color);
-    transition: all 0.3s ease;
-}
-.quick-link:hover {
-    background-color: var(--primary-color);
-    color: white;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 15px rgba(26, 115, 232, 0.3);
-}
-.quick-link i {
-    font-size: 2.5rem;
-    margin-bottom: 0.75rem;
-    color: var(--primary-color); /* Màu icon mặc định */
-    transition: color 0.3s;
-}
-.quick-link:hover i { color: white; }
-.quick-link span { font-weight: 600; font-size: 0.95rem; }
-
-
-/* --- Nhật ký Hệ thống (Audit Log) --- */
-.audit-log h2 { 
-    font-size: 1.3rem;
-    margin-bottom: 1rem;
-}
-.audit-log h2 i { margin-right: 0.5rem; color: var(--primary-light); }
-.log-list {
-    list-style: none;
-    padding: 0;
-    margin-bottom: 1rem;
-}
-.log-list li {
-    padding: 0.7rem 0; /* Tăng padding */
-    border-bottom: 1px solid #f0f0f0; /* Thay dashed bằng solid nhẹ */
-    font-size: 0.9rem;
-    color: var(--text-light);
-}
-.log-list li:last-child { border-bottom: none; }
-.log-list li strong { color: var(--primary-color); font-weight: 600; }
-.view-all-link {
-    display: block;
-    text-align: right;
-    color: var(--primary-color);
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 0.9rem;
-    margin-top: 1rem;
-}
-.view-all-link:hover { text-decoration: underline; }
-
-
-/* ================================== */
-/* 📱 RESPONSIVE */
-/* ================================== */
-@media (max-width: 1200px) {
-    .dashboard-container {
-        grid-template-columns: 1fr; 
-        grid-template-areas: 
-            "stats"
-            "quick-actions"
-            "audit-log";
-    }
-    .stat-cards-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-    }
 }
 
-@media (max-width: 768px) {
-    .sidebar { display: none; }
-    .top-navbar { padding: 1rem 1.5rem; }
-    .dashboard-container { padding: 1.5rem; }
-    .stat-cards-grid {
+.chart-box h3 {
+    font-size: 1.1rem;
+    color: var(--color-text-main);
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-sm);
+    border-bottom: 1px solid var(--color-border);
+    display: flex; align-items: center; gap: 0.5rem;
+}
+
+/* RESPONSIVE DASHBOARD */
+@media (max-width: 992px) {
+    .charts-container {
         grid-template-columns: 1fr;
     }
-    .quick-links { 
-        flex-direction: column; 
-        gap: 1rem;
-    }
-    .quick-link {
-        padding: 1rem;
-    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
 }

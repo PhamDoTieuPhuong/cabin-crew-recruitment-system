@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách bài chấm</title>
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/layout.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="Recruiter_Base.css">
+</head>
+<body>
+    <div class="app-container">
+        <main class="main-content">
+            <header class="top-bar">
+                <h2>Chấm bài thi tự luận</h2>
+            </header>
+            <div class="content-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Thí sinh</th>
+                            <th>Bài thi</th>
+                            <th>Ngày nộp</th>
+                            <th>Trạng thái</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="gradingTableBody">
+                        </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <script src="../CcrpmBackend/js/api.js"></script>
+    <script>
+        // Gọi API
+        fetch(`${API_BASE_URL}/api/grading/examiner/pending`, {
+            headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+        })
+        .then(res => res.json())
+        .then(data => {
+            const html = data.map(item => `
+                <tr>
+                    <td>${item.candidateName}</td>
+                    <td>${item.testTitle}</td>
+                    <td>${new Date(item.submittedAt).toLocaleDateString('vi-VN')}</td>
+                    <td>
+                        <span class="badge ${item.status === 'Rejected' ? 'badge-danger' : 'badge-warning'}">
+                            ${item.status === 'Rejected' ? 'Chấm lại' : 'Chờ chấm'}
+                        </span>
+                    </td>
+                    <td>
+                        <a href="Recruiter_ScoreEssay.html?id=${item.id}" class="btn btn-sm btn-primary">Chấm ngay</a>
+                    </td>
+                </tr>
+            `).join('');
+            document.getElementById('gradingTableBody').innerHTML = html;
+        });
+    </script>
+</body>
+</html>

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CcrpmBackend")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ac2348fa17af224575f317d7f061a51413962bba")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
 [assembly: System.Reflection.AssemblyProductAttribute("CcrpmBackend")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CcrpmBackend")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

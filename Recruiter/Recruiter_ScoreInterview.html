@@ -1,216 +1,326 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chấm điểm Ứng viên | CCRPMS</title>
-    <link rel="stylesheet" href="Recruiter_Base.css"> 
-    <link rel="stylesheet" href="Recruiter_ScoreInterview.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">   
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
+
 <body>
-
     <div class="app-layout">
-        
         <aside class="sidebar">
-            <div class="sidebar-header">
-                <i class="fas fa-plane-up"></i>
-                <span>CCRPMS</span>
-            </div>
-            
+            <div class="sidebar-header"><i class="fas fa-user-tie"></i> <span>Recruiter Portal</span></div>
             <nav class="sidebar-nav">
-                <a href="Recruiter_Dashboard.html" class="nav-item">
-                    <i class="fas fa-house"></i>
-                    <span>Trang chủ</span>
-                </a>
-                <a href="Recruiter_ReviewList.html" class="nav-item active">
-                    <i class="fas fa-file-alt"></i>
-                    <span>Duyệt hồ sơ</span>
-                </a>
-                <a href="Recruiter_ScoreExam.html" class="nav-item">
-                    <i class="fas fa-pencil-alt"></i>
-                    <span>Chấm điểm thi</span>
-                </a>
-                <a href="Recruiter_Reports.html" class="nav-item">
-                    <i class="fas fa-chart-line"></i>
-                    <span>Thống kê</span>
-                </a>
+                <a href="Recruiter_Dashboard.html" class="nav-item"><i class="fas fa-th-large"></i>
+                    <span>Dashboard</span></a>
+                <a href="Recruiter_ReviewList.html" class="nav-item"><i class="fas fa-check-double"></i> <span>Duyệt Hồ
+                        Sơ</span></a>
+                <a href="Recruiter_ScoreInterview.html" class="nav-item active"><i class="fas fa-clipboard-list"></i>
+                    <span>Chấm Phỏng Vấn</span></a>
+                <a href="Recruiter_ScoreExam.html" class="nav-item"><i class="fas fa-pencil-alt"></i> <span>Chấm điểm
+                        Thi</span></a>
+                <a href="Recruiter_Reports.html" class="nav-item"><i class="fas fa-chart-line"></i> <span>Báo
+                        cáo</span></a>
             </nav>
-
             <div class="sidebar-footer">
-                <a href="login.html" class="nav-item">
-                    <i class="fas fa-sign-out-alt"></i>
-                    <span>Đăng xuất</span>
-                </a>
+                <a href="#" id="logout-link" class="nav-item"><i class="fas fa-sign-out-alt"></i> <span>Đăng
+                        xuất</span></a>
             </div>
         </aside>
 
         <main class="main-content">
-            
             <header class="top-navbar">
-                <h1>Đánh giá Phỏng vấn Ứng viên</h1>
+                <h1>Đánh giá Phỏng vấn</h1>
                 <div class="user-menu">
-                    <a href="Recruiter_Notifications.html" class="icon-button" aria-label="Thông báo">
-                        <i class="fas fa-bell"></i>
-                        <span class="badge">5</span>
-                    </a>
-                    <a href="Recruiter_Profile.html" class="user-profile-link">
-                        <div class="user-profile">
-                            <span id="user-display-name">Giám khảo A</span>
-                            <i class="fas fa-user-tie"></i>
-                        </div>
-                    </a>
+                    <a href="Recruiter_Notifications.html" class="icon-button"><i class="fas fa-bell"></i></a>
+                    <div class="user-profile"><span id="user-display-name">Recruiter</span> <i
+                            class="fas fa-user-circle" style="font-size:2rem; color:var(--color-primary)"></i></div>
                 </div>
             </header>
 
-            <div class="score-container">
-                
-                <a href="Recruiter_ReviewList.html" class="button-back">
-                    <i class="fas fa-arrow-left"></i> Quay lại Danh sách Duyệt
-                </a>
-
-                <div class="candidate-header card">
-                    <div class="candidate-info">
-                        <h2>Ứng viên: Nguyễn Văn A <span class="app-id">(CCRPMS-A00102)</span></h2>
-                        <p>Chiến dịch: <strong>Tiếp viên Hàng không (Đợt 1/2026)</strong></p>
-                        <p>Thời gian PV: <strong>25/11/2025, 09:30 Sáng</strong> | Phòng: P.102</p>
+            <div class="page-container">
+                <div class="card"
+                    style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <a href="Recruiter_ReviewList.html"
+                            style="color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 0.5rem; display: inline-block;">
+                            <i class="fas fa-arrow-left"></i> Quay lại danh sách
+                        </a>
+                        <h2 style="margin: 0;">Ứng viên: <span id="candidate-name"
+                                style="color: var(--color-primary);">Nguyễn Văn A</span></h2>
+                        <p style="color: var(--color-text-muted);">Mã HS: <strong
+                                id="candidate-app-id">CCRPMS-A00102</strong> | Chiến dịch: TVHK Đợt 1/2026</p>
                     </div>
-                    <div class="candidate-status-box">
-                        <span class="current-status status-pending">CHỜ CHẤM ĐIỂM</span>
-                        <a href="#" class="button-view-doc"><i class="fas fa-file-pdf"></i> Xem Hồ sơ đầy đủ</a>
+                    <div style="text-align: right;">
+                        <span class="tag tag-warning" style="font-size: 1rem; padding: 0.5rem 1rem;">CHỜ CHẤM
+                            ĐIỂM</span>
                     </div>
                 </div>
-                
-                <div class="score-grid">
-                    
-                    <div class="scoring-panel">
-                        <form id="scoring-form" class="card">
-                            <h3>1. Bảng Điểm Đánh giá</h3>
 
-                            <div class="score-criterion">
-                                <h4>1. Ngoại hình & Tiêu chuẩn Cơ thể</h4>
-                                <p class="max-score">Thang điểm: 20</p>
-                                <div class="score-input-group">
-                                    <input type="number" name="score-appearance" min="0" max="20" placeholder="0-20" required>
+                <div class="grid-3" style="grid-template-columns: 2fr 1fr;">
+                    <div class="card">
+                        <form id="scoring-form">
+                            <h3
+                                style="border-bottom: 2px solid var(--color-border); padding-bottom: 0.5rem; margin-bottom: 1.5rem;">
+                                Bảng Điểm Đánh giá</h3>
+
+                            <div class="score-criterion" data-criterion-id="1" style="margin-bottom: 2rem;">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <h4>1. Ngoại hình & Tiêu chuẩn Cơ thể</h4>
+                                    <span class="tag tag-info">Max: 20</span>
                                 </div>
-                                <div class="input-group">
-                                    <label for="comment-appearance">Nhận xét (Bắt buộc nếu điểm dưới 10)</label>
-                                    <textarea id="comment-appearance" rows="2"></textarea>
+                                <div class="form-group">
+                                    <input type="number" class="form-control" name="score-appearance"
+                                        data-max-score="20" min="0" max="20" placeholder="Nhập điểm (0-20)" required>
                                 </div>
-                            </div>
-                            
-                            <div class="score-criterion">
-                                <h4>2. Tiếng Anh Giao tiếp & Phát âm</h4>
-                                <p class="max-score">Thang điểm: 30</p>
-                                <div class="score-input-group">
-                                    <input type="number" name="score-english" min="0" max="30" placeholder="0-30" required>
-                                </div>
-                                <div class="input-group">
-                                    <label for="comment-english">Nhận xét</label>
-                                    <textarea id="comment-english" rows="2"></textarea>
+                                <div class="form-group">
+                                    <textarea class="form-control" id="comment-appearance" rows="2"
+                                        placeholder="Nhập nhận xét (Bắt buộc nếu điểm dưới 10)..."></textarea>
                                 </div>
                             </div>
 
-                            <div class="score-criterion">
-                                <h4>3. Kỹ năng Giao tiếp & Ứng xử</h4>
-                                <p class="max-score">Thang điểm: 50</p>
-                                <div class="score-input-group">
-                                    <input type="number" name="score-communication" min="0" max="50" placeholder="0-50" required>
+                            <div class="score-criterion" data-criterion-id="2" style="margin-bottom: 2rem;">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <h4>2. Tiếng Anh Giao tiếp</h4>
+                                    <span class="tag tag-info">Max: 30</span>
                                 </div>
-                                <div class="input-group">
-                                    <label for="comment-communication">Nhận xét tổng thể</label>
-                                    <textarea id="comment-communication" rows="3"></textarea>
+                                <div class="form-group">
+                                    <input type="number" class="form-control" name="score-english" data-max-score="30"
+                                        min="0" max="30" placeholder="Nhập điểm (0-30)" required>
+                                </div>
+                                <div class="form-group">
+                                    <textarea class="form-control" id="comment-english" rows="2"
+                                        placeholder="Nhập nhận xét..."></textarea>
                                 </div>
                             </div>
-                            
-                            <div class="final-decision-group">
-                                <h4>2. Quyết định Đánh giá</h4>
-                                <div class="input-group">
-                                    <label>Tổng điểm: <span class="total-score">.../100</span></label>
+
+                            <div style="background: #f8fafc; padding: 1.5rem; border-radius: 8px; margin-top: 2rem;">
+                                <h4 style="margin-bottom: 1rem;">Quyết định cuối cùng</h4>
+                                <div class="form-group">
+                                    <label>Tổng điểm: <strong class="total-score"
+                                            style="font-size: 1.5rem; color: var(--color-primary);">0/100</strong></label>
                                 </div>
-                                <div class="input-group">
-                                    <label for="final-status">Trạng thái cuối cùng:</label>
-                                    <select id="final-status" required>
-                                        <option value="pending">Chưa Quyết định</option>
+                                <div class="form-group">
+                                    <label>Trạng thái:</label>
+                                    <select id="final-status" class="form-control" required>
+                                        <option value="pending">-- Chọn kết quả --</option>
                                         <option value="pass">ĐẠT (PASS)</option>
                                         <option value="fail">KHÔNG ĐẠT (FAIL)</option>
                                     </select>
                                 </div>
-                                <button type="submit" class="button-save">
-                                    <i class="fas fa-save"></i> Lưu & Hoàn tất Đánh giá
+                                <button type="submit" class="btn btn-primary"
+                                    style="width: 100%; justify-content: center;">
+                                    <i class="fas fa-save"></i> Lưu & Hoàn tất
                                 </button>
                             </div>
                         </form>
                     </div>
 
-                    <div class="info-document-panel">
-                        
-                        <section class="card candidate-profile-summary">
+                    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <div class="card">
                             <h3>Thông tin Ứng viên</h3>
-                            <p><i class="fas fa-id-badge"></i> Mã hồ sơ: CCRPMS-A00102</p>
-                            <p><i class="fas fa-envelope"></i> Email: nguyenvana@email.com</p>
-                            <p><i class="fas fa-birthday-cake"></i> Ngày sinh: 01/01/2000</p>
-                            <p><i class="fas fa-ruler-vertical"></i> Chiều cao/Cân nặng: 178cm / 70kg</p>
-                        </section>
-                        
-                        <section class="card required-documents">
-                            <h3>Tài liệu Cần Xem xét</h3>
-                            <div class="doc-list">
-                                <a href="#" class="doc-item status-valid">
-                                    <i class="fas fa-file-pdf"></i> Sơ yếu lý lịch (CV)
-                                </a>
-                                <a href="#" class="doc-item status-valid">
-                                    <i class="fas fa-graduation-cap"></i> Bằng tốt nghiệp ĐH
-                                </a>
-                                <a href="#" class="doc-item status-valid">
-                                    <i class="fas fa-image"></i> Ảnh Chân dung (4x6)
-                                </a>
-                                <div class="doc-item status-invalid">
-                                    <i class="fas fa-times-circle"></i> Bằng ngoại ngữ (Thiếu)
-                                </div>
-                            </div>
-                        </section>
-                        
-                        <section class="card historical-results">
-                            <h3>Lịch sử Nộp/Thi</h3>
-                            <p class="history-item"><i class="fas fa-history"></i> Đã từng ứng tuyển Đợt 4/2025: **FAIL** (English)</p>
-                            <p class="history-item"><i class="fas fa-clipboard-list"></i> Tổng số đơn đã duyệt: <strong>3/5</strong></p>
-                        </section>
+                            <ul style="list-style: none; padding: 0; line-height: 2;">
+                                <li><i class="fas fa-envelope" style="width: 20px; color: var(--color-text-muted);"></i>
+                                    nguyenvana@email.com</li>
+                                <li><i class="fas fa-birthday-cake"
+                                        style="width: 20px; color: var(--color-text-muted);"></i> 01/01/2000</li>
+                                <li><i class="fas fa-ruler-vertical"
+                                        style="width: 20px; color: var(--color-text-muted);"></i> 178cm / 70kg</li>
+                            </ul>
+                        </div>
 
+                        <div class="card">
+                            <h3>Tài liệu đính kèm</h3>
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                <a href="#" class="btn btn-secondary btn-sm" style="justify-content: flex-start;"><i
+                                        class="fas fa-file-pdf"></i> Sơ yếu lý lịch (CV)</a>
+                                <a href="#" class="btn btn-secondary btn-sm" style="justify-content: flex-start;"><i
+                                        class="fas fa-graduation-cap"></i> Bằng tốt nghiệp</a>
+                            </div>
+                        </div>
                     </div>
                 </div>
-
             </div>
         </main>
     </div>
 
-<script>
-    // Logic để tính tổng điểm tự động
-    document.addEventListener('DOMContentLoaded', () => {
-        const form = document.getElementById('scoring-form');
-        const totalScoreElement = form.querySelector('.total-score');
-        
-        const updateScore = () => {
-            let total = 0;
-            let count = 0;
-            form.querySelectorAll('input[type="number"]').forEach(input => {
-                const value = parseInt(input.value) || 0;
-                const max = parseInt(input.getAttribute('max'));
-                if (value >= 0 && value <= max) {
-                    total += value;
-                    count++;
+    <script>
+        // FIX: Thống nhất API Base URL
+        const API_BASE_URL = 'http://localhost:5148/api';
+
+        // Hàm lấy giá trị từ Query Parameter
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        // Hàm chính xử lý DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('scoring-form');
+            const totalScoreElement = form.querySelector('.total-score');
+            const logoutLink = document.getElementById('logout-link');
+            const candidateNameElement = document.getElementById('candidate-name');
+            const candidateAppIdElement = document.getElementById('candidate-app-id');
+            const profileAppIdElement = document.querySelector('.profile-app-id');
+
+            // 1. Xử lý Lấy ID Ứng viên từ URL và Hiển thị
+            const appId = getQueryParam('appId');
+            if (appId) {
+                candidateAppIdElement.textContent = `(${appId})`;
+                profileAppIdElement.textContent = appId;
+                // TODO: Ở đây sẽ gọi API để fetch Candidate Details theo appId
+                console.log(`Đang tải chi tiết hồ sơ cho ID: ${appId}`);
+
+                // Giả lập cập nhật tên nếu ID tồn tại
+                if (appId === 'CCRPMS-A00102') {
+                    candidateNameElement.textContent = "Nguyễn Văn A";
+                } else {
+                    candidateNameElement.textContent = "Ứng viên X";
                 }
+
+            } else {
+                console.error("Không tìm thấy Mã hồ sơ trong URL.");
+                // Giữ lại tên và ID mặc định (Nguyễn Văn A / CCRPMS-A00102)
+            }
+
+            // 2. Lấy và hiển thị tên Giám khảo
+            const displayNameElement = document.getElementById('user-display-name');
+            const userFullName = localStorage.getItem('userFullName');
+            displayNameElement.textContent = userFullName || "Giám khảo";
+
+            // 3. Logic Đăng xuất
+            logoutLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                localStorage.removeItem('jwtToken');
+                localStorage.removeItem('userFullName');
+                localStorage.removeItem('userRole');
+                window.location.href = '../login.html';
             });
-            totalScoreElement.textContent = `${total}/100`;
-        };
 
-        form.querySelectorAll('input[type="number"]').forEach(input => {
-            input.addEventListener('input', updateScore);
+            // 4. Logic Tính tổng điểm tự động
+            const scoreInputs = form.querySelectorAll('input[type="number"]');
+
+            const updateScore = () => {
+                let total = 0;
+                scoreInputs.forEach(input => {
+                    // Đảm bảo giá trị là số hợp lệ
+                    const value = parseFloat(input.value) || 0;
+                    const max = parseFloat(input.getAttribute('max'));
+                    if (value >= 0 && value <= max) {
+                        total += value;
+                    }
+                });
+                totalScoreElement.textContent = `${total}/100`;
+            };
+
+            scoreInputs.forEach(input => {
+                input.addEventListener('input', updateScore);
+            });
+            updateScore(); // Tính điểm ban đầu (nếu có)
+
+
+            // 5. Logic Xử lý Gửi Form (Mô phỏng API Call)
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                if (!appId) {
+                    alert("Lỗi: Không thể gửi đánh giá vì thiếu Mã hồ sơ.");
+                    return;
+                }
+
+                const evaluationScores = [];
+                let totalScore = 0;
+                let isValid = true;
+
+                // Thu thập điểm số và kiểm tra validation
+                form.querySelectorAll('.score-criterion').forEach(criterion => {
+                    const criterionId = criterion.getAttribute('data-criterion-id');
+                    const scoreInput = criterion.querySelector('input[type="number"]');
+                    const commentInput = criterion.querySelector('textarea');
+
+                    const score = parseFloat(scoreInput.value) || 0;
+                    const comment = commentInput.value.trim();
+                    const maxScore = parseFloat(scoreInput.getAttribute('data-max-score'));
+
+                    // Kiểm tra ràng buộc điểm số
+                    if (score < 0 || score > maxScore) {
+                        alert(`Điểm cho tiêu chí ${criterionId} phải nằm trong khoảng 0 đến ${maxScore}.`);
+                        isValid = false;
+                        scoreInput.focus();
+                        return;
+                    }
+
+                    // Validation: Bắt buộc nhận xét nếu điểm dưới 10 (Ví dụ: Tiêu chí Ngoại hình)
+                    if (scoreInput.id === 'score-appearance' && score < 10 && comment.length < 5) {
+                        alert(`Điểm Ngoại hình ${score} là thấp. Vui lòng cung cấp Nhận xét chi tiết.`);
+                        isValid = false;
+                        commentInput.focus();
+                        return;
+                    }
+
+                    totalScore += score;
+
+                    evaluationScores.push({
+                        criterionId: parseInt(criterionId),
+                        score: score,
+                        comment: comment
+                    });
+                });
+
+                if (!isValid) return;
+
+
+                // Thu thập quyết định cuối cùng
+                const finalStatus = document.getElementById('final-status').value;
+                if (finalStatus === 'pending') {
+                    alert('Vui lòng chọn trạng thái Đạt hoặc Không Đạt để hoàn tất đánh giá.');
+                    return;
+                }
+
+                const payload = {
+                    applicationId: appId,
+                    finalStatus: finalStatus,
+                    totalScore: totalScore,
+                    scores: evaluationScores,
+                    recruiterId: 1 // Giả định ID của Giám khảo đang đăng nhập
+                };
+
+                console.log('Dữ liệu gửi đi (Mô phỏng SubmitEvaluationDto):', payload);
+
+                // Mô phỏng gọi API
+                /*
+                try {
+                    const response = await fetch(`${API_BASE_URL}/Evaluation/submit`, {
+                        method: 'POST',
+                        headers: { 
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${localStorage.getItem('jwtToken')}`
+                        },
+                        body: JSON.stringify(payload)
+                    });
+    
+                    if (response.ok) {
+                        alert('Đánh giá ứng viên đã được lưu thành công!');
+                        window.location.href = 'Recruiter_ReviewList.html';
+                    } else {
+                        const errorData = await response.json();
+                        alert(`Lưu đánh giá thất bại: ${errorData.message || 'Lỗi không xác định.'}`);
+                    }
+                } catch (error) {
+                    console.error('Lỗi kết nối API:', error);
+                    alert('Không thể kết nối đến máy chủ API để lưu đánh giá.');
+                }
+                */
+
+                // Thay thế bằng alert mô phỏng:
+                alert(`Đánh giá cho hồ sơ ${appId} đã được LƯU (Mô phỏng). Tổng điểm: ${totalScore}/100. Quyết định: ${finalStatus.toUpperCase()}.`);
+                window.location.href = 'Recruiter_ReviewList.html';
+
+            });
         });
-
-        // Tính điểm ban đầu (nếu có)
-        updateScore();
-    });
-</script>
+    </script>
 </body>
+
 </html>

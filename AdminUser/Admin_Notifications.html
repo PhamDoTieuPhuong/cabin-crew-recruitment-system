@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Thông báo | CCRPMS</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header"><i class="fas fa-plane-up"></i> <span>CCRPMS</span></div>
+            <nav class="sidebar-nav">
+                <a href="Admin_Dashboard.html" class="nav-item"><i class="fas fa-house"></i> <span>Trang chủ</span></a>
+                <a href="Admin_Campaign.html" class="nav-item"><i class="fas fa-calendar-plus"></i> <span>Chiến
+                        dịch</span></a>
+                <a href="Admin_CandidateManagement.html" class="nav-item"><i class="fas fa-users"></i> <span>Hồ sơ Ứng
+                        viên</span></a>
+                <a href="Admin_ManageSchedule.html" class="nav-item"><i class="fas fa-calendar-alt"></i> <span>Lịch
+                        hẹn</span></a>
+                <a href="Admin_UserManagement.html" class="nav-item"><i class="fas fa-users-gear"></i> <span>Tài
+                        khoản</span></a>
+                <a href="Admin_EvaluationTemplates.html" class="nav-item"><i class="fas fa-file-contract"></i> <span>Mẫu
+                        đánh giá</span></a>
+                <a href="Admin_Reports.html" class="nav-item"><i class="fas fa-chart-pie"></i> <span>Báo cáo</span></a>
+                <a href="Admin_AuditLog.html" class="nav-item"><i class="fas fa-clipboard-list"></i> <span>Nhật
+                        ký</span></a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" id="logout-link" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Đăng xuất</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-navbar">
+                <h1>Thông báo của tôi</h1>
+                <div class="user-menu">
+                    <a href="Admin_Notifications.html" class="icon-button"
+                        style="color:var(--color-text-muted); font-size:1.2rem;">
+                        <i class="fas fa-bell"></i>
+                    </a>
+                    <div class="user-profile">
+                        <span id="user-display-name">Quản trị viên</span>
+                        <i class="fas fa-user-circle" style="font-size: 2rem; color: var(--color-primary);"></i>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-container" style="max-width: 800px; margin: 0 auto;">
+                <div class="header-tools" style="border-bottom: 1px solid var(--color-border); padding-bottom: 1rem;">
+                    <div>
+                        <button class="btn btn-primary btn-sm">Tất cả</button>
+                        <button class="btn btn-secondary btn-sm">Chưa đọc</button>
+                    </div>
+                    <button class="btn btn-secondary btn-sm"><i class="fas fa-check-double"></i> Đánh dấu đã đọc
+                        hết</button>
+                </div>
+
+                <div class="notification-list">
+                    <div class="card"
+                        style="display: flex; gap: 1rem; align-items: flex-start; cursor: pointer; border-left: 4px solid var(--color-danger);">
+                        <div
+                            style="background: #fee2e2; color: #991b1b; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fas fa-bug"></i>
+                        </div>
+                        <div>
+                            <h4 style="margin: 0; font-size: 1rem;">Lỗi Hệ thống API</h4>
+                            <p style="color: var(--color-text-muted); font-size: 0.9rem; margin: 0.3rem 0;">API Submit
+                                hồ sơ gặp lỗi 500. Vui lòng kiểm tra log.</p>
+                            <span style="font-size: 0.8rem; color: var(--color-text-muted);">5 phút trước</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const logoutLink = document.getElementById('logout-link');
+            const displayNameElement = document.getElementById('user-display-name');
+            const filterAllBtn = document.getElementById('filter-all');
+            const filterUnreadBtn = document.getElementById('filter-unread');
+            const markAllReadBtn = document.getElementById('mark-all-read');
+            const notificationList = document.querySelector('.notification-list');
+            const notificationItems = notificationList.querySelectorAll('.notification-item');
+            const badgeElement = document.querySelector('.badge');
+
+            // --- 1. Standardize User Display & Logout Logic ---
+            const userFullName = localStorage.getItem('userFullName');
+            displayNameElement.textContent = userFullName || "Quản trị viên";
+
+            if (logoutLink) {
+                logoutLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    localStorage.removeItem('jwtToken');
+                    localStorage.removeItem('userFullName');
+                    localStorage.removeItem('userRole');
+                    window.location.href = '../login.html';
+                });
+            }
+
+            // --- 2. Notification Logic ---
+            const updateCounts = () => {
+                const currentUnread = notificationList.querySelectorAll('.notification-item.unread').length;
+                const total = notificationList.querySelectorAll('.notification-item').length;
+
+                badgeElement.textContent = currentUnread > 0 ? currentUnread : '0';
+                filterAllBtn.textContent = `Tất cả (${total})`;
+                filterUnreadBtn.textContent = `Chưa đọc (${currentUnread})`;
+                return currentUnread;
+            };
+
+            const updateActiveButton = (activeBtn) => {
+                [filterAllBtn, filterUnreadBtn].forEach(btn => btn.classList.remove('active'));
+                activeBtn.classList.add('active');
+            };
+
+            filterUnreadBtn.addEventListener('click', () => {
+                updateActiveButton(filterUnreadBtn);
+                notificationItems.forEach(item => {
+                    item.style.display = item.classList.contains('unread') ? 'flex' : 'none';
+                });
+            });
+
+            filterAllBtn.addEventListener('click', () => {
+                updateActiveButton(filterAllBtn);
+                notificationItems.forEach(item => item.style.display = 'flex');
+            });
+
+            markAllReadBtn.addEventListener('click', () => {
+                notificationItems.forEach(item => {
+                    item.classList.remove('unread');
+                    item.style.borderLeft = 'none';
+                });
+                alert('Đã đánh dấu tất cả thông báo là Đã đọc. (Mô phỏng)');
+                updateCounts();
+                updateActiveButton(filterAllBtn);
+            });
+
+            // Xử lý khi click vào một thông báo (mô phỏng đã đọc)
+            notificationItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    if (item.classList.contains('unread')) {
+                        item.classList.remove('unread');
+                        updateCounts();
+                    }
+
+                    // Nếu thông báo có link, chuyển hướng
+                    const actionLink = item.querySelector('.action-link');
+                    if (actionLink && actionLink.href) {
+                        window.location.href = actionLink.href;
+                    }
+                });
+            });
+
+            // Khởi tạo trạng thái ban đầu
+            updateCounts();
+        });
+    </script>
+</body>
+
+</html>

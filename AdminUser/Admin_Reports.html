@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Báo cáo & Thống kê | CCRPMS</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header"><i class="fas fa-plane-up"></i> <span>CCRPMS</span></div>
+            <nav class="sidebar-nav">
+                <a href="Admin_Dashboard.html" class="nav-item"><i class="fas fa-house"></i> <span>Trang chủ</span></a>
+                <a href="Admin_Campaign.html" class="nav-item"><i class="fas fa-calendar-plus"></i> <span>Chiến
+                        dịch</span></a>
+                <a href="Admin_CandidateManagement.html" class="nav-item"><i class="fas fa-users"></i> <span>Hồ sơ Ứng
+                        viên</span></a>
+                <a href="Admin_ManageSchedule.html" class="nav-item"><i class="fas fa-calendar-alt"></i> <span>Lịch
+                        hẹn</span></a>
+                <a href="Admin_UserManagement.html" class="nav-item"><i class="fas fa-users-gear"></i> <span>Tài
+                        khoản</span></a>
+                <a href="Admin_ManageTests.html" class="nav-item"><i class="fas fa-file-pen"></i> <span>Quản lý Đề thi</span>
+                </a>
+                <a href="Admin_EvaluationTemplates.html" class="nav-item"><i class="fas fa-file-contract"></i> <span>Mẫu
+                        đánh giá</span></a>
+                <a href="Admin_Reports.html" class="nav-item active"><i class="fas fa-chart-pie"></i> <span>Báo
+                        cáo</span></a>
+                <a href="Admin_AuditLog.html" class="nav-item"><i class="fas fa-clipboard-list"></i> <span>Nhật
+                        ký</span></a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" id="logout-link" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Đăng xuất</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-navbar">
+                <h1>Thống kê & Báo cáo</h1>
+                <div class="user-menu">
+                    <a href="Admin_Notifications.html" class="icon-button"
+                        style="color:var(--color-text-muted); font-size:1.2rem;">
+                        <i class="fas fa-bell"></i>
+                    </a>
+                    <div class="user-profile">
+                        <span id="user-display-name">Quản trị viên</span>
+                        <i class="fas fa-user-circle" style="font-size: 2rem; color: var(--color-primary);"></i>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-container">
+                <div class="card" style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                    <select id="campaign-select" class="form-control" style="width: auto;">
+                        <option>Tất cả Chiến dịch</option>
+                        <option>TVHK (Đợt 1/2026)</option>
+                    </select>
+                    <select id="stage-select" class="form-control" style="width: auto;">
+                        <option>Tất cả Vòng</option>
+                        <option>Sơ loại</option>
+                        <option>Phỏng vấn</option>
+                    </select>
+                    <input type="date" class="form-control" style="width: auto;">
+                    <button class="btn btn-primary"><i class="fas fa-filter"></i> Lọc dữ liệu</button>
+                </div>
+
+                <div class="grid-4"
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                    <div class="card">
+                        <h3 style="font-size: 2rem; margin-bottom: 0.5rem; color: var(--color-primary);">950</h3>
+                        <p style="color: var(--color-text-muted);">Hồ sơ tiếp nhận</p>
+                    </div>
+                    <div class="card">
+                        <h3 style="font-size: 2rem; margin-bottom: 0.5rem; color: var(--color-success);">75%</h3>
+                        <p style="color: var(--color-text-muted);">Tỷ lệ Đạt</p>
+                    </div>
+                    <div class="card">
+                        <h3 style="font-size: 2rem; margin-bottom: 0.5rem; color: var(--color-warning);">15</h3>
+                        <p style="color: var(--color-text-muted);">Giám khảo active</p>
+                    </div>
+                    <div class="card">
+                        <h3 style="font-size: 2rem; margin-bottom: 0.5rem; color: var(--color-danger);">250</h3>
+                        <p style="color: var(--color-text-muted);">Hồ sơ bị loại</p>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card"
+                        style="height: 400px; display: flex; align-items: center; justify-content: center; background: #f8f9fa;">
+                        <p>[Biểu đồ Phễu Tuyển dụng]</p>
+                    </div>
+                    <div class="card"
+                        style="height: 400px; display: flex; align-items: center; justify-content: center; background: #f8f9fa;">
+                        <p>[Biểu đồ Tròn: Giới tính/Độ tuổi]</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const displayNameElement = document.getElementById('user-display-name');
+            const logoutLink = document.getElementById('logout-link');
+
+            // --- 1. Standardize User Display & Logout Logic ---
+            const userFullName = localStorage.getItem('userFullName');
+            displayNameElement.textContent = userFullName || "Quản trị viên";
+
+            if (logoutLink) {
+                logoutLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    localStorage.removeItem('jwtToken');
+                    localStorage.removeItem('userFullName');
+                    localStorage.removeItem('userRole');
+                    window.location.href = '../login.html';
+                });
+            }
+
+            // --- 2. Report Filter Logic (Mô phỏng) ---
+            const filterButton = document.querySelector('.btn-primary');
+            filterButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                const campaign = document.getElementById('campaign-select').value;
+                const stage = document.getElementById('stage-select').value;
+
+                console.log(`[REPORT MOCK] Đang tạo báo cáo cho: ${campaign} tại vòng ${stage}`);
+                alert(`Đang tải báo cáo theo bộ lọc: ${campaign} - ${stage} (Mô phỏng)`);
+                // TODO: Call API /Reports/GetSystemMetrics
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,8 @@
+{
+    "liveServer.settings.ignoreFiles": [
+        "**/CcrpmBackend/**",
+        "**/wwwroot/**",
+        "**/*.jpg",
+        "**/*.png"
+    ]
+}

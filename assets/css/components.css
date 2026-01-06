@@ -1,0 +1,72 @@
+/* --- BUTTONS --- */
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    padding: 0.6rem 1.2rem; font-weight: 500; border-radius: var(--radius-sm);
+    cursor: pointer; transition: var(--transition-base); text-align: center;
+    border: 1px solid transparent; font-size: 0.95rem;
+}
+.btn-primary { background-color: var(--color-primary); color: white; }
+.btn-primary:hover { background-color: var(--color-primary-light); box-shadow: var(--shadow-md); }
+
+.btn-danger { background-color: white; color: var(--color-danger); border-color: var(--color-border); }
+.btn-danger:hover { background-color: #fef2f2; border-color: var(--color-danger); }
+
+.btn-secondary { background-color: white; color: var(--color-text-main); border-color: var(--color-border); }
+.btn-secondary:hover { background-color: #f8fafc; border-color: var(--color-text-muted); }
+
+.btn-sm { padding: 0.4rem 0.8rem; font-size: 0.85rem; }
+
+/* --- DATA TABLES --- */
+.table-container {
+    background: var(--color-bg-surface);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden; /* Bo tròn góc bảng */
+    margin-bottom: var(--space-lg);
+}
+
+.data-table { width: 100%; border-collapse: collapse; text-align: left; }
+
+.data-table th {
+    background-color: #f8fafc; color: var(--color-text-muted);
+    font-weight: 600; padding: 1rem; border-bottom: 2px solid var(--color-border);
+    font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em;
+}
+
+.data-table td {
+    padding: 1rem; border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-main); vertical-align: middle;
+}
+
+.data-table tr:hover { background-color: #f1f5f9; }
+.data-table tr:last-child td { border-bottom: none; }
+
+/* --- BADGES (Trạng thái) --- */
+.badge {
+    padding: 0.35rem 0.75rem; border-radius: 20px;
+    font-size: 0.75rem; font-weight: 700; display: inline-block;
+}
+.badge-success { background-color: #d1fae5; color: #065f46; } /* Xanh lá */
+.badge-warning { background-color: #fef3c7; color: #92400e; } /* Vàng cam */
+.badge-danger { background-color: #fee2e2; color: #991b1b; }  /* Đỏ */
+.badge-info { background-color: #dbeafe; color: #1e40af; }    /* Xanh dương */
+
+/* --- FORMS --- */
+.form-group { margin-bottom: 1rem; }
+.form-label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--color-text-main); }
+.form-control {
+    width: 100%; padding: 0.75rem; border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm); font-size: 1rem; transition: var(--transition-base);
+    background-color: #f9fafb;
+}
+.form-control:focus {
+    outline: none; border-color: var(--color-primary); background-color: white;
+    box-shadow: 0 0 0 3px rgba(13, 71, 161, 0.1);
+}
+
+/* --- PAGE HEADER (Tiêu đề + Nút hành động) --- */
+.page-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: var(--space-lg);
+}
+.page-title { font-size: 1.5rem; font-weight: 700; color: var(--color-text-main); }

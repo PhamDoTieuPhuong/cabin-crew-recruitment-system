@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mẫu Đánh giá | CCRPMS</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header"><i class="fas fa-plane-up"></i> <span>CCRPMS</span></div>
+            <nav class="sidebar-nav">
+                <a href="Admin_Dashboard.html" class="nav-item"><i class="fas fa-house"></i> <span>Trang chủ</span></a>
+                <a href="Admin_Campaign.html" class="nav-item"><i class="fas fa-calendar-plus"></i> <span>Chiến
+                        dịch</span></a>
+                <a href="Admin_CandidateManagement.html" class="nav-item"><i class="fas fa-users"></i> <span>Hồ sơ Ứng
+                        viên</span></a>
+                <a href="Admin_ManageSchedule.html" class="nav-item"><i class="fas fa-calendar-alt"></i> <span>Lịch
+                        hẹn</span></a>
+                <a href="Admin_UserManagement.html" class="nav-item"><i class="fas fa-users-gear"></i> <span>Tài
+                        khoản</span></a>
+                <a href="Admin_ManageTests.html" class="nav-item"><i class="fas fa-file-pen"></i> <span>Quản lý Đề
+                        thi</span>
+                </a>
+                <a href="Admin_EvaluationTemplates.html" class="nav-item active"><i class="fas fa-file-contract"></i>
+                    <span>Mẫu đánh giá</span></a>
+                <a href="Admin_Reports.html" class="nav-item"><i class="fas fa-chart-pie"></i> <span>Báo cáo</span></a>
+                <a href="Admin_AuditLog.html" class="nav-item"><i class="fas fa-clipboard-list"></i> <span>Nhật
+                        ký</span></a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" id="logout-link" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Đăng xuất</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-navbar">
+                <h1>Quản lý Tiêu chí Đánh giá</h1>
+                <div class="user-menu">
+                    <a href="Admin_Notifications.html" class="icon-button"
+                        style="color:var(--color-text-muted); font-size:1.2rem;">
+                        <i class="fas fa-bell"></i>
+                    </a>
+                    <div class="user-profile">
+                        <span id="user-display-name">Quản trị viên</span>
+                        <i class="fas fa-user-circle" style="font-size: 2rem; color: var(--color-primary);"></i>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-container">
+                <div class="header-tools">
+                    <button class="btn btn-primary"
+                        onclick="document.getElementById('criteriaModal').classList.add('show')">
+                        <i class="fas fa-plus"></i> Thêm Tiêu chí
+                    </button>
+                    <div class="search-filter-group">
+                        <label style="align-self:center;">Lọc theo:</label>
+                        <select id="filterType" onchange="loadCriteria()" class="form-control" style="width: 200px;">
+                            <option value="Interview">Phỏng vấn (Interview)</option>
+                            <option value="Exam">Thi cử (Exam)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card table-container" style="padding: 0; border: none;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tên Tiêu chí</th>
+                                <th>Mô tả</th>
+                                <th>Loại</th>
+                                <th>Điểm Max</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="criteria-table-body">
+                            <tr>
+                                <td colspan="5" style="text-align:center">Đang tải...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="criteriaModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Thêm Tiêu chí Mới</h3>
+                <button class="btn-secondary btn-sm"
+                    onclick="document.getElementById('criteriaModal').classList.remove('show')"><i
+                        class="fas fa-times"></i></button>
+            </div>
+            <form id="criteriaForm" class="modal-body">
+                <div class="form-group">
+                    <label>Tên tiêu chí</label>
+                    <input type="text" id="name" required placeholder="VD: Kỹ năng Giao tiếp">
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Loại đánh giá</label>
+                        <select id="type">
+                            <option value="Interview">Phỏng vấn</option>
+                            <option value="Exam">Bài thi</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Điểm tối đa</label>
+                        <input type="number" id="maxScore" value="10" min="1">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Mô tả chi tiết</label>
+                    <textarea id="description" rows="3"></textarea>
+                </div>
+            </form>
+            <div class="modal-footer">
+                <button class="btn btn-secondary"
+                    onclick="document.getElementById('criteriaModal').classList.remove('show')">Hủy</button>
+                <button type="submit" form="criteriaForm" class="btn btn-primary">Lưu lại</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:5148/api';
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const token = localStorage.getItem('jwtToken');
+            if (!token) {
+                window.location.href = '../login.html';
+                return;
+            }
+
+            // User Display & Logout
+            const userFullName = localStorage.getItem('userFullName');
+            document.getElementById('user-display-name').textContent = userFullName || "Quản trị viên";
+            document.getElementById('logout-link').addEventListener('click', (e) => {
+                e.preventDefault();
+                localStorage.clear();
+                window.location.href = '../login.html';
+            });
+
+            loadCriteria(); // Load mặc định (Interview)
+
+            // Submit Form
+            document.getElementById('criteriaForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                await createCriteria();
+            });
+
+            // Đóng modal khi click ra ngoài
+            const modal = document.getElementById('criteriaModal');
+            if (modal) {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        closeModal();
+                    }
+                });
+            }
+        });
+
+        async function loadCriteria() {
+            const type = document.getElementById('filterType').value;
+            const tbody = document.getElementById('criteria-table-body');
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center">Đang tải...</td></tr>';
+            const token = localStorage.getItem('jwtToken');
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/Evaluation/criteria?type=${type}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (res.ok) {
+                    const list = await res.json();
+                    renderTable(list, type);
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:red">Lỗi tải dữ liệu.</td></tr>';
+                }
+            } catch (e) {
+                console.error(e);
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:red;">Không thể kết nối đến server.</td></tr>';
+            }
+        }
+
+        function renderTable(list, type) {
+            const tbody = document.getElementById('criteria-table-body');
+            tbody.innerHTML = '';
+
+            if (list.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center">Chưa có tiêu chí nào.</td></tr>';
+                return;
+            }
+
+            const badgeClass = type === 'Interview' ? 'tag-interview' : 'tag-exam';
+            const typeLabel = type === 'Interview' ? 'Phỏng vấn' : 'Bài thi';
+
+            list.forEach(c => {
+                const row = `
+                    <tr>
+                        <td data-label="Tên Tiêu chí"><strong>${c.name}</strong></td>
+                        <td data-label="Mô tả">${c.description || ''}</td>
+                        <td data-label="Loại"><span class="tag ${badgeClass}">${typeLabel}</span></td>
+                        <td data-label="Điểm Tối đa">${c.maxScore}</td>
+                        <td data-label="Hành động">
+                            <button onclick="deleteCriteria(${c.criteriaID})" class="btn btn-secondary btn-sm" style="color:var(--danger-color); border-color:transparent;">
+                                <i class="fas fa-trash"></i> Xóa
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                tbody.insertAdjacentHTML('beforeend', row);
+            });
+        }
+
+        async function createCriteria() {
+            const payload = {
+                Name: document.getElementById('name').value,
+                Type: document.getElementById('type').value,
+                MaxScore: parseInt(document.getElementById('maxScore').value),
+                Description: document.getElementById('description').value
+            };
+            const token = localStorage.getItem('jwtToken');
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/Evaluation/criteria/create`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (res.ok) {
+                    // Thay thế alert bằng Swal.fire
+                    await Swal.fire({
+                        icon: 'success',
+                        title: 'Thành công',
+                        text: 'Thêm tiêu chí thành công!',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+
+                    closeModal();
+                    if (payload.Type === document.getElementById('filterType').value) {
+                        loadCriteria();
+                    } else {
+                        document.getElementById('filterType').value = payload.Type;
+                        loadCriteria();
+                    }
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Lỗi',
+                        text: 'Lỗi khi thêm tiêu chí.'
+                    });
+                }
+            } catch (e) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Lỗi kết nối',
+                    text: 'Không thể kết nối đến máy chủ.'
+                });
+            }
+        }
+
+        async function deleteCriteria(id) {
+            // Thay thế confirm bằng Swal.fire confirm
+            const result = await Swal.fire({
+                title: 'Bạn có chắc chắn?',
+                text: "Bạn có chắc muốn xóa tiêu chí này? (Chỉ xóa được nếu chưa có điểm chấm)",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Xóa',
+                cancelButtonText: 'Hủy'
+            });
+
+            if (!result.isConfirmed) return;
+
+            const token = localStorage.getItem('jwtToken');
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/Evaluation/criteria/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (res.ok) {
+                    await Swal.fire(
+                        'Đã xóa!',
+                        'Tiêu chí đã được xóa thành công.',
+                        'success'
+                    );
+                    loadCriteria();
+                } else {
+                    const err = await res.json();
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Không thể xóa',
+                        text: err.message || "Lỗi server"
+                    });
+                }
+            } catch (e) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Lỗi',
+                    text: 'Lỗi kết nối đến máy chủ.'
+                });
+            }
+        }
+
+        function openModal() {
+            document.getElementById('criteriaForm').reset();
+            document.getElementById('criteriaModal').classList.add('show');
+        }
+        function closeModal() { document.getElementById('criteriaModal').classList.remove('show'); }
+
+        // Expose functions globally for HTML onclick
+        window.openModal = openModal;
+        window.closeModal = closeModal;
+        window.deleteCriteria = deleteCriteria;
+    </script>
+</body>
+
+</html>

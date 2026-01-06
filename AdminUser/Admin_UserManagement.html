@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý Tài khoản | CCRPMS</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header"><i class="fas fa-plane-up"></i> <span>CCRPMS</span></div>
+            <nav class="sidebar-nav">
+                <a href="Admin_Dashboard.html" class="nav-item"><i class="fas fa-house"></i> <span>Trang chủ</span></a>
+                <a href="Admin_Campaign.html" class="nav-item"><i class="fas fa-calendar-plus"></i> <span>Chiến
+                        dịch</span></a>
+                <a href="Admin_CandidateManagement.html" class="nav-item"><i class="fas fa-users"></i> <span>Hồ sơ Ứng
+                        viên</span></a>
+                <a href="Admin_ManageSchedule.html" class="nav-item"><i class="fas fa-calendar-alt"></i> <span>Lịch
+                        hẹn</span></a>
+                <a href="Admin_UserManagement.html" class="nav-item active"><i class="fas fa-users-gear"></i> <span>Tài
+                        khoản</span></a>
+                <a href="Admin_ManageTests.html" class="nav-item"><i class="fas fa-file-pen"></i> <span>Quản lý Đề thi</span>
+                </a>
+                <a href="Admin_EvaluationTemplates.html" class="nav-item"><i class="fas fa-file-contract"></i> <span>Mẫu
+                        đánh giá</span></a>
+                <a href="Admin_Reports.html" class="nav-item"><i class="fas fa-chart-pie"></i> <span>Báo cáo</span></a>
+                <a href="Admin_AuditLog.html" class="nav-item"><i class="fas fa-clipboard-list"></i> <span>Nhật
+                        ký</span></a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" id="logout-link" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Đăng xuất</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-navbar">
+                <h1>Quản lý Tài khoản Nội bộ</h1>
+                <div class="user-menu">
+                    <a href="Admin_Notifications.html" class="icon-button"
+                        style="color:var(--color-text-muted); font-size:1.2rem;">
+                        <i class="fas fa-bell"></i>
+                    </a>
+                    <div class="user-profile">
+                        <span id="user-display-name">Quản trị viên</span>
+                        <i class="fas fa-user-circle" style="font-size: 2rem; color: var(--color-primary);"></i>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-container">
+                <div class="header-tools">
+                    <button class="btn btn-primary" onclick="toggleModal(true)">
+                        <i class="fas fa-plus"></i> Cấp tài khoản
+                    </button>
+                    <div class="search-filter-group">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="Tìm tên hoặc email...">
+                        </div>
+                        <select id="roleFilter" class="form-control" style="width: auto;">
+                            <option value="">Tất cả vai trò</option>
+                            <option value="Administrator">Quản trị viên</option>
+                            <option value="Recruiter">Nhà tuyển dụng</option>
+                            <option value="Candidate">Ứng viên</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card table-container" style="padding: 0; border: none;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Họ và Tên</th>
+                                <th>Vai trò</th>
+                                <th>SĐT</th>
+                                <th>Trạng thái</th>
+                                <th>Ngày tạo</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="user-table-body">
+                            <tr>
+                                <td colspan="7" style="text-align:center">Đang tải dữ liệu...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="userModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Cấp Tài khoản Mới</h3>
+                <button class="btn-secondary btn-sm" onclick="toggleModal(false)"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="userForm" class="modal-body">
+                <div class="form-group">
+                    <label>Họ và Tên</label>
+                    <input type="text" name="FullName" required placeholder="Nhập họ tên đầy đủ">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="Email" required placeholder="example@ccrpms.com">
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Vai trò</label>
+                        <select name="Role">
+                            <option value="Recruiter">Recruiter (Nhà tuyển dụng)</option>
+                            <option value="Examiner">Examiner (Người chấm thi)</option>
+                            <option value="Administrator">Administrator (Quản trị viên)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Mật khẩu khởi tạo</label>
+                        <input type="password" name="Password" required minlength="6" placeholder="Tối thiểu 6 ký tự">
+                    </div>
+                </div>
+            </form>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="toggleModal(false)">Hủy</button>
+                <button type="submit" form="userForm" class="btn btn-primary">Lưu</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:5148/api';
+
+        // --- Modal Functions ---
+        const modal = document.getElementById('userModal');
+
+        function toggleModal(show = true) {
+            if (show) {
+                modal.classList.add('show');
+            } else {
+                modal.classList.remove('show');
+                document.getElementById('userForm').reset();
+            }
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) toggleModal(false);
+        });
+        // --- END Modal Functions ---
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const token = localStorage.getItem('jwtToken');
+            if (!token) {
+                window.location.href = '../login.html';
+                return;
+            }
+
+            // User Display & Logout
+            const userFullName = localStorage.getItem('userFullName');
+            document.getElementById('user-display-name').textContent = userFullName || "Quản trị viên";
+
+            document.getElementById('logout-link').addEventListener('click', (e) => {
+                e.preventDefault();
+                Swal.fire({
+                    title: 'Đăng xuất?',
+                    text: "Bạn có chắc muốn đăng xuất khỏi hệ thống?",
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Đăng xuất',
+                    cancelButtonText: 'Hủy'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        localStorage.clear();
+                        window.location.href = '../login.html';
+                    }
+                });
+            });
+
+            // Load Users
+            loadUsers();
+            document.getElementById('roleFilter').addEventListener('change', loadUsers);
+            document.getElementById('searchInput').addEventListener('input', debounce(loadUsers, 500));
+
+            // Form Submission
+            document.getElementById('userForm').addEventListener('submit', handleCreateUser);
+        });
+
+        function debounce(func, delay) {
+            let timeout;
+            return function (...args) {
+                clearTimeout(timeout);
+                timeout = setTimeout(() => func.apply(this, args), delay);
+            };
+        }
+
+        async function loadUsers() {
+            const tbody = document.getElementById('user-table-body');
+            tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">Đang tải dữ liệu...</td></tr>';
+
+            const role = document.getElementById('roleFilter').value;
+            const search = document.getElementById('searchInput').value;
+            const token = localStorage.getItem('jwtToken');
+
+            const url = `${API_BASE_URL}/User?role=${role}&search=${encodeURIComponent(search)}`;
+
+            try {
+                const response = await fetch(url, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (response.status === 401) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Phiên đăng nhập hết hạn',
+                        text: 'Vui lòng đăng nhập lại để tiếp tục.',
+                        confirmButtonText: 'OK'
+                    }).then(() => {
+                        window.location.href = '../login.html';
+                    });
+                    return;
+                }
+
+                if (response.ok) {
+                    const users = await response.json();
+                    renderTable(users);
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:red;">Lỗi tải dữ liệu.</td></tr>';
+                }
+            } catch (error) {
+                console.error(error);
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:red;">Lỗi kết nối server.</td></tr>';
+            }
+        }
+
+        function renderTable(users) {
+            const tbody = document.getElementById('user-table-body');
+            tbody.innerHTML = '';
+
+            if (!users || users.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">Không tìm thấy người dùng nào.</td></tr>';
+                return;
+            }
+
+            users.forEach(user => {
+                let roleClass = 'tag-secondary';
+                if (user.role === 'Administrator') roleClass = 'tag-danger';
+                else if (user.role === 'Recruiter') roleClass = 'tag-primary';
+                else if (user.role === 'Candidate') roleClass = 'tag-success';
+
+                // Giả định backend trả về isActive (nếu chưa có thì mặc định true để demo)
+                const isActive = user.isActive !== undefined ? user.isActive : true;
+                const statusClass = isActive ? 'tag-open' : 'tag-inactive';
+                const statusLabel = isActive ? 'Active' : 'Locked';
+                const lockIcon = isActive ? 'fa-lock' : 'fa-unlock';
+                const lockTitle = isActive ? 'Khóa tài khoản' : 'Mở khóa tài khoản';
+                const lockColor = isActive ? 'text-warning' : 'text-success'; // Vàng để khóa, Xanh để mở
+
+                const row = `
+                <tr>
+                    <td>#${user.userID}</td>
+                    <td>
+                        <strong>${user.fullName}</strong><br>
+                        <small style="color:#666">${user.email}</small>
+                    </td>
+                    <td><span class="tag ${roleClass}">${user.role}</span></td>
+                    <td>${user.phoneNumber || '-'}</td>
+                    <td><span class="tag ${statusClass}">${statusLabel}</span></td>
+                    <td>${new Date(user.createdAt).toLocaleDateString('vi-VN')}</td>
+                    <td>
+                        <button class="btn btn-secondary btn-sm" title="Sửa (Chưa cài đặt)" onclick="Swal.fire('Tính năng đang phát triển')"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-secondary btn-sm ${lockColor}" title="${lockTitle}" onclick="toggleUserStatus(${user.userID}, ${isActive})">
+                            <i class="fas ${lockIcon}"></i>
+                        </button>
+                        <button class="btn btn-secondary btn-sm text-danger" title="Xóa" onclick="deleteUser(${user.userID})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `;
+                tbody.insertAdjacentHTML('beforeend', row);
+            });
+        }
+
+        async function handleCreateUser(e) {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+            const token = localStorage.getItem('jwtToken');
+
+            const payload = {
+                FullName: formData.get('FullName'),
+                Email: formData.get('Email'),
+                Password: formData.get('Password'),
+                Role: formData.get('Role')
+            };
+
+            // Client-side validation đơn giản
+            if (payload.Password.length < 6) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Mật khẩu quá ngắn',
+                    text: 'Mật khẩu phải có ít nhất 6 ký tự.'
+                });
+                return;
+            }
+
+            try {
+                // Hiển thị loading
+                Swal.fire({
+                    title: 'Đang xử lý...',
+                    allowOutsideClick: false,
+                    didOpen: () => { Swal.showLoading(); }
+                });
+
+                const response = await fetch(`${API_BASE_URL}/Auth/create-internal`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Thành công!',
+                        text: `Đã cấp tài khoản ${payload.Role} cho ${payload.FullName}!`,
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
+                    toggleModal(false);
+                    loadUsers();
+                } else {
+                    // Xử lý hiển thị lỗi chi tiết
+                    let errorMessage = data.message || 'Lỗi server.';
+                    if (data.errors) {
+                        errorMessage = Object.values(data.errors).flat().join('\n');
+                    }
+
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Thất bại',
+                        text: errorMessage
+                    });
+                }
+            } catch (error) {
+                console.error(error);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Lỗi kết nối',
+                    text: 'Không thể kết nối đến máy chủ.'
+                });
+            }
+        }
+
+        window.deleteUser = async (id) => {
+            const result = await Swal.fire({
+                title: 'Bạn có chắc chắn?',
+                text: "Hành động này sẽ xóa vĩnh viễn tài khoản người dùng này!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Vâng, xóa nó!',
+                cancelButtonText: 'Hủy'
+            });
+
+            if (!result.isConfirmed) return;
+
+            const token = localStorage.getItem('jwtToken');
+            try {
+                Swal.showLoading();
+                const res = await fetch(`${API_BASE_URL}/User/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (res.ok) {
+                    Swal.fire(
+                        'Đã xóa!',
+                        'Tài khoản người dùng đã được xóa.',
+                        'success'
+                    );
+                    loadUsers();
+                } else {
+                    const err = await res.json();
+                    Swal.fire(
+                        'Lỗi!',
+                        'Không thể xóa: ' + (err.message || "Lỗi server"),
+                        'error'
+                    );
+                }
+            } catch (e) {
+                Swal.fire('Lỗi!', 'Lỗi kết nối server.', 'error');
+            }
+        };
+
+        // Hàm giả lập tính năng khóa/mở khóa (Cần API backend hỗ trợ để hoạt động thật)
+        window.toggleUserStatus = async (id, currentStatus) => {
+            const action = currentStatus ? 'Khóa' : 'Mở khóa';
+            Swal.fire({
+                title: 'Thông báo',
+                text: `Tính năng ${action} tài khoản ID ${id} chưa được tích hợp API.`,
+                icon: 'info'
+            });
+        };
+    </script>
+</body>
+
+</html>

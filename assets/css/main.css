@@ -1,0 +1,4 @@
+@import 'design-system.css';
+@import 'base.css'; /* Nếu bạn có file base riêng */
+@import 'components.css'; /* Nếu bạn có file component riêng */
+@import 'layout.css';

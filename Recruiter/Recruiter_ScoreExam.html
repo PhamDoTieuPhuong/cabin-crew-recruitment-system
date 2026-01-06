@@ -1,161 +1,177 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chấm điểm Thi | CCRPMS</title>
-    <link rel="stylesheet" href="Recruiter_Base.css"> 
-    <link rel="stylesheet" href="Recruiter_ScoreExam.css">
+    <title>Kết quả Thi viết | CCRPMS</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
+
 <body>
-
     <div class="app-layout">
-        
         <aside class="sidebar">
-            <div class="sidebar-header">
-                <i class="fas fa-plane-up"></i>
-                <span>CCRPMS</span>
-            </div>
-            
+            <div class="sidebar-header"><i class="fas fa-user-tie"></i> <span>Recruiter Portal</span></div>
             <nav class="sidebar-nav">
-                <a href="Recruiter_Dashboard.html" class="nav-item">
-                    <i class="fas fa-house"></i>
-                    <span>Trang chủ</span>
-                </a>
-                <a href="Recruiter_ReviewList.html" class="nav-item">
-                    <i class="fas fa-file-alt"></i>
-                    <span>Duyệt hồ sơ</span>
-                </a>
-                <a href="Recruiter_ScoreExam.html" class="nav-item active">
-                    <i class="fas fa-pencil-alt"></i>
-                    <span>Chấm điểm thi</span>
-                </a>
-                <a href="Recruiter_Reports.html" class="nav-item">
-                    <i class="fas fa-chart-line"></i>
-                    <span>Thống kê</span>
-                </a>
+                <a href="Recruiter_Dashboard.html" class="nav-item"><i class="fas fa-th-large"></i>
+                    <span>Dashboard</span></a>
+                <a href="Recruiter_ReviewList.html" class="nav-item"><i class="fas fa-check-double"></i> <span>Duyệt Hồ
+                        Sơ</span></a>
+                <a href="Recruiter_ScoreInterview.html" class="nav-item"><i class="fas fa-clipboard-list"></i>
+                    <span>Chấm Phỏng Vấn</span></a>
+                <a href="Recruiter_ScoreExam.html" class="nav-item active"><i class="fas fa-pencil-alt"></i> <span>Chấm
+                        điểm Thi</span></a>
+                <a href="Recruiter_Reports.html" class="nav-item"><i class="fas fa-chart-line"></i> <span>Báo
+                        cáo</span></a>
             </nav>
-
             <div class="sidebar-footer">
-                <a href="login.html" class="nav-item">
-                    <i class="fas fa-sign-out-alt"></i>
-                    <span>Đăng xuất</span>
-                </a>
+                <a href="#" id="logout-link" class="nav-item"><i class="fas fa-sign-out-alt"></i> <span>Đăng
+                        xuất</span></a>
             </div>
         </aside>
 
         <main class="main-content">
-            
             <header class="top-navbar">
-                <h1>Chấm điểm Thi Tuyển dụng/Thăng hạng</h1>
+                <h1>Kết quả Thi Tuyển / Thăng hạng</h1>
                 <div class="user-menu">
-                    <a href="Recruiter_Notifications.html" class="icon-button" aria-label="Thông báo">
-                        <i class="fas fa-bell"></i>
-                        <span class="badge">5</span>
-                    </a>
-                    <a href="Recruiter_Profile.html" class="user-profile-link">
-                        <div class="user-profile">
-                            <span id="user-display-name">Giám khảo A</span>
-                            <i class="fas fa-user-tie"></i>
-                        </div>
-                    </a>
+                    <a href="Recruiter_Notifications.html" class="icon-button"><i class="fas fa-bell"></i></a>
+                    <div class="user-profile"><span id="recruiter-name">Recruiter</span> <i class="fas fa-user-circle"
+                            style="font-size:2rem; color:var(--color-primary)"></i></div>
                 </div>
             </header>
 
-            <div class="exam-score-container">
-                
-                <h2>Bảng Điểm Thi (Đầu vào & Thăng hạng)</h2>
-
-                <div class="filter-bar">
-                    <div class="filter-group">
-                        <label for="campaign-select">Chọn Chiến dịch:</label>
-                        <select id="campaign-select">
-                            <option>Tiếp viên Hàng không (Đợt 1/2026)</option>
-                            <option>Thăng hạng Tiếp viên Cao cấp</option>
-                            <option>Tuyển dụng Phi công (2025)</option>
-                        </select>
+            <div class="page-container">
+                <div class="header-tools">
+                    <div class="search-filter-group" style="width: 100%; justify-content: space-between;">
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="searchInput" class="form-control" placeholder="Tìm tên ứng viên..."
+                                style="width: 250px;">
+                            <select id="examSelect" class="form-control" style="width: 200px;">
+                                <option value="">Tất cả bài thi</option>
+                                <option value="GK">Kiến thức chung</option>
+                                <option value="ENG">Tiếng Anh</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" onclick="loadResults()"><i class="fas fa-filter"></i> Lọc kết
+                            quả</button>
                     </div>
-                    <div class="filter-group">
-                        <label for="exam-type-select">Chọn Loại Bài thi:</label>
-                        <select id="exam-type-select">
-                            <option>Bài thi Tiếng Anh</option>
-                            <option>Bài thi Kiến thức chung</option>
-                            <option>Bài thi Toán</option>
-                        </select>
-                    </div>
-                    <div class="filter-group">
-                        <label for="search-input">Tìm kiếm Ứng viên:</label>
-                        <input type="text" id="search-input" placeholder="Nhập tên hoặc mã hồ sơ">
-                    </div>
-                    <button class="button-filter">
-                        <i class="fas fa-filter"></i> Lọc kết quả
-                    </button>
                 </div>
-                
-                <div class="score-table-wrapper">
-                    <table class="score-table">
+
+                <div class="card table-container" style="padding: 0; border: none;">
+                    <table>
                         <thead>
                             <tr>
-                                <th>Mã HS</th>
-                                <th>Ứng viên</th>
-                                <th>Ngày thi</th>
-                                <th>Điểm Bài thi (Thang 100)</th>
-                                <th>Tổng điểm TB</th>
+                                <th>Mã UV</th>
+                                <th>Họ Tên</th>
+                                <th>Bài thi</th>
+                                <th>Điểm số</th>
+                                <th>Thời gian nộp</th>
                                 <th>Trạng thái</th>
-                                <th>Hành động</th>
+                                <th>Chi tiết</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody id="resultList">
                             <tr>
-                                <td>CCRPMS-A00102</td>
-                                <td>Nguyễn Văn A</td>
-                                <td>18/11/2025</td>
-                                <td><input type="number" class="score-input" min="0" max="100" placeholder="0-100"></td>
-                                <td><span style="color: var(--text-light);">N/A</span></td>
-                                <td><span class="status-pending">Chưa chấm</span></td>
-                                <td><button class="action-button">Lưu điểm</button></td>
-                            </tr>
-                            <tr>
-                                <td>CCRPMS-A00103</td>
-                                <td>Trần Thị B</td>
-                                <td>18/11/2025</td>
-                                <td><input type="number" class="score-input" value="85" min="0" max="100"></td>
-                                <td>85.0</td>
-                                <td><span class="status-completed">Đã chấm</span></td>
-                                <td><button class="action-button">Duyệt/Sửa</button></td>
-                            </tr>
-                            <tr>
-                                <td>CCRPMS-A00104</td>
-                                <td>Lê Hoàng C</td>
-                                <td>17/11/2025</td>
-                                <td><input type="number" class="score-input" value="55" min="0" max="100" style="border-color: var(--color-fail);"></td>
-                                <td>55.0</td>
-                                <td><span class="status-approved" style="background-color: rgba(220, 53, 69, 0.1); color: var(--color-fail);">KHÔNG ĐẠT</span></td>
-                                <td><button onclick="window.location.href='Recruiter_ScoreInterview.html'" class="action-button">Xem chi tiết</button></td>
-                            </tr>
-                            <tr>
-                                <td>CCRPMS-A00105</td>
-                                <td>Phạm Ngọc D</td>
-                                <td>17/11/2025</td>
-                                <td><input type="number" class="score-input" value="92" min="0" max="100" style="border-color: var(--color-valid);"></td>
-                                <td>92.0</td>
-                                <td><span class="status-approved" style="background-color: rgba(40, 167, 69, 0.1); color: var(--color-valid);">ĐẠT</span></td>
-                                <td><button onclick="window.location.href='Recruiter_ScoreInterview.html'" class="action-button">Xem chi tiết</button></td>
+                                <td colspan="7" style="text-align:center">Đang tải...</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
-                
-                <div class="bulk-action-bar">
-                    <button class="button-bulk-save">
-                        <i class="fas fa-check-double"></i> Lưu & Duyệt tất cả điểm đã nhập
-                    </button>
-                </div>
-
             </div>
         </main>
     </div>
 
+    <div class="modal-overlay" id="examDetailModal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h3 class="modal-title">Chi tiết Bài làm</h3>
+                <button class="btn-secondary btn-sm" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div
+                    style="display: flex; justify-content: space-between; margin-bottom: 1.5rem; background: #f8fafc; padding: 1rem; border-radius: 6px;">
+                    <div><strong>Ứng viên:</strong> <span id="mCandName">Nguyễn Văn A</span></div>
+                    <div><strong>Điểm:</strong> <span id="mScore"
+                            style="font-weight: bold; color: var(--color-primary); font-size: 1.2rem;">85/100</span>
+                    </div>
+                </div>
+                <div id="mAnswersList" style="max-height: 400px; overflow-y: auto; padding-right: 5px;">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../CcrpmBackend/js/api.js"></script>
+    <script>
+        const API_BASE = 'http://localhost:5148/api';
+
+        document.addEventListener("DOMContentLoaded", loadResults);
+
+        async function loadResults() {
+            const token = localStorage.getItem('jwtToken');
+            const tbody = document.getElementById('resultList');
+            tbody.innerHTML = '<tr><td colspan="7" class="text-center">Đang tải...</td></tr>';
+
+            try {
+                // API giả định
+                const res = await fetch(`${API_BASE}/Promotion/results`, { headers: { 'Authorization': `Bearer ${token}` } });
+                const data = await res.json();
+
+                tbody.innerHTML = '';
+                data.forEach(r => {
+                    const rJson = JSON.stringify(r).replace(/"/g, '&quot;');
+                    const pass = r.score >= 50; // Giả sử 50 là điểm sàn
+
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>${r.candidateCode}</td>
+                            <td><strong>${r.candidateName}</strong></td>
+                            <td>${r.examTitle}</td>
+                            <td>${r.score}/100</td>
+                            <td>${new Date(r.submittedAt).toLocaleString()}</td>
+                            <td><span class="badge ${pass ? 'success' : 'danger'}">${pass ? 'Đạt' : 'Trượt'}</span></td>
+                            <td>
+                                <button class="btn btn-primary" onclick="viewDetail(${rJson})"><i class="fas fa-list-check"></i> Xem</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            } catch (e) { tbody.innerHTML = '<tr><td colspan="7">Không có dữ liệu.</td></tr>'; }
+        }
+
+        function viewDetail(data) {
+            document.getElementById('examDetailModal').classList.add('active');
+            document.getElementById('mCandName').innerText = data.candidateName;
+            document.getElementById('mScore').innerText = data.score + "/100";
+
+            const list = document.getElementById('mAnswersList');
+            list.innerHTML = '';
+
+            // Giả lập danh sách câu trả lời
+            data.details = data.details || [
+                { q: "Câu 1: An toàn bay là gì?", ans: "Là ...", correct: true },
+                { q: "Câu 2: Quy định đồng phục?", ans: "Sai quy định", correct: false }
+            ];
+
+            data.details.forEach((d, idx) => {
+                const color = d.correct ? '#10b981' : '#ef4444';
+                const icon = d.correct ? 'fa-check' : 'fa-times';
+                list.innerHTML += `
+                    <div style="padding: 10px; border: 1px solid var(--color-border); margin-bottom: 10px; border-radius: 6px; border-left: 4px solid ${color};">
+                        <p style="margin-bottom: 5px;"><strong>${d.q}</strong></p>
+                        <p style="color: var(--color-text-muted); font-size: 0.9rem;">
+                            <i class="fas ${icon}" style="color: ${color}"></i> Trả lời: ${d.ans}
+                        </p>
+                    </div>
+                `;
+            });
+        }
+
+        function closeModal() { document.getElementById('examDetailModal').classList.remove('active'); }
+    </script>
 </body>
+
 </html>

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Chiến dịch | CCRPMS</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="Admin_Campaign.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header"><i class="fas fa-plane-up"></i> <span>CCRPMS</span></div>
+            <nav class="sidebar-nav">
+                <a href="Admin_Dashboard.html" class="nav-item"><i class="fas fa-house"></i> <span>Trang chủ</span></a>
+                <a href="Admin_Campaign.html" class="nav-item active"><i class="fas fa-calendar-plus"></i> <span>Chiến
+                        dịch</span></a>
+                <a href="Admin_CandidateManagement.html" class="nav-item"><i class="fas fa-users"></i> <span>Hồ sơ Ứng
+                        viên</span></a>
+                <a href="Admin_ManageSchedule.html" class="nav-item"><i class="fas fa-calendar-alt"></i> <span>Lịch
+                        hẹn</span></a>
+                <a href="Admin_UserManagement.html" class="nav-item"><i class="fas fa-users-gear"></i> <span>Tài
+                        khoản</span></a>
+                <a href="Admin_ManageTests.html" class="nav-item"><i class="fas fa-file-pen"></i> <span>Quản lý Đề
+                        thi</span>
+                </a>
+                <a href="Admin_EvaluationTemplates.html" class="nav-item"><i class="fas fa-file-contract"></i> <span>Mẫu
+                        đánh giá</span></a>
+                <a href="Admin_Reports.html" class="nav-item"><i class="fas fa-chart-pie"></i> <span>Báo cáo</span></a>
+                <a href="Admin_AuditLog.html" class="nav-item"><i class="fas fa-clipboard-list"></i> <span>Nhật
+                        ký</span></a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" id="logout-link" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Đăng xuất</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-navbar">
+                <h1>Quản lý Chiến dịch</h1>
+                <div class="user-menu">
+                    <a href="Admin_Notifications.html" class="icon-button"
+                        style="color:var(--color-text-muted); font-size:1.2rem;">
+                        <i class="fas fa-bell"></i>
+                    </a>
+                    <div class="user-profile">
+                        <span id="user-display-name">Quản trị viên</span>
+                        <i class="fas fa-user-circle" style="font-size: 2rem; color: var(--color-primary);"></i>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-container">
+                <div class="header-tools">
+                    <button class="btn btn-primary" id="openCreateModalBtn">
+                        <i class="fas fa-plus"></i> Tạo Chiến dịch
+                    </button>
+                    <div class="search-filter-group">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Tìm kiếm chiến dịch...">
+                        </div>
+                        <select class="form-control" style="width: auto;">
+                            <option>Tất cả trạng thái</option>
+                            <option>Đang mở</option>
+                            <option>Đã đóng</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card table-container" style="padding: 0; border: none; overflow: hidden;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tên Chiến dịch</th>
+                                <th>Loại</th>
+                                <th>Hạn chót</th>
+                                <th>Trạng thái</th>
+                                <th>Mục tiêu</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="campaign-table-body">
+                            <tr>
+                                <td colspan="7" style="text-align:center; color: var(--color-text-muted);">
+                                    <i class="fas fa-spinner fa-spin"></i> Đang tải dữ liệu...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="createCampaignModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Tạo Chiến dịch Mới</h3>
+                <button class="btn-secondary btn-sm" id="closeModalBtn"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="createCampaignForm" class="modal-body">
+                <div class="form-group">
+                    <label>Tên Chiến dịch</label>
+                    <input type="text" name="Name" required placeholder="VD: Tuyển dụng Phi công...">
+                </div>
+                <div class="form-group">
+                    <label>Mô tả chi tiết</label>
+                    <textarea name="Description" rows="3" placeholder="Nhập mô tả về chiến dịch..."></textarea>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Loại</label>
+                        <select name="Type">
+                            <option value="Recruitment">Tuyển mới</option>
+                            <option value="Promotion">Thăng cấp</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Mục tiêu (SL)</label>
+                        <input type="number" name="TargetQuantity" value="50" min="1">
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Ngày bắt đầu</label>
+                        <input type="date" name="StartDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Ngày kết thúc</label>
+                        <input type="date" name="EndDate" required>
+                    </div>
+                </div>
+
+                <div class="modal-footer" style="padding: 0; margin-top: 1rem;">
+                    <button type="button" class="btn btn-secondary" id="cancelCampaignBtn">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Lưu lại</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:5148/api';
+        const tableBody = document.getElementById('campaign-table-body');
+        const token = localStorage.getItem('jwtToken');
+
+        document.addEventListener("DOMContentLoaded", () => {
+            if (!token) {
+                window.location.href = '../login.html';
+                return;
+            }
+
+            const displayNameElement = document.getElementById('user-display-name');
+            const logoutLink = document.getElementById('logout-link');
+            const userFullName = localStorage.getItem('fullName');
+
+            if (displayNameElement) displayNameElement.textContent = userFullName || "Quản trị viên";
+            if (logoutLink) {
+                logoutLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    localStorage.clear();
+                    window.location.href = '../login.html';
+                });
+            }
+
+            loadCampaigns();
+
+            // --- XỬ LÝ MODAL ---
+            const modal = document.getElementById('createCampaignModal');
+            const openBtn = document.getElementById('openCreateModalBtn');
+            const closeBtn = document.getElementById('closeModalBtn');
+            const cancelBtn = document.getElementById('cancelCampaignBtn');
+            const createCampaignForm = document.getElementById('createCampaignForm');
+
+            window.toggleModal = function (show) {
+                if (show) {
+                    modal.classList.add('active');
+                } else {
+                    modal.classList.remove('active');
+                    createCampaignForm.reset();
+                }
+            };
+
+            if (openBtn) openBtn.addEventListener('click', () => window.toggleModal(true));
+            if (closeBtn) closeBtn.addEventListener('click', () => window.toggleModal(false));
+            if (cancelBtn) cancelBtn.addEventListener('click', () => window.toggleModal(false));
+
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) window.toggleModal(false);
+            });
+
+            if (createCampaignForm) {
+                createCampaignForm.addEventListener('submit', handleCreateCampaign);
+            }
+        });
+
+        async function loadCampaigns() {
+            tableBody.innerHTML = '<tr><td colspan="7" style="text-align:center;">Đang tải dữ liệu...</td></tr>';
+            try {
+                const response = await fetch(`${API_BASE_URL}/Campaign`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (response.ok) {
+                    const campaigns = await response.json();
+                    renderTable(campaigns);
+                } else {
+                    tableBody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:red;">Lỗi tải dữ liệu.</td></tr>';
+                }
+            } catch (error) {
+                console.error(error);
+                tableBody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:red;">Lỗi kết nối server.</td></tr>';
+            }
+        }
+
+        function renderTable(campaigns) {
+            tableBody.innerHTML = '';
+            if (!campaigns || campaigns.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="7" style="text-align:center;">Chưa có chiến dịch nào.</td></tr>';
+                return;
+            }
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            campaigns.forEach(camp => {
+                let typeClass = camp.type === 'Recruitment' ? 'tag-recruitment' : 'tag-promotion';
+                let typeLabel = camp.type === 'Recruitment' ? 'Tuyển mới' : 'Thăng cấp';
+                const start = new Date(camp.startDate);
+                const end = new Date(camp.endDate);
+
+                let statusClass = 'tag-inactive';
+                let statusLabel = 'Không xác định';
+                let actionBtnHTML = '';
+
+                // Logic hiển thị trạng thái và nút Khóa/Mở
+                if (!camp.isActive) {
+                    statusClass = 'tag-inactive'; statusLabel = 'Đã đóng';
+                    actionBtnHTML = `<button class="btn btn-secondary btn-sm" style="color:var(--color-success); border-color:transparent;" onclick="window.toggleCampaignStatus(${camp.campaignID})" title="Mở lại"><i class="fas fa-unlock"></i></button>`;
+                } else if (today < start) {
+                    statusClass = 'tag-upcoming'; statusLabel = 'Sắp mở';
+                    actionBtnHTML = `<button class="btn btn-secondary btn-sm" style="color:var(--color-warning); border-color:transparent;" onclick="window.toggleCampaignStatus(${camp.campaignID})" title="Tạm khóa"><i class="fas fa-lock"></i></button>`;
+                } else if (today > end) {
+                    statusClass = 'tag-inactive'; statusLabel = 'Đã kết thúc';
+                    actionBtnHTML = `<button class="btn btn-secondary btn-sm" disabled style="opacity:0.5; border-color:transparent;"><i class="fas fa-lock"></i></button>`;
+                } else {
+                    statusClass = 'tag-open'; statusLabel = 'Đang mở';
+                    actionBtnHTML = `<button class="btn btn-secondary btn-sm" style="color:var(--color-warning); border-color:transparent;" onclick="window.toggleCampaignStatus(${camp.campaignID})" title="Tạm khóa"><i class="fas fa-lock"></i></button>`;
+                }
+
+                // Nút Xóa (Mới thêm)
+                const deleteBtn = `<button class="btn btn-secondary btn-sm" style="color:var(--color-danger); border-color:transparent;" onclick="window.deleteCampaign(${camp.campaignID})" title="Xóa"><i class="fas fa-trash"></i></button>`;
+
+                const row = `
+                    <tr>
+                        <td>${camp.campaignID}</td>
+                        <td><strong>${camp.name}</strong><br><small style="color:#666">${camp.description || ''}</small></td>
+                        <td><span class="tag ${typeClass}">${typeLabel}</span></td>
+                        <td>${end.toLocaleDateString('vi-VN')}</td>
+                        <td><span class="tag ${statusClass}">${statusLabel}</span></td>
+                        <td>${camp.targetQuantity || 0}</td>
+                        <td>
+                            <button class="btn btn-secondary btn-sm" title="Xem" style="border-color:transparent;"><i class="fas fa-eye"></i></button>
+                            ${actionBtnHTML}
+                            ${deleteBtn}
+                        </td>
+                    </tr>
+                `;
+                tableBody.insertAdjacentHTML('beforeend', row);
+            });
+        }
+
+        async function handleCreateCampaign(e) {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+
+            const payload = {
+                Name: formData.get('Name'),
+                Type: formData.get('Type'),
+                StartDate: formData.get('StartDate'),
+                EndDate: formData.get('EndDate'),
+                Description: formData.get('Description'),
+                TargetQuantity: parseInt(formData.get('TargetQuantity'))
+            };
+
+            // Validation ngày tháng
+            if (new Date(payload.StartDate) >= new Date(payload.EndDate)) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Thời gian không hợp lệ',
+                    text: 'Ngày kết thúc phải sau Ngày bắt đầu.',
+                });
+                return;
+            }
+
+            const btn = form.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            btn.innerText = "Đang lưu...";
+            btn.disabled = true;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/Campaign/create`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    Swal.fire({
+                        title: 'Thành công!',
+                        text: 'Chiến dịch mới đã được tạo thành công!',
+                        icon: 'success',
+                        timer: 1500,
+                        showConfirmButton: false
+                    }).then(() => {
+                        window.toggleModal(false);
+                        loadCampaigns();
+                    });
+                } else {
+                    // Xử lý lỗi từ server
+                    let errorMsg = 'Đã có lỗi xảy ra.';
+                    try {
+                        const data = await response.json();
+                        if (data && data.Message) errorMsg = data.Message;
+                    } catch (e) { }
+
+                    if (response.status === 401) {
+                        Swal.fire({
+                            icon: 'warning',
+                            title: 'Hết phiên đăng nhập',
+                            text: 'Vui lòng đăng nhập lại.',
+                            confirmButtonText: 'Đăng nhập lại'
+                        }).then(() => {
+                            localStorage.clear();
+                            window.location.href = '../login.html';
+                        });
+                        return;
+                    }
+
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Không thể tạo',
+                        text: errorMsg,
+                    });
+                }
+            } catch (error) {
+                console.error(error);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Lỗi kết nối',
+                    text: 'Không thể kết nối đến máy chủ.',
+                });
+            } finally {
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        window.toggleCampaignStatus = async (id) => {
+            const result = await Swal.fire({
+                title: 'Xác nhận thay đổi?',
+                text: "Bạn có chắc muốn thay đổi trạng thái (Mở/Khóa) chiến dịch này?",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Đồng ý',
+                cancelButtonText: 'Hủy'
+            });
+
+            if (!result.isConfirmed) return;
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/Campaign/${id}/toggle-status`, {
+                    method: 'PATCH',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Đã cập nhật!',
+                        timer: 1000,
+                        showConfirmButton: false
+                    });
+                    loadCampaigns();
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Thất bại',
+                        text: 'Không thể cập nhật trạng thái.',
+                    });
+                }
+            } catch (e) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Lỗi',
+                    text: 'Lỗi kết nối mạng.',
+                });
+            }
+        };
+
+        // --- HÀM XÓA CHIẾN DỊCH (Mới thêm) ---
+        window.deleteCampaign = async (id) => {
+            const result = await Swal.fire({
+                title: 'Bạn có chắc chắn?',
+                text: "Bạn có chắc muốn xóa vĩnh viễn chiến dịch này? Hành động này không thể hoàn tác.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Xóa ngay',
+                cancelButtonText: 'Hủy bỏ'
+            });
+
+            if (!result.isConfirmed) return;
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/Campaign/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (res.ok) {
+                    await Swal.fire(
+                        'Đã xóa!',
+                        'Chiến dịch đã được xóa khỏi hệ thống.',
+                        'success'
+                    );
+                    loadCampaigns(); // Tải lại bảng
+                } else {
+                    let errorMsg = "Lỗi khi xóa.";
+                    try {
+                        const data = await res.json();
+                        if (data && data.Message) errorMsg = data.Message;
+                    } catch (e) { }
+
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Không thể xóa',
+                        text: errorMsg
+                    });
+                }
+            } catch (e) {
+                console.error(e);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Lỗi kết nối',
+                    text: 'Không thể kết nối đến máy chủ.'
+                });
+            }
+        };
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,187 @@
+:root {
+    /* Kế thừa màu sắc chính từ Admin_Dashboard.css */
+    --primary-color: #1a73e8; 
+    --primary-light: #4285f4;
+    --text-color: #202124;
+    --text-light: #70757a;
+    --border-color: #dadce0;
+    --card-bg: #ffffff;
+    --success-color: #0c9f56; 
+    --danger-color: #ea4335; 
+}
+
+/* CONTAINER CHÍNH */
+.page-container { 
+    padding: 2.5rem; 
+}
+
+/* ================================== */
+/* 🛠️ HEADER TOOLS (Kế thừa từ Admin_UserManagement.css) */
+/* ================================== */
+.header-tools {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+.search-filter-group {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+.search-box {
+    position: relative;
+}
+.search-box input {
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    min-width: 250px;
+    font-size: 0.95rem;
+}
+.search-box i {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+}
+
+/* Nút bấm */
+.btn {
+    padding: 0.75rem 1.25rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+.btn-secondary {
+    background-color: #f1f3f4;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+
+/* ================================== */
+/* 🏛️ BẢNG DỮ LIỆU (DATA TABLE) */
+/* ================================== */
+.data-table {
+    padding: 0; 
+    overflow-x: auto;
+}
+.data-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.data-table th, .data-table td {
+    padding: 1rem 1.25rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+.data-table th {
+    background-color: #f8f9fa;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+}
+
+/* Tags */
+.tag {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    border-radius: 99px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+.tag-interview { background-color: rgba(66, 133, 244, 0.1); color: var(--primary-light); }
+.tag-exam { background-color: rgba(12, 159, 86, 0.1); color: var(--success-color); }
+
+/* ================================== */
+/* ⚙️ MODAL (QUẢN LÝ TIÊU CHÍ) */
+/* ================================== */
+.large-modal {
+    max-width: 800px;
+}
+.modal-form h3 {
+    font-size: 1.25rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+.modal-form h3 small {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    font-weight: 500;
+}
+.form-row {
+    display: flex;
+    gap: 1.5rem;
+}
+.input-group.half-width {
+    flex: 1;
+}
+
+/* Criteria List */
+#criteria-list {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border: 1px dashed var(--border-color);
+    border-radius: 8px;
+    background-color: #fcfcfc;
+}
+.criteria-item {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+.criteria-item input[type="text"] {
+    flex-grow: 3;
+}
+.criteria-item input[type="number"] {
+    flex-grow: 1;
+    max-width: 150px;
+    text-align: center;
+}
+.remove-criteria {
+    flex-shrink: 0;
+    width: 40px;
+    padding: 0.5rem;
+    color: var(--danger-color);
+}
+
+/* ================================== */
+/* 📱 RESPONSIVE */
+/* ================================== */
+@media (max-width: 768px) {
+    .page-container { padding: 1.5rem; }
+    .header-tools {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .criteria-item {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    .criteria-item input[type="text"],
+    .criteria-item input[type="number"] {
+        width: 100%;
+        max-width: 100%;
+    }
+    .remove-criteria {
+        width: 100%;
+    }
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    .data-table td:before { /* Áp dụng stacked table cho điện thoại */
+        width: 40%;
+    }
+}

@@ -1,180 +1,208 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Duyệt Hồ sơ | CCRPMS</title>
-    <link rel="stylesheet" href="Recruiter_Base.css"> 
-    <link rel="stylesheet" href="Recruiter_ReviewList.css">
+    <title>Duyệt Hồ Sơ | CCRPMS</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
 </head>
+
 <body>
-
     <div class="app-layout">
-        
         <aside class="sidebar">
-            <div class="sidebar-header">
-                <i class="fas fa-plane-up"></i>
-                <span>CCRPMS</span>
-            </div>
-            
+            <div class="sidebar-header"><i class="fas fa-user-tie"></i> <span>Recruiter Portal</span></div>
             <nav class="sidebar-nav">
-                <a href="Recruiter_Dashboard.html" class="nav-item">
-                    <i class="fas fa-house"></i>
-                    <span>Trang chủ</span>
-                </a>
-                <a href="Recruiter_ReviewList.html" class="nav-item active">
-                    <i class="fas fa-file-alt"></i>
-                    <span>Duyệt hồ sơ</span>
-                </a>
-                <a href="Recruiter_ScoreExam.html" class="nav-item">
-                    <i class="fas fa-pencil-alt"></i>
-                    <span>Chấm điểm thi</span>
-                </a>
-                <a href="Recruiter_Reports.html" class="nav-item">
-                    <i class="fas fa-chart-line"></i>
-                    <span>Thống kê</span>
-                </a>
+                <a href="Recruiter_Dashboard.html" class="nav-item"><i class="fas fa-th-large"></i>
+                    <span>Dashboard</span></a>
+                <a href="Recruiter_ReviewList.html" class="nav-item active"><i class="fas fa-check-double"></i>
+                    <span>Duyệt Hồ Sơ</span></a>
+                <a href="Recruiter_ScoreInterview.html" class="nav-item"><i class="fas fa-clipboard-list"></i>
+                    <span>Chấm Phỏng Vấn</span></a>
+                <a href="Recruiter_ScoreExam.html" class="nav-item"><i class="fas fa-pencil-alt"></i> <span>Chấm điểm
+                        Thi</span></a>
+                <a href="Recruiter_Reports.html" class="nav-item"><i class="fas fa-chart-line"></i> <span>Báo
+                        cáo</span></a>
             </nav>
-
             <div class="sidebar-footer">
-                <a href="login.html" class="nav-item">
-                    <i class="fas fa-sign-out-alt"></i>
-                    <span>Đăng xuất</span>
-                </a>
+                <a href="#" id="logout-link" class="nav-item"><i class="fas fa-sign-out-alt"></i> <span>Đăng
+                        xuất</span></a>
             </div>
         </aside>
 
         <main class="main-content">
-            
             <header class="top-navbar">
-                <h1>Duyệt Hồ sơ Ứng viên</h1>
+                <h1>Duyệt Hồ Sơ Ứng Viên</h1>
                 <div class="user-menu">
-                    <a href="Recruiter_Notifications.html" class="icon-button" aria-label="Thông báo">
+                    <a href="Recruiter_Notifications.html" class="icon-button"
+                        style="color:var(--color-text-muted); font-size:1.2rem;">
                         <i class="fas fa-bell"></i>
-                        <span class="badge">5</span>
                     </a>
-                    <a href="Recruiter_Profile.html" class="user-profile-link">
-                        <div class="user-profile">
-                            <span id="user-display-name">Phạm Đỗ Tiểu Phương</span>
-                            <i class="fas fa-user-tie"></i>
-                        </div>
-                    </a>
+                    <div class="user-profile">
+                        <span id="recruiter-name">Recruiter</span>
+                        <i class="fas fa-user-circle" style="font-size: 2rem; color: var(--color-primary);"></i>
+                    </div>
                 </div>
             </header>
 
-            <div class="review-container">
-
-                <div class="stat-cards-grid">
-                    <div class="stat-card total-applications card">
-                        <i class="fas fa-users-line"></i>
-                        <p class="stat-label">Tổng Hồ sơ Đợt này</p>
-                        <h2 class="stat-value">550</h2>
-                    </div>
-                    <div class="stat-card pending-review card">
-                        <i class="fas fa-hourglass-half"></i>
-                        <p class="stat-label">Cần Duyệt (Mới)</p>
-                        <h2 class="stat-value warning">32</h2>
-                    </div>
-                    <div class="stat-card approval-rate card">
-                        <i class="fas fa-user-check"></i>
-                        <p class="stat-label">Tỷ lệ Chuyển vòng</p>
-                        <h2 class="stat-value success">45%</h2>
-                    </div>
-                    <div class="stat-card interviews-scheduled card">
-                        <i class="fas fa-calendar-check"></i>
-                        <p class="stat-label">Lịch PV Sắp tới</p>
-                        <h2 class="stat-value primary">12</h2>
+            <div class="page-container">
+                <div class="header-tools">
+                    <div class="search-filter-group" style="width: 100%; justify-content: space-between;">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Tìm tên ứng viên..." id="searchInput">
+                        </div>
+                        <select id="filter-status" class="form-control" style="width: 200px;" onchange="loadApps()">
+                            <option value="Pending">Chờ duyệt</option>
+                            <option value="Approved">Đã duyệt</option>
+                            <option value="Rejected">Đã từ chối</option>
+                        </select>
                     </div>
                 </div>
 
-
-                <section class="filter-bar card">
-                    <div class="filter-group">
-                        <label for="campaign-select">Chiến dịch:</label>
-                        <select id="campaign-select">
-                            <option value="1">Tiếp viên Hàng không (Đợt 1/2026)</option>
-                            <option value="2">Thi Thăng cấp T.V. Trưởng (Kỳ 2/2025)</option>
-                        </select>
-                    </div>
-                    <div class="filter-group">
-                         <label for="status-select">Trạng thái:</label>
-                        <select id="status-select">
-                            <option value="pending">Cần Duyệt (32)</option>
-                            <option value="approved">Đã Duyệt</option>
-                            <option value="rejected">Đã Loại</option>
-                        </select>
-                    </div>
-                    <div class="search-group">
-                         <input type="text" placeholder="Tìm theo Tên hoặc Mã hồ sơ...">
-                        <button class="search-button">
-                            <i class="fas fa-search"></i>
-                        </button>
-                    </div>
-                </section>
-                
-                <div class="application-list">
-                    
-                    <div class="application-item card">
-                        <div class="app-header">
-                            <span class="app-id">CCRPMS-A00102</span>
-                            <span class="app-status status-pending">CHỜ DUYỆT</span>
-                        </div>
-                        <h3>Nguyễn Văn A</h3>
-                        <p class="app-info"><i class="fas fa-envelope"></i> anva@email.com</p>
-                        <p class="app-info"><i class="fas fa-phone"></i> 090xxxx999</p>
-                        <p class="app-note">Hồ sơ nộp ngày: 16/11/2025 | Tình trạng: Đủ giấy tờ</p>
-                        <div class="app-actions">
-                            <a href="Recruiter_ScoreInterview.html" class="button-review">
-                                <i class="fas fa-eye"></i> Xem & Đánh giá
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="application-item card">
-                         <div class="app-header">
-                            <span class="app-id">CCRPMS-A00101</span>
-                            <span class="app-status status-approved">ĐÃ DUYỆT</span>
-                        </div>
-                        <h3>Trần Thị B</h3>
-                        <p class="app-info"><i class="fas fa-envelope"></i> btt@email.com</p>
-                        <p class="app-info"><i class="fas fa-phone"></i> 091xxxx888</p>
-                        <p class="app-note">Đã duyệt bởi Giám khảo C | 17/11/2025</p>
-                        <div class="app-actions">
-                            <a href="#" class="button-detail">
-                                <i class="fas fa-chart-bar"></i> Xem Kết quả
-                            </a>
-                        </div>
-                    </div>
-                    
-                     <div class="application-item card">
-                         <div class="app-header">
-                            <span class="app-id">CCRPMS-A00098</span>
-                            <span class="app-status status-rejected">ĐÃ LOẠI</span>
-                        </div>
-                        <h3>Lê Văn C</h3>
-                        <p class="app-info"><i class="fas fa-envelope"></i> cvl@email.com</p>
-                        <p class="app-info"><i class="fas fa-phone"></i> 098xxxx777</p>
-                        <p class="app-note">Lý do: Thiếu Bằng tốt nghiệp | 15/11/2025</p>
-                        <div class="app-actions">
-                            <a href="#" class="button-detail">
-                                <i class="fas fa-history"></i> Lịch sử
-                            </a>
-                        </div>
-                    </div>
-                </div> 
-
+                <div class="card table-container" style="padding: 0; border: none;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mã HS</th>
+                                <th>Ứng viên</th>
+                                <th>Ngày nộp</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="app-list">
+                            <tr>
+                                <td colspan="5" style="text-align:center">Đang tải dữ liệu...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </main>
     </div>
 
-<script>
-    document.addEventListener("DOMContentLoaded", () => {
-        // Giả lập tên cho vai trò Giám khảo
-        const displayNameElement = document.getElementById('user-display-name');
-        displayNameElement.textContent = localStorage.getItem('userFullName') || "Phạm Đỗ Tiểu Phương";
-    });
-</script>
+    <div class="modal-overlay" id="cvModal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3 class="modal-title">Chi tiết Hồ sơ</h3>
+                <button class="btn-secondary btn-sm" onclick="closeCvModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div style="display: flex; gap: 2rem;">
+                    <div
+                        style="width: 30%; text-align: center; border-right: 1px solid var(--color-border); padding-right: 1rem;">
+                        <div
+                            style="width: 100px; height: 100px; background: #e2e8f0; border-radius: 50%; margin: 0 auto 1rem; display:flex; align-items:center; justify-content:center;">
+                            <i class="fas fa-user" style="font-size: 3rem; color: #94a3b8;"></i>
+                        </div>
+                        <h3 id="cvName" style="margin-bottom:0.5rem;">Tên Ứng Viên</h3>
+                        <p id="cvEmail" style="color: var(--color-text-muted); font-size:0.9rem;">email@example.com</p>
+                        <hr style="margin: 1rem 0; border:0; border-top:1px solid #eee;">
+                        <div style="text-align: left; font-size: 0.95rem; line-height: 1.8;">
+                            <p><strong>SĐT:</strong> <span id="cvPhone">...</span></p>
+                            <p><strong>Ngày sinh:</strong> <span id="cvDob">...</span></p>
+                            <p><strong>Chiều cao:</strong> <span id="cvHeight">...</span> cm</p>
+                            <p><strong>Cân nặng:</strong> <span id="cvWeight">...</span> kg</p>
+                        </div>
+                    </div>
+
+                    <div style="width: 70%;">
+                        <h4
+                            style="border-bottom: 2px solid var(--color-primary); display:inline-block; margin-bottom:1rem;">
+                            Học vấn & Kinh nghiệm</h4>
+                        <div id="cvEducation"
+                            style="background: #f8fafc; padding: 1rem; border-radius: 6px; min-height: 100px; color: var(--color-text-main);">
+                            ...
+                        </div>
+
+                        <h4
+                            style="margin-top: 1.5rem; border-bottom: 2px solid var(--color-primary); display:inline-block; margin-bottom:1rem;">
+                            Tài liệu đính kèm</h4>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn btn-secondary btn-sm"><i class="fas fa-file-pdf"></i> Xem CV
+                                (PDF)</button>
+                            <button class="btn btn-secondary btn-sm"><i class="fas fa-certificate"></i> Chứng
+                                chỉ</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" id="modalActions">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- LOGIC MODAL ---
+        function openCvModal(app) {
+            document.getElementById('cvModal').classList.add('active');
+
+            // Fill dữ liệu vào Modal
+            document.getElementById('cvName').innerText = app.candidateName;
+            document.getElementById('cvEmail').innerText = app.candidateEmail;
+            // Giả lập các trường khác vì API list có thể chưa trả về đủ
+            document.getElementById('cvPhone').innerText = "0909xxxxxx";
+            document.getElementById('cvHeight').innerText = "165";
+
+            // Render nút bấm trong Modal
+            const footer = document.getElementById('modalActions');
+            if (app.status === 'Pending') {
+                footer.innerHTML = `
+                    <button class="btn" onclick="reviewAction(${app.id}, 'Rejected')" style="background: #fee2e2; color: #991b1b;">Từ chối</button>
+                    <button class="btn btn-primary" onclick="reviewAction(${app.id}, 'Approved')">Duyệt hồ sơ</button>
+                `;
+            } else {
+                footer.innerHTML = `<button class="btn" onclick="closeCvModal()">Đóng</button>`;
+            }
+        }
+
+        function closeCvModal() {
+            document.getElementById('cvModal').classList.remove('active');
+        }
+
+        // --- API & ACTION ---
+        const API_URL = 'http://localhost:5148/api/Application/review-list';
+        document.addEventListener("DOMContentLoaded", loadApps);
+
+        async function loadApps() {
+            const token = localStorage.getItem('jwtToken');
+            const status = document.getElementById('filter-status').value;
+            const tbody = document.getElementById('app-list');
+
+            try {
+                const res = await fetch(`${API_URL}?status=${status}`, { headers: { 'Authorization': `Bearer ${token}` } });
+                const data = await res.json();
+                tbody.innerHTML = '';
+
+                data.forEach(app => {
+                    const appJson = JSON.stringify(app).replace(/"/g, '&quot;');
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>#${app.id}</td>
+                            <td><strong>${app.candidateName}</strong></td>
+                            <td>${new Date(app.appliedDate).toLocaleDateString()}</td>
+                            <td><span class="badge ${app.status === 'Approved' ? 'success' : 'warning'}">${app.status}</span></td>
+                            <td>
+                                <button class="btn btn-primary" onclick="openCvModal(${appJson})">
+                                    <i class="fas fa-eye"></i> Xem & Duyệt
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            } catch (e) { console.error(e); }
+        }
+
+        async function reviewAction(id, status) {
+            if (!confirm(`Xác nhận ${status === 'Approved' ? 'DUYỆT' : 'TỪ CHỐI'} hồ sơ này?`)) return;
+
+            // Gọi API Duyệt...
+            alert('Đã xử lý xong!');
+            closeCvModal();
+            loadApps();
+        }
+    </script>
 </body>
+
 </html>

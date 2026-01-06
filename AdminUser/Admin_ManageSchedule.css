@@ -1,9 +1,29 @@
-.page-container { 
-    padding: 2.5rem; 
+/* ================================== */
+/* 0. BIẾN MÀU SẮC (ROOT VARIABLES) */
+/* ================================== */
+:root {
+    --primary-color: #1a73e8;
+    --primary-light: #4285f4;
+    --text-color: #333333;
+    --text-light: #666666;
+    --border-color: #dddddd;
+    --card-bg: #ffffff;
+
+    --color-success: #10b981;
+    --color-danger: #ef4444;
+    --color-warning: #f59e0b;
+    --color-info: #3b82f6;
 }
 
 /* ================================== */
-/* 🛠️ NÚT BẤM VÀ FORM ELEMENTS CHUNG */
+/* 1. LAYOUT & CONTAINER */
+/* ================================== */
+.page-container {
+    padding: 2.5rem;
+}
+
+/* ================================== */
+/* 2. BUTTONS & FORM ELEMENTS */
 /* ================================== */
 .btn {
     padding: 0.75rem 1.25rem;
@@ -13,13 +33,19 @@
     cursor: pointer;
     transition: background-color 0.2s, box-shadow 0.2s;
     font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    /* Giữ chữ không bị xuống dòng */
 }
-.btn i { margin-right: 0.5rem; }
 
 .btn-primary {
     background-color: var(--primary-color);
     color: white;
 }
+
 .btn-primary:hover {
     background-color: var(--primary-light);
     box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
@@ -30,24 +56,53 @@
     color: var(--text-color);
     border: 1px solid var(--border-color);
 }
+
 .btn-secondary:hover {
     background-color: #e8eaed;
 }
 
-/* --- Search & Filter Group --- */
-.reviewer-header-tools {
+.btn-sm {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+}
+
+/* ================================== */
+/* 3. HEADER TOOLS (Search & Filter) */
+/* ================================== */
+.header-tools {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 2rem;
-    gap: 1.5rem;
+    gap: 1rem;
+    flex-wrap: nowrap;
+    /* Bắt buộc nằm trên 1 dòng nếu đủ chỗ */
 }
+
 .search-filter-group {
     display: flex;
-    gap: 0.75rem; 
+    gap: 0.5rem;
     align-items: center;
+    flex-wrap: nowrap;
+    /* Các bộ lọc nằm ngang */
 }
-.search-box { position: relative; }
+
+.form-control {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: white;
+    font-size: 0.95rem;
+    color: var(--text-color);
+    cursor: pointer;
+    min-width: 120px;
+    /* Đảm bảo độ rộng tối thiểu */
+}
+
+.search-box {
+    position: relative;
+}
+
 .search-box i {
     position: absolute;
     left: 1rem;
@@ -56,289 +111,262 @@
     color: var(--text-light);
     font-size: 0.9rem;
 }
-.search-box input, .filter-status {
+
+.search-box input {
     padding: 0.75rem 1rem 0.75rem 2.5rem;
     border: 1px solid var(--border-color);
     border-radius: 8px;
     font-size: 0.95rem;
-    width: 250px;
+    width: 200px;
+    /* Thu nhỏ input search một chút để vừa hàng */
     transition: border-color 0.2s;
 }
-.search-box input {
-    width: 200px;
-}
-.filter-status {
-    width: 150px;
-    padding: 0.75rem 1rem;
-    padding-left: 1rem;
-    background-color: white;
-    cursor: pointer;
-}
-.search-box input:focus, .filter-status:focus {
+
+.search-box input:focus,
+.form-control:focus {
     outline: none;
     border-color: var(--primary-color);
 }
 
+/* ================================== */
+/* 4. DATA TABLE */
+/* ================================== */
+.table-container {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    overflow-x: auto;
+    /* Cho phép cuộn ngang bảng nếu quá dài */
+}
 
-/* ================================== */
-/* 📋 DATA TABLE (Giám Khảo) */
-/* ================================== */
-.reviewer-list-section h2 { 
-    margin-bottom: 1.5rem;
-}
-.schedule-management-section {
-    margin-top: 2rem; /* Thêm khoảng cách rõ ràng giữa 2 phần chính */
-}
-.schedule-management-section h2 i {
-    color: var(--primary-color);
-    margin-right: 0.5rem;
-}
-.data-table {
+table {
     width: 100%;
     border-collapse: collapse;
     font-size: 0.95rem;
-    table-layout: auto; 
+    min-width: 800px;
+    /* Đảm bảo bảng không bị bóp méo quá mức */
 }
-.data-table th, .data-table td {
+
+th,
+td {
     padding: 1rem 1.25rem;
     text-align: left;
     border-bottom: 1px solid #f0f0f0;
 }
-.data-table th {
-    background-color: #f8f9fa; 
+
+th {
+    background-color: #f8f9fa;
     font-weight: 600;
     color: var(--text-light);
     text-transform: uppercase;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     letter-spacing: 0.5px;
 }
-.data-table tbody tr:hover {
+
+tbody tr:hover {
     background-color: #fafafa;
 }
 
-/* --- Tinh chỉnh độ rộng cột --- */
-.reviewer-table th:nth-child(1), .reviewer-table td:nth-child(1) { width: 20%; } 
-.reviewer-table th:nth-child(2), .reviewer-table td:nth-child(2) { width: 20%; } 
-.reviewer-table th:nth-child(3), .reviewer-table td:nth-child(3) { width: 25%; } 
-.reviewer-table th:nth-child(4), .reviewer-table td:nth-child(4) { width: 15%; } 
-.reviewer-table th:nth-child(5), .reviewer-table td:nth-child(5) { width: 10%; } 
-.reviewer-table th:nth-child(6), .reviewer-table td:nth-child(6) { width: 10%; text-align: center; } 
-
-/* --- Status Tags --- */
-.status-tag {
-    display: inline-block;
-    padding: 0.4rem 0.8rem;
-    border-radius: 12px;
-    font-weight: 600;
-    font-size: 0.8rem;
-    text-transform: capitalize;
-}
-.status-tag.active {
-    background-color: rgba(12, 159, 86, 0.1);
-    color: var(--success-color);
-}
-.status-tag.closed { 
-    background-color: rgba(112, 117, 122, 0.1);
-    color: var(--text-light);
-}
-
-/* --- Hành động & Phân trang --- */
-.actions { width: 100px !important; text-align: center; }
-.btn-action {
-    padding: 0.5rem;
-    border-radius: 50%;
-    width: 36px;
-    height: 36px;
-    margin-left: 0.2rem;
-    background-color: #f1f3f4;
-    color: var(--text-light);
-    border: 1px solid #e0e0e0;
-}
-.btn-action:hover {
-    background-color: var(--primary-color);
-    color: white;
-    border-color: var(--primary-color);
-}
-.pagination-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 1.5rem;
-    border-top: 1px solid #f0f0f0;
-    margin-top: 1.5rem;
-    font-size: 0.9rem;
-    color: var(--text-light);
-}
-.pagination-controls button {
-    margin-left: 0.3rem;
-    padding: 0.6rem 0.9rem;
+/* ================================== */
+/* 5. STATUS TAGS */
+/* ================================== */
+.tag {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
     font-weight: 500;
-}
-.pagination-controls .btn-primary {
-    background-color: var(--primary-color);
-    color: white;
-    font-weight: 600;
-}
-.pagination-controls .btn-secondary {
-    background-color: #ffffff;
-}
-.pagination-controls .btn-secondary:hover:not(:disabled) {
-    background-color: #f1f3f4;
+    display: inline-block;
+    white-space: nowrap;
 }
 
+.tag-promotion {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.tag-upcoming {
+    background: #fff3e0;
+    color: #ef6c00;
+}
+
+.tag-open {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.tag-inactive {
+    background: #ffebee;
+    color: #c62828;
+}
 
 /* ================================== */
-/* ➕ MODAL CẤP TÀI KHOẢN */
+/* 6. MODAL STYLES */
 /* ================================== */
-
-/* --- Overlay --- */
 .modal-overlay {
+    display: none;
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.5); 
+    background: rgba(0, 0, 0, 0.5);
     z-index: 1000;
-    display: none; 
     justify-content: center;
     align-items: center;
-}
-.modal-overlay.show {
-    display: flex; 
-}
-.modal-content {
-    background-color: var(--card-bg);
-    border-radius: 12px;
-    width: 90%;
-    max-width: 650px; 
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-    transform: scale(0.95);
-    transition: transform 0.3s ease-out;
-}
-.modal-overlay.show .modal-content {
-    transform: scale(1);
+    opacity: 0;
+    transition: opacity 0.3s ease;
 }
 
-/* --- Modal Header & Footer --- */
+.modal-overlay.show {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    width: 600px;
+    max-width: 90%;
+    position: relative;
+    transform: translateY(-20px);
+    transition: transform 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.modal-overlay.show .modal-content {
+    transform: translateY(0);
+}
+
 .modal-header {
-    padding: 1.5rem 2rem;
-    border-bottom: 1px solid var(--border-color);
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
 }
+
 .modal-header h3 {
     margin: 0;
-    font-size: 1.5rem;
-    font-weight: 600;
     color: var(--primary-color);
-}
-.modal-close-btn {
-    background: none;
-    border: none;
     font-size: 1.5rem;
-    color: var(--text-light);
-    cursor: pointer;
-    padding: 0.5rem;
-    border-radius: 50%;
-    transition: background-color 0.2s;
 }
-.modal-close-btn:hover {
-    background-color: #f1f3f4;
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
 }
-.modal-body {
-    padding: 2rem;
-}
+
 .form-group {
-    margin-bottom: 1.25rem;
+    margin-bottom: 1rem;
 }
+
 .form-group label {
     display: block;
-    font-weight: 600;
     margin-bottom: 0.5rem;
+    font-weight: 500;
     color: var(--text-color);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
     font-size: 0.95rem;
 }
-.form-group input, .form-group select {
-    width: 100%;
-    padding: 0.8rem 1rem;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    font-size: 1rem;
-    color: var(--text-color);
-    transition: border-color 0.2s;
-}
-.form-group input:focus, .form-group select:focus {
-    outline: none;
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 1px var(--primary-light);
-}
-.modal-footer {
-    padding: 1.5rem 2rem;
-    border-top: 1px solid var(--border-color);
-    text-align: right;
-}
-.modal-footer .btn {
-    margin-left: 1rem;
-}
 
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+}
 
 /* ================================== */
-/* 📱 RESPONSIVE */
+/* 7. RESPONSIVE (ĐÃ SỬA ĐỂ GIỮ HÀNG NGANG) */
 /* ================================== */
 @media (max-width: 992px) {
-    .reviewer-header-tools {
-        flex-direction: column;
-        align-items: flex-start;
+
+    /* Giữ nguyên hàng ngang trên Tablet/Laptop nhỏ */
+    .header-tools {
+        flex-direction: row;
+        flex-wrap: wrap;
+        /* Chỉ xuống dòng nếu cực kỳ chật */
     }
+
     .search-filter-group {
-        width: 100%;
-        justify-content: space-between;
-    }
-    .search-box input {
-        width: 100%;
+        width: auto;
+        justify-content: flex-end;
     }
 }
 
 @media (max-width: 768px) {
-    .page-container { padding: 1.5rem; }
-    
-    /* Bảng dạng Stacked */
-    .data-table table, .data-table thead, .data-table tbody, 
-    .data-table th, .data-table td, .data-table tr { display: block; }
-    .data-table thead tr { 
+
+    /* Chỉ xuống dòng dọc trên Mobile */
+    .page-container {
+        padding: 1rem;
+    }
+
+    .header-tools {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-filter-group {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .search-box input,
+    .form-control {
+        width: 100%;
+    }
+
+    .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+
+    /* Stacked Table cho Mobile */
+    table,
+    thead,
+    tbody,
+    th,
+    td,
+    tr {
+        display: block;
+    }
+
+    thead tr {
         position: absolute;
         top: -9999px;
         left: -9999px;
     }
-    .data-table td {
+
+    td {
         border: none;
-        border-bottom: 1px solid #f0f0f0;
+        border-bottom: 1px solid #eee;
         position: relative;
-        padding-left: 50%; 
+        padding-left: 40%;
         text-align: right;
     }
-    .data-table td:before {
+
+    td:before {
         content: attr(data-label);
         position: absolute;
-        left: 1.25rem;
-        width: 45%;
+        left: 1rem;
+        width: 35%;
         padding-right: 10px;
         white-space: nowrap;
         text-align: left;
         font-weight: 600;
         color: var(--text-color);
     }
-    .reviewer-row .actions {
-        padding-left: 0;
-        text-align: center;
-        width: auto;
-    }
-    .pagination-footer {
-        flex-direction: column;
-        gap: 1rem;
-    }
-    .pagination-footer span { order: 2; }
-    .pagination-controls { order: 1; }
 }

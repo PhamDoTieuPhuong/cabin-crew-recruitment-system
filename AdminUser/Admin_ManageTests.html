@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Đề thi | CCRPMS</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <link rel="stylesheet" href="Admin_ManageTests.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-plane-up"></i> <span>CCRPMS</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="Admin_Dashboard.html" class="nav-item"><i class="fas fa-house"></i> <span>Trang chủ</span></a>
+                <a href="Admin_Campaign.html" class="nav-item"><i class="fas fa-calendar-plus"></i> <span>Chiến
+                        dịch</span></a>
+                <a href="Admin_CandidateManagement.html" class="nav-item"><i class="fas fa-users"></i> <span>Hồ sơ Ứng
+                        viên</span></a>
+                <a href="Admin_ManageSchedule.html" class="nav-item"><i class="fas fa-calendar-alt"></i> <span>Lịch
+                        hẹn</span></a>
+                <a href="Admin_UserManagement.html" class="nav-item"><i class="fas fa-users-gear"></i> <span>Tài
+                        khoản</span></a>
+
+                <a href="Admin_ManageTests.html" class="nav-item active">
+                    <i class="fas fa-file-pen"></i> <span>Quản lý Đề thi</span>
+                </a>
+
+                <a href="Admin_EvaluationTemplates.html" class="nav-item"><i class="fas fa-file-contract"></i> <span>Mẫu
+                        đánh giá</span></a>
+                <a href="Admin_Reports.html" class="nav-item"><i class="fas fa-chart-pie"></i> <span>Báo cáo</span></a>
+                <a href="Admin_AuditLog.html" class="nav-item"><i class="fas fa-clipboard-list"></i> <span>Nhật
+                        ký</span></a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" id="logout-link" class="nav-item"><i class="fas fa-sign-out-alt"></i> <span>Đăng
+                        xuất</span></a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-navbar">
+                <h1>Quản lý Đề thi Tuyển dụng</h1>
+                <div class="user-menu">
+                    <a href="Admin_Notifications.html" class="icon-button"
+                        style="color:var(--text-secondary); font-size:1.2rem; margin-right: 15px;">
+                        <i class="fas fa-bell"></i>
+                    </a>
+                    <div class="user-profile">
+                        <span id="user-display-name" style="font-weight: 600; color: var(--text-color);">Admin</span>
+                        <i class="fas fa-user-circle" style="font-size: 2rem; color: var(--primary-color);"></i>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-container">
+                <div class="header-tools">
+                    <a href="Admin_CreateTest.html" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Tạo Đề thi Mới
+                    </a>
+
+                    <div class="search-filter-group">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="Tìm tên bài thi...">
+                        </div>
+                        <select id="campaignFilter" class="form-control"
+                            style="width: 200px; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color);">
+                            <option value="">Tất cả chiến dịch</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="data-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Tên bài thi</th>
+                                    <th>Chiến dịch</th>
+                                    <th>Thời gian</th>
+                                    <th>Câu hỏi</th>
+                                    <th>Trạng thái</th>
+                                    <th style="text-align: right;">Hành động</th>
+                                </tr>
+                            </thead>
+                            <tbody id="testTableBody">
+                                <tr>
+                                    <td colspan="7" style="text-align:center; padding: 2rem;">Đang tải dữ liệu...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:5148/api';
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const userFullName = localStorage.getItem('fullName');
+            if (document.getElementById('user-display-name')) {
+                document.getElementById('user-display-name').textContent = userFullName || "Quản trị viên";
+            }
+
+            document.getElementById('logout-link').addEventListener('click', (e) => {
+                e.preventDefault();
+                Swal.fire({
+                    title: 'Đăng xuất?',
+                    text: "Bạn có chắc muốn đăng xuất?",
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Đăng xuất',
+                    cancelButtonText: 'Hủy'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        localStorage.clear();
+                        window.location.href = '../login.html';
+                    }
+                });
+            });
+
+            loadTests();
+        });
+
+        async function loadTests() {
+            try {
+                const token = localStorage.getItem('jwtToken');
+                if (!token) {
+                    window.location.href = '../login.html';
+                    return;
+                }
+
+                // FIX: Changed endpoint from '/tests' to '/all' to match Controller
+                const res = await fetch(`${API_BASE_URL}/Promotion/all`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (res.status === 401) {
+                    Swal.fire('Hết phiên', 'Vui lòng đăng nhập lại', 'warning').then(() => window.location.href = '../login.html');
+                    return;
+                }
+
+                // Check if response is ok before parsing JSON to avoid syntax errors on 404/500 pages
+                if (!res.ok) {
+                    throw new Error(`Server error: ${res.status}`);
+                }
+
+                const data = await res.json();
+                const tbody = document.getElementById('testTableBody');
+
+                if (data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding: 2rem;">Chưa có bài thi nào.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = data.map(t => {
+                    // Mapping trạng thái sang màu sắc giống UserManagement
+                    const tagClass = t.isActive ? 'tag-active' : 'tag-inactive';
+                    const statusText = t.isActive ? 'Đang mở' : 'Đóng';
+
+                    return `
+                    <tr>
+                        <td>#${t.testID}</td>
+                        <td><strong>${t.testName}</strong></td>
+                        <td>${t.campaignName}</td>
+                        <td>${t.durationMinutes} phút</td>
+                        <td>${t.totalQuestions}</td>
+                        <td>
+                            <span class="tag ${tagClass}">
+                                ${statusText}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-icon" title="Chỉnh sửa" onclick="Swal.fire('Tính năng đang phát triển')">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-icon delete" title="Xóa" onclick="deleteTest(${t.testID})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `}).join('');
+
+            } catch (err) {
+                console.error(err);
+                document.getElementById('testTableBody').innerHTML = '<tr><td colspan="7" style="text-align:center; color:red;">Lỗi kết nối server</td></tr>';
+            }
+        }
+
+        async function deleteTest(id) {
+            const result = await Swal.fire({
+                title: 'Bạn có chắc chắn?',
+                text: "Dữ liệu bài thi sẽ bị xóa vĩnh viễn!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Xóa ngay',
+                cancelButtonText: 'Hủy'
+            });
+
+            if (!result.isConfirmed) return;
+
+            try {
+                const token = localStorage.getItem('jwtToken');
+                const res = await fetch(`${API_BASE_URL}/Promotion/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (res.ok) {
+                    Swal.fire('Đã xóa!', 'Bài thi đã được xóa thành công.', 'success');
+                    loadTests();
+                } else {
+                    Swal.fire('Lỗi!', 'Không thể xóa bài thi này.', 'error');
+                }
+            } catch (e) {
+                console.error(e);
+                Swal.fire('Lỗi!', 'Lỗi kết nối server.', 'error');
+            }
+        }
+    </script>
+</body>
+
+</html>s

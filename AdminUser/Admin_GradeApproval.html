@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Phê duyệt điểm thi</title>
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/layout.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="Admin_Dashboard.css">
+</head>
+<body>
+    <div class="app-container">
+        <main class="main-content">
+            <header class="top-bar">
+                <h2>Phê duyệt kết quả chấm thi</h2>
+            </header>
+            <div class="content-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Thí sinh</th>
+                            <th>Bài thi</th>
+                            <th>Điểm Giám khảo</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="approvalList">
+                        </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <div id="rejectModal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5);">
+        <div class="modal-content" style="background:#fff; width:400px; margin: 100px auto; padding:20px; border-radius:8px;">
+            <h3>Lý do từ chối?</h3>
+            <textarea id="rejectReason" class="form-control" rows="3" placeholder="Nhập lý do..."></textarea>
+            <div style="margin-top:15px; text-align:right;">
+                <button onclick="document.getElementById('rejectModal').style.display='none'" class="btn btn-secondary">Hủy</button>
+                <button onclick="confirmReject()" class="btn btn-danger">Trả về</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../CcrpmBackend/js/api.js"></script>
+    <script>
+        let currentId = null;
+
+        // Load danh sách PendingApproval
+        fetch(`${API_BASE_URL}/api/grading/admin/pending-approval`, {
+             headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+        })
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById('approvalList').innerHTML = data.map(item => `
+                <tr>
+                    <td>${item.candidateName}</td>
+                    <td>${item.testTitle}</td>
+                    <td><strong>${item.examinerScore}</strong></td>
+                    <td><span class="badge badge-info">Chờ duyệt</span></td>
+                    <td>
+                        <button onclick="approve(${item.id})" class="btn btn-success btn-sm">✅ Duyệt</button>
+                        <button onclick="openReject(${item.id})" class="btn btn-danger btn-sm">❌ Trả về</button>
+                    </td>
+                </tr>
+            `).join('');
+        });
+
+        function approve(id) {
+            if(!confirm("Xác nhận công bố điểm này?")) return;
+            postReview(id, 'APPROVE', null);
+        }
+
+        function openReject(id) {
+            currentId = id;
+            document.getElementById('rejectModal').style.display = 'block';
+        }
+
+        function confirmReject() {
+            const reason = document.getElementById('rejectReason').value;
+            if(!reason) return alert("Vui lòng nhập lý do");
+            postReview(currentId, 'REJECT', reason);
+        }
+
+        async function postReview(id, action, reason) {
+            await fetch(`${API_BASE_URL}/api/grading/admin/review`, {
+                method: 'POST',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${localStorage.getItem('token')}` 
+                },
+                body: JSON.stringify({ attemptId: id, action: action, reason: reason })
+            });
+            alert("Thành công!");
+            location.reload();
+        }
+    </script>
+</body>
+</html>

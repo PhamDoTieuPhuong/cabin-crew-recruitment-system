@@ -1,0 +1,434 @@
+:root {
+    /* --- MÀU SẮC CHỦ ĐẠO (GOOGLE MATERIAL STYLE) --- */
+    --primary-color: #1a73e8;
+    --primary-hover: #1557b0;
+    --primary-bg-light: #e8f0fe;
+    /* Nền nhạt cho active/hover */
+
+    --text-color: #202124;
+    --text-secondary: #5f6368;
+    --border-color: #dadce0;
+
+    --bg-body: #f8f9fa;
+    --bg-card: #ffffff;
+
+    /* --- TRẠNG THÁI (Role Colors) --- */
+    --role-admin-bg: #fce8e6;
+    --role-admin-text: #c5221f;
+    --role-recruiter-bg: #e8f0fe;
+    --role-recruiter-text: #1967d2;
+    --role-examiner-bg: #fef7e0;
+    --role-examiner-text: #ea8600;
+    --role-candidate-bg: #e6f4ea;
+    --role-candidate-text: #137333;
+
+    /* --- HIỆU ỨNG SHADOW --- */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* ================================== */
+/* 🧱 CONTAINER & LAYOUT */
+/* ================================== */
+body {
+    background-color: var(--bg-body);
+    color: var(--text-color);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.page-container,
+.dashboard-container {
+    padding: 2rem;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* Card bao bọc bảng dữ liệu */
+.card {
+    background-color: var(--bg-card);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    /* Để bo góc con bên trong */
+    margin-top: 1rem;
+}
+
+/* ================================== */
+/* 🛠️ HEADER TOOLS (Tìm kiếm & Nút) */
+/* ================================== */
+.header-tools {
+    display: flex;
+    justify-content: space-between;
+    /* Đẩy tiêu đề và công cụ ra 2 bên */
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.page-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin: 0;
+}
+
+.search-filter-group {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* Search Box Hiện đại hơn */
+.search-box {
+    position: relative;
+    width: 320px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 16px 10px 40px;
+    /* Chừa chỗ cho icon */
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background-color: #fff;
+    transition: all 0.2s ease;
+}
+
+.search-box input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
+    /* Hiệu ứng focus ring */
+    outline: none;
+}
+
+.search-box i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    pointer-events: none;
+}
+
+/* BUTTON STYLES */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn-secondary {
+    background-color: #fff;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background-color: #f8f9fa;
+    border-color: #9aa0a6;
+}
+
+/* ================================== */
+/* 🏛️ BẢNG DỮ LIỆU (DATA TABLE) */
+/* ================================== */
+.data-table {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.data-table table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+    /* Tránh xuống dòng nội dung ngắn */
+}
+
+/* Header Bảng */
+.data-table th {
+    background-color: #f8f9fa;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+}
+
+/* Dòng dữ liệu */
+.data-table td {
+    padding: 1rem 1.5rem;
+    color: var(--text-color);
+    border-bottom: 1px solid #f1f3f4;
+    vertical-align: middle;
+    font-size: 0.95rem;
+}
+
+/* Hover Row Effect */
+.data-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.data-table tbody tr:hover {
+    background-color: #f8fbff;
+    /* Xanh rất nhạt khi hover */
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* --- TAGS / BADGES (Role) --- */
+.tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.tag-admin {
+    background-color: var(--role-admin-bg);
+    color: var(--role-admin-text);
+}
+
+.tag-recruiter {
+    background-color: var(--role-recruiter-bg);
+    color: var(--role-recruiter-text);
+}
+
+.tag-examiner {
+    background-color: var(--role-examiner-bg);
+    color: var(--role-examiner-text);
+}
+
+.tag-candidate {
+    background-color: var(--role-candidate-bg);
+    color: var(--role-candidate-text);
+}
+
+/* --- NÚT HÀNH ĐỘNG ICON --- */
+.action-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.btn-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    /* Tròn */
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.btn-icon:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: var(--text-color);
+}
+
+.btn-icon.delete:hover {
+    background-color: var(--role-admin-bg);
+    color: var(--role-admin-text);
+}
+
+/* ================================== */
+/* ⚙️ MODAL STYLES (Được làm đẹp) */
+/* ================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    /* Nền tối vừa phải */
+    backdrop-filter: blur(3px);
+    /* Làm mờ nền phía sau */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 0;
+    /* Xóa padding gốc để dùng layout header/footer */
+    border-radius: 12px;
+    width: 95%;
+    max-width: 480px;
+    box-shadow: var(--shadow-lg);
+    border: none;
+    transform: translateY(20px) scale(0.95);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-overlay.show .modal-content {
+    transform: translateY(0) scale(1);
+}
+
+.modal-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 12px 12px 0 0;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.close-btn {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color 0.2s;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    color: var(--role-admin-text);
+}
+
+.modal-form {
+    padding: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--text-color);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background-color: #fff;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
+    /* Focus đẹp hơn */
+    outline: none;
+}
+
+.modal-footer {
+    padding: 1rem 1.5rem;
+    background-color: #f8f9fa;
+    border-top: 1px solid var(--border-color);
+    border-radius: 0 0 12px 12px;
+    text-align: right;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* ================================== */
+/* 📱 RESPONSIVE */
+/* ================================== */
+@media (max-width: 768px) {
+    .page-container {
+        padding: 1rem;
+    }
+
+    .header-tools {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .modal-content {
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        border-radius: 0;
+    }
+
+    /* Bổ sung vào Admin_UserManagement.css để hỗ trợ layout form 2 cột */
+    .form-row {
+        display: flex;
+        gap: 1.5rem;
+        /* Khoảng cách giữa 2 cột */
+        margin-bottom: 1.25rem;
+    }
+
+    .input-group.half-width {
+        flex: 1;
+        /* Chia đều không gian giữa 2 cột */
+    }
+
+    /* Responsive cho form-row trên thiết bị nhỏ */
+    @media (max-width: 768px) {
+        .form-row {
+            flex-direction: column;
+            gap: 0;
+        }
+    }
+}

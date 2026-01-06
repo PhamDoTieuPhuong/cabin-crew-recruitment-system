@@ -1,0 +1,61 @@
+:root {
+  /* 1.1 Color Palette - Deep Blue Theme */
+  --color-primary: #0d47a1;       
+  --color-primary-light: #1976d2; 
+  --color-secondary: #64748b;     
+  
+  --color-bg-body: #f3f4f6;       
+  --color-bg-surface: #ffffff;    
+  
+  --color-text-main: #1e293b;     
+  --color-text-muted: #64748b;    
+  --color-text-light: #94a3b8;
+
+  /* Semantic Colors */
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-info: #3b82f6;
+
+  --color-border: #e2e8f0;
+
+  /* 1.2 Spacing System */
+  --space-xs: 0.25rem; /* 4px */
+  --space-sm: 0.5rem;  /* 8px */
+  --space-md: 1rem;    /* 16px */
+  --space-lg: 1.5rem;  /* 24px */
+  --space-xl: 2rem;    /* 32px */
+
+  /* 1.3 Shapes & Effects */
+  --radius-sm: 6px;    
+  --radius-md: 12px;   
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+  
+  /* 1.4 Animation & Transition */
+  --ease-spring: cubic-bezier(0.19, 1, 0.22, 1);
+  --duration-fast: 200ms;
+  --duration-normal: 400ms;
+  --transition-base: all 0.3s ease;
+
+  /* 1.5 Typography */
+  --font-main: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+/* Global Reset & Base Styles */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-main);
+    color: var(--color-text-main);
+    background-color: var(--color-bg-body);
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+a { text-decoration: none; color: inherit; transition: var(--transition-base); }
+ul { list-style: none; }
+button, .btn { cursor: pointer; transition: var(--transition-base); font-family: inherit; border: none; outline: none; }

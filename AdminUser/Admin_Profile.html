@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Hồ sơ của tôi | CCRPMS</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header"><i class="fas fa-plane-up"></i> <span>CCRPMS</span></div>
+            <nav class="sidebar-nav">
+                <a href="Admin_Dashboard.html" class="nav-item"><i class="fas fa-house"></i> <span>Trang chủ</span></a>
+                <a href="Admin_Campaign.html" class="nav-item"><i class="fas fa-calendar-plus"></i> <span>Chiến
+                        dịch</span></a>
+                <a href="Admin_CandidateManagement.html" class="nav-item"><i class="fas fa-users"></i> <span>Hồ sơ Ứng
+                        viên</span></a>
+                <a href="Admin_ManageSchedule.html" class="nav-item"><i class="fas fa-calendar-alt"></i> <span>Lịch
+                        hẹn</span></a>
+                <a href="Admin_UserManagement.html" class="nav-item"><i class="fas fa-users-gear"></i> <span>Tài
+                        khoản</span></a>
+                <a href="Admin_EvaluationTemplates.html" class="nav-item"><i class="fas fa-file-contract"></i> <span>Mẫu
+                        đánh giá</span></a>
+                <a href="Admin_Reports.html" class="nav-item"><i class="fas fa-chart-pie"></i> <span>Báo cáo</span></a>
+                <a href="Admin_AuditLog.html" class="nav-item"><i class="fas fa-clipboard-list"></i> <span>Nhật
+                        ký</span></a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" id="logout-link" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Đăng xuất</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-navbar">
+                <h1>Hồ sơ Cá nhân</h1>
+                <div class="user-menu">
+                    <a href="Admin_Notifications.html" class="icon-button"
+                        style="color:var(--color-text-muted); font-size:1.2rem;">
+                        <i class="fas fa-bell"></i>
+                    </a>
+                    <div class="user-profile">
+                        <span id="user-display-name">Quản trị viên</span>
+                        <i class="fas fa-user-circle" style="font-size: 2rem; color: var(--color-primary);"></i>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-container">
+                <form id="profile-form" style="max-width: 800px; margin: 0 auto;">
+                    <div class="card">
+                        <h2><i class="fas fa-user-edit"></i> Thông tin cơ bản</h2>
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>Họ và Tên</label>
+                                <input type="text" id="fullname" value="Admin Tối Cao">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="email" value="admin@ccrpms.com" disabled
+                                    style="background: #f1f5f9;">
+                            </div>
+                        </div>
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>Mã nhân viên</label>
+                                <input type="text" id="employeeid" value="ADM001" disabled style="background: #f1f5f9;">
+                            </div>
+                            <div class="form-group">
+                                <label>Số điện thoại</label>
+                                <input type="tel" id="phone" value="0909000999">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2><i class="fas fa-key"></i> Đổi mật khẩu</h2>
+                        <div class="form-group">
+                            <label>Mật khẩu hiện tại</label>
+                            <input type="password" id="current-password">
+                        </div>
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>Mật khẩu mới</label>
+                                <input type="password" id="new-password">
+                            </div>
+                            <div class="form-group">
+                                <label>Xác nhận mật khẩu mới</label>
+                                <input type="password" id="confirm-password">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="text-align: right;">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Lưu Thay Đổi
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // FIX: Thống nhất API Base URL
+        const API_BASE_URL = 'http://localhost:5148/api';
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const displayNameElement = document.getElementById('user-display-name');
+            const logoutLink = document.getElementById('logout-link');
+            const profileForm = document.getElementById('profile-form');
+
+            // --- 1. Standardize User Display & Logout Logic ---
+            const userFullName = localStorage.getItem('userFullName');
+            displayNameElement.textContent = userFullName || "Quản trị viên";
+
+            if (logoutLink) {
+                logoutLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    localStorage.removeItem('jwtToken');
+                    localStorage.removeItem('userFullName');
+                    localStorage.removeItem('userRole');
+                    window.location.href = '../login.html';
+                });
+            }
+
+            // --- 2. Xử lý Form Submission ---
+            profileForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const currentPass = document.getElementById('current-password').value;
+                const newPass = document.getElementById('new-password').value;
+                const confirmPass = document.getElementById('confirm-password').value;
+
+                let payload = {
+                    FullName: document.getElementById('fullname').value,
+                    PhoneNumber: document.getElementById('phone').value,
+                    // Email, EmployeeId không cần gửi vì disabled
+                };
+                let isPasswordChange = false;
+
+                // Kiểm tra và xử lý thay đổi mật khẩu
+                if (currentPass || newPass || confirmPass) {
+                    if (!currentPass || !newPass || !confirmPass) {
+                        alert('Vui lòng điền đủ Mật khẩu hiện tại, Mật khẩu mới và Xác nhận mật khẩu mới.');
+                        return;
+                    }
+                    if (newPass.length < 8) {
+                        alert('Mật khẩu mới phải có ít nhất 8 ký tự.');
+                        return;
+                    }
+                    if (newPass !== confirmPass) {
+                        alert('Mật khẩu mới và Xác nhận mật khẩu mới không khớp.');
+                        return;
+                    }
+
+                    payload.CurrentPassword = currentPass;
+                    payload.NewPassword = newPass;
+                    isPasswordChange = true;
+                }
+
+                console.log('Dữ liệu Profile gửi đi:', payload);
+
+                // MOCK API CALL
+                /*
+                const token = localStorage.getItem('jwtToken');
+                try {
+                    const response = await fetch(`${API_BASE_URL}/User/profile`, { 
+                        method: 'PUT',
+                        headers: { 
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    // ... Xử lý response API ...
+    
+                } catch (error) {
+                    alert('Không thể kết nối đến máy chủ API để lưu hồ sơ.');
+                }
+                */
+
+                // Mô phỏng thành công
+                alert(`Đã lưu thay đổi hồ sơ thành công!${isPasswordChange ? ' (Mật khẩu đã được cập nhật)' : ''}`);
+
+                // Xóa các trường mật khẩu sau khi lưu (để tránh lưu trữ)
+                document.getElementById('current-password').value = '';
+                document.getElementById('new-password').value = '';
+                document.getElementById('confirm-password').value = '';
+
+                // Cập nhật tên trong localStorage nếu có thay đổi
+                localStorage.setItem('userFullName', payload.FullName);
+                displayNameElement.textContent = payload.FullName;
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,98 @@
+:root {
+    /* Kế thừa màu sắc chính từ Admin_Dashboard.css */
+    --primary-color: #1a73e8; 
+    --primary-light: #4285f4;
+    --text-color: #202124;
+    --text-light: #70757a;
+    --border-color: #dadce0;
+    --card-bg: #ffffff;
+}
+
+/* CONTAINER CHÍNH */
+.profile-container {
+    padding: 2.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Section Style */
+.info-section {
+    margin-bottom: 2rem;
+    padding: 1.5rem 2rem;
+}
+.info-section h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+.info-section h2 i {
+    margin-right: 0.75rem;
+    color: var(--primary-light);
+}
+
+/* Form Layout */
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+.half-width {
+    flex: 1;
+}
+
+/* Input Group (Tái sử dụng style từ Admin_UserManagement.css) */
+.input-group {
+    margin-bottom: 1.25rem;
+}
+.input-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+.input-group input:focus, .input-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+}
+.input-group input[disabled] {
+    background-color: #f1f3f4;
+    color: var(--text-light);
+    cursor: not-allowed;
+}
+
+/* Nút Lưu */
+.form-actions {
+    padding: 1rem 0;
+    text-align: right;
+}
+.btn-primary {
+    /* Kế thừa từ Admin_Dashboard.css */
+    padding: 0.9rem 2rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .profile-container {
+        padding: 1.5rem;
+    }
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    .form-actions {
+        text-align: center;
+    }
+}

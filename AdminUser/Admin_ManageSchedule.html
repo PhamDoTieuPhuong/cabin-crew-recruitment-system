@@ -1,50 +1,38 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quản lý Giám Khảo, Lịch Hẹn & Phỏng vấn | CCRPMS</title>
-    <link rel="stylesheet" href="Recruiter_Base.css"> 
-    <link rel="stylesheet" href="Admin_Dashboard.css">
-    <link rel="stylesheet" href="Admin_ManageSchedule.css"> 
-    
+    <title>Quản lý Lịch hẹn | CCRPMS</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="Admin_ManageSchedule.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
+
 <body>
-
     <div class="app-layout">
-        
         <aside class="sidebar">
-            <div class="sidebar-header">
-                <i class="fas fa-plane-up"></i>
-                <span>CCRPMS</span>
-            </div>
-            
+            <div class="sidebar-header"><i class="fas fa-plane-up"></i> <span>CCRPMS</span></div>
             <nav class="sidebar-nav">
-                <a href="Admin_Dashboard.html" class="nav-item">
-                    <i class="fas fa-house"></i>
-                    <span>Trang chủ</span>
+                <a href="Admin_Dashboard.html" class="nav-item"><i class="fas fa-house"></i> <span>Trang chủ</span></a>
+                <a href="Admin_Campaign.html" class="nav-item"><i class="fas fa-calendar-plus"></i> <span>Chiến
+                        dịch</span></a>
+                <a href="Admin_CandidateManagement.html" class="nav-item"><i class="fas fa-users"></i> <span>Hồ sơ Ứng
+                        viên</span></a>
+                <a href="Admin_ManageSchedule.html" class="nav-item active"><i class="fas fa-calendar-alt"></i>
+                    <span>Lịch hẹn</span></a>
+                <a href="Admin_UserManagement.html" class="nav-item"><i class="fas fa-users-gear"></i> <span>Tài
+                        khoản</span></a>
+                <a href="Admin_ManageTests.html" class="nav-item"><i class="fas fa-file-pen"></i> <span>Quản lý Đề thi</span>
                 </a>
-                <a href="Admin_CandidateManagement.html" class="nav-item"> 
-                    <i class="fas fa-calendar-plus"></i>
-                    <span>Tạo chiến dịch Tuyển mới</span>
-                </a>
-                <a href="Admin_ManageSchedule.html" class="nav-item active">
-                    <i class="fas fa-user-plus"></i>
-                    <span>Cấp tài khoản Giám Khảo</span>
-                </a>
-                <a href="Admin_Reports.html" class="nav-item">
-                    <i class="fas fa-file-contract"></i>
-                    <span>Quản lý Mẫu đánh giá</span>
-                </a>
-                <a href="Admin_UserManagement.html" class="nav-item">
-                    <i class="fas fa-users-gear"></i>
-                    <span>Quản lý Tài khoản</span>
-                </a>
+                <a href="Admin_EvaluationTemplates.html" class="nav-item"><i class="fas fa-file-contract"></i> <span>Mẫu
+                        đánh giá</span></a>
+                <a href="Admin_Reports.html" class="nav-item"><i class="fas fa-chart-pie"></i> <span>Báo cáo</span></a>
+                <a href="Admin_AuditLog.html" class="nav-item"><i class="fas fa-clipboard-list"></i> <span>Nhật
+                        ký</span></a>
             </nav>
-
             <div class="sidebar-footer">
-                <a href="login.html" class="nav-item">
+                <a href="#" id="logout-link" class="nav-item">
                     <i class="fas fa-sign-out-alt"></i>
                     <span>Đăng xuất</span>
                 </a>
@@ -52,183 +40,358 @@
         </aside>
 
         <main class="main-content">
-            
             <header class="top-navbar">
-                <h1>Quản lý Giám Khảo, Lịch Hẹn & Phỏng vấn</h1>
+                <h1>Quản lý Lịch hẹn</h1>
                 <div class="user-menu">
-                    <a href="Admin_Notifications.html" class="icon-button" aria-label="Thông báo">
+                    <a href="Admin_Notifications.html" class="icon-button"
+                        style="color:var(--color-text-muted); font-size:1.2rem;">
                         <i class="fas fa-bell"></i>
-                        <span class="badge">12</span>
                     </a>
-                    <a href="Admin_Profile.html" class="user-profile-link">
-                        <div class="user-profile">
-                            <span id="user-display-name">Quản trị viên</span>
-                            <i class="fas fa-user-shield"></i>
-                        </div>
-                    </a>
+                    <div class="user-profile">
+                        <span id="user-display-name">Quản trị viên</span>
+                        <i class="fas fa-user-circle" style="font-size: 2rem; color: var(--color-primary);"></i>
+                    </div>
                 </div>
             </header>
 
             <div class="page-container">
-                
-                <section class="reviewer-header-tools">
-                    <button class="btn btn-primary create-reviewer-btn">
-                        <i class="fas fa-user-plus"></i> Cấp Tài khoản Giám Khảo
+                <div class="header-tools">
+                    <button class="btn btn-primary" onclick="toggleScheduleModal(true)">
+                        <i class="fas fa-plus"></i> Tạo Lịch hẹn
                     </button>
                     <div class="search-filter-group">
+                        <select id="typeFilter" class="form-control" style="width: auto;">
+                            <option value="">Tất cả loại</option>
+                            <option value="Interview">Phỏng vấn</option>
+                            <option value="MedicalExam">Khám sức khỏe</option>
+                        </select>
+                        <select id="statusFilter" class="form-control" style="width: auto;">
+                            <option value="">Tất cả trạng thái</option>
+                            <option value="Scheduled">Đã lên lịch</option>
+                            <option value="Completed">Hoàn tất</option>
+                            <option value="Cancelled">Đã hủy</option>
+                        </select>
                         <div class="search-box">
                             <i class="fas fa-search"></i>
-                            <input type="text" placeholder="Tìm kiếm theo tên, email...">
+                            <input type="text" id="searchInput" placeholder="Tìm ứng viên...">
                         </div>
-                        <select class="filter-status">
-                            <option value="">Lọc theo Trạng thái</option>
-                            <option value="active">Đang hoạt động</option>
-                            <option value="inactive">Đã khóa</option>
-                        </select>
                     </div>
-                </section>
-                
-                <section class="reviewer-list-section card">
-                    <h2>Danh sách Giám Khảo Nội bộ</h2>
-                    
-                    <table class="data-table reviewer-table">
+                </div>
+
+                <div class="card table-container" style="padding: 0; border: none;">
+                    <table>
                         <thead>
                             <tr>
-                                <th>Tên Giám Khảo</th>
-                                <th>Email/Tài khoản</th>
-                                <th>Vai trò/Phòng ban</th>
-                                <th>Lần đăng nhập cuối</th>
+                                <th>ID</th>
+                                <th>Chiến dịch</th>
+                                <th>Ứng viên</th>
+                                <th>Thời gian</th>
+                                <th>Loại</th>
                                 <th>Trạng thái</th>
                                 <th>Hành động</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr class="reviewer-row active">
-                                <td data-label="Tên">Nguyễn Văn A</td>
-                                <td data-label="Email">nva@company.com</td>
-                                <td data-label="Phòng ban">Trưởng phòng Nhân sự</td>
-                                <td data-label="Cuối">10:30, Hôm nay</td>
-                                <td data-label="Trạng thái"><span class="status-tag active">Hoạt động</span></td>
-                                <td data-label="Hành động" class="actions">
-                                    <button class="btn btn-sm btn-action edit" title="Chỉnh sửa"><i class="fas fa-edit"></i></button>
-                                    <button class="btn btn-sm btn-action lock" title="Khóa/Mở khóa"><i class="fas fa-lock"></i></button>
-                                </td>
-                            </tr>
-                            <tr class="reviewer-row inactive">
-                                <td data-label="Tên">Lê Thị B</td>
-                                <td data-label="Email">ltb@company.com</td>
-                                <td data-label="Phòng ban">Quản lý Tuyển dụng</td>
-                                <td data-label="Cuối">2 ngày trước</td>
-                                <td data-label="Trạng thái"><span class="status-tag closed">Đã khóa</span></td>
-                                <td data-label="Hành động" class="actions">
-                                    <button class="btn btn-sm btn-action edit" title="Chỉnh sửa"><i class="fas fa-edit"></i></button>
-                                    <button class="btn btn-sm btn-action unlock" title="Khóa/Mở khóa"><i class="fas fa-lock-open"></i></button>
-                                </td>
+                        <tbody id="schedule-table-body">
+                            <tr>
+                                <td colspan="7" style="text-align:center;">Đang tải...</td>
                             </tr>
                         </tbody>
                     </table>
-                    
-                    <div class="pagination-footer">
-                        <span>Hiển thị 1 đến 10 trong tổng số 18 tài khoản</span>
-                        <div class="pagination-controls">
-                            <button class="btn btn-secondary" disabled>Trước</button>
-                            <button class="btn btn-primary">1</button>
-                            <button class="btn btn-secondary">2</button>
-                            <button class="btn btn-secondary">Sau</button>
-                        </div>
-                    </div>
-                </section>
-                
-                <section class="card schedule-management-section">
-                    <h2><i class="fas fa-calendar-alt"></i> Quản lý Lịch Hẹn & Phỏng vấn</h2>
-                    <p class="text-light">Phần này sẽ hiển thị lịch trình phỏng vấn theo chiến dịch. (Ví dụ: Calendar View hoặc Danh sách các cuộc hẹn).</p>
-                    <div class="schedule-placeholder" style="min-height: 250px; background-color: #f8f9fa; border-radius: 8px; padding: 1.5rem; border: 1px dashed var(--border-color); margin-top: 1rem;">
-                        <p class="text-light">Chức năng Lịch (Calendar View) sẽ được tích hợp tại đây.</p>
-                    </div>
-                </section>
-
+                </div>
             </div>
         </main>
     </div>
 
-    <div class="modal-overlay" id="createReviewerModal">
+    <div id="createScheduleModal" class="modal-overlay">
         <div class="modal-content">
-            
             <div class="modal-header">
-                <h3><i class="fas fa-user-plus"></i> Cấp Tài khoản Giám Khảo</h3>
-                <button class="modal-close-btn" id="closeReviewerModalBtn"><i class="fas fa-times"></i></button>
+                <h3>Tạo Lịch hẹn Mới</h3>
+                <button class="btn-secondary btn-sm" onclick="toggleScheduleModal(false)"><i
+                        class="fas fa-times"></i></button>
             </div>
-            
-            <form class="modal-body" id="createReviewerForm">
-                
+            <form id="createScheduleForm" class="modal-body">
                 <div class="form-group">
-                    <label for="reviewerFullName">Họ và Tên (*)</label>
-                    <input type="text" id="reviewerFullName" placeholder="Nhập họ tên đầy đủ" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="reviewerEmail">Email Công việc (*)</label>
-                    <input type="email" id="reviewerEmail" placeholder="Nhập email nội bộ" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="reviewerDepartment">Phòng ban/Chức danh</label>
-                    <input type="text" id="reviewerDepartment" placeholder="Ví dụ: Trưởng phòng Tuyển dụng">
-                </div>
-                
-                <div class="form-group">
-                    <label for="reviewerPassword">Mật khẩu Khởi tạo (*)</label>
-                    <input type="password" id="reviewerPassword" placeholder="Đặt mật khẩu tạm thời" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="reviewerRoleAccess">Phạm vi truy cập/Vai trò</label>
-                    <select id="reviewerRoleAccess">
-                        <option value="basic">Giám Khảo Cơ bản (Chỉ xem hồ sơ/đánh giá)</option>
-                        <option value="manager">Quản lý Tuyển dụng (Thêm tính năng báo cáo)</option>
+                    <label>Loại Lịch hẹn</label>
+                    <select name="ScheduleType" required>
+                        <option value="Interview">Phỏng vấn</option>
+                        <option value="MedicalExam">Khám sức khỏe</option>
                     </select>
                 </div>
-                
-            </form>
+                <div class="form-group">
+                    <label>Hồ sơ Ứng viên (Chọn từ danh sách)</label>
+                    <select id="applicationSelect" name="ApplicationId" class="form-control" required>
+                        <option value="">-- Đang tải danh sách... --</option>
+                    </select>
+                </div>
 
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" id="cancelReviewerBtn">Hủy</button>
-                <button type="submit" class="btn btn-primary" form="createReviewerForm">
-                    <i class="fas fa-check-circle"></i> Cấp Tài khoản
-                </button>
-            </div>
-            
+                <div class="form-group">
+                    <label>Tiêu đề</label>
+                    <input type="text" name="Title" required placeholder="VD: Phỏng vấn vòng 1">
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Ngày</label>
+                        <input type="date" name="ScheduleDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Giờ</label>
+                        <input type="time" name="ScheduleTime" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Địa điểm / Link Online</label>
+                    <input type="text" name="Location" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="toggleScheduleModal(false)">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Lưu Lịch</button>
+                </div>
+            </form>
         </div>
     </div>
 
-<script>
-    document.addEventListener("DOMContentLoaded", () => {
-        // Lấy tên người dùng
-        const displayNameElement = document.getElementById('user-display-name');
-        displayNameElement.textContent = localStorage.getItem('userFullName') || "Quản trị viên";
-        
-        // --- Script xử lý Modal Cấp tài khoản (Đã xóa xử lý Tabs) ---
-        const reviewerModal = document.getElementById('createReviewerModal');
-        const openReviewerBtn = document.querySelector('.create-reviewer-btn');
-        const closeReviewerBtn = document.getElementById('closeReviewerModalBtn');
-        const cancelReviewerBtn = document.getElementById('cancelReviewerBtn');
+    <script>
+        const API_BASE_URL = 'http://localhost:5148/api';
+        const scheduleModal = document.getElementById('createScheduleModal');
 
-        function toggleReviewerModal() {
-            reviewerModal.classList.toggle('show');
+        // Hàm bật tắt Modal
+        function toggleScheduleModal(show) {
+            if (show) {
+                scheduleModal.classList.add('show');
+            } else {
+                scheduleModal.classList.remove('show');
+                document.getElementById('createScheduleForm').reset();
+            }
         }
 
-        if (openReviewerBtn) openReviewerBtn.addEventListener('click', toggleReviewerModal);
-        if (closeReviewerBtn) closeReviewerBtn.addEventListener('click', toggleReviewerModal);
-        if (cancelReviewerBtn) cancelReviewerBtn.addEventListener('click', toggleReviewerModal);
+        document.addEventListener("DOMContentLoaded", () => {
+            const token = localStorage.getItem('jwtToken');
+            if (!token) {
+                window.location.href = '../login.html';
+                return;
+            }
 
-        if (reviewerModal) {
-            reviewerModal.addEventListener('click', (e) => {
-                if (e.target === reviewerModal) {
-                    toggleReviewerModal();
+            const userFullName = localStorage.getItem('userFullName');
+            document.getElementById('user-display-name').textContent = userFullName || "Quản trị viên";
+            document.getElementById('logout-link').addEventListener('click', (e) => {
+                e.preventDefault();
+                localStorage.clear();
+                window.location.href = '../login.html';
+            });
+
+            // Events
+            loadSchedules();
+            document.getElementById('typeFilter').addEventListener('change', loadSchedules);
+            document.getElementById('statusFilter').addEventListener('change', loadSchedules);
+            document.getElementById('searchInput').addEventListener('input', debounce(loadSchedules, 500));
+            document.getElementById('createScheduleForm').addEventListener('submit', handleCreateSchedule);
+
+            // Close modal on outside click
+            window.onclick = function (event) {
+                if (event.target == scheduleModal) {
+                    toggleScheduleModal(false);
                 }
+            }
+        });
+
+        function debounce(func, delay) {
+            let timeout;
+            return function (...args) {
+                clearTimeout(timeout);
+                timeout = setTimeout(() => func.apply(this, args), delay);
+            };
+        }
+
+        async function loadSchedules() {
+            const tbody = document.getElementById('schedule-table-body');
+            tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">Đang tải dữ liệu...</td></tr>';
+
+            const type = document.getElementById('typeFilter').value;
+            const status = document.getElementById('statusFilter').value;
+            const search = document.getElementById('searchInput').value;
+            const token = localStorage.getItem('jwtToken');
+
+            const url = `${API_BASE_URL}/Schedule?type=${type}&status=${status}&search=${encodeURIComponent(search)}`;
+
+            try {
+                const response = await fetch(url, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (response.ok) {
+                    const schedules = await response.json();
+                    renderTable(schedules);
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:red;">Lỗi tải dữ liệu.</td></tr>';
+                }
+            } catch (error) {
+                console.error(error);
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:red;">Lỗi kết nối server.</td></tr>';
+            }
+        }
+
+        function renderTable(schedules) {
+            const tbody = document.getElementById('schedule-table-body');
+            tbody.innerHTML = '';
+
+            if (!schedules || schedules.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">Không có lịch hẹn nào.</td></tr>';
+                return;
+            }
+
+            schedules.forEach(sched => {
+                const typeLabel = sched.type === 'Interview' ? 'Phỏng vấn' : 'Khám sức khỏe';
+
+                let statusClass = 'tag-inactive';
+                let statusLabel = sched.status;
+                if (sched.status === 'Scheduled') { statusClass = 'tag-upcoming'; statusLabel = 'Đã lên lịch'; }
+                else if (sched.status === 'Completed') { statusClass = 'tag-open'; statusLabel = 'Hoàn tất'; }
+                else if (sched.status === 'Cancelled') { statusClass = 'tag-inactive'; statusLabel = 'Đã hủy'; }
+
+                const row = `
+                    <tr>
+                        <td data-label="ID">${sched.scheduleID}</td>
+                        <td data-label="Chiến dịch"><strong>${sched.campaignName || 'N/A'}</strong></td>
+                        <td data-label="Ứng viên">
+                            ${sched.candidateName || 'N/A'}
+                            <br><small style="color:#666">Hồ sơ #${sched.applicationID}</small>
+                        </td>
+                        <td data-label="Thời gian">${new Date(sched.startTime).toLocaleString('vi-VN')}</td>
+                        <td data-label="Loại"><span class="tag tag-promotion">${typeLabel}</span></td>
+                        <td data-label="Trạng thái"><span class="tag ${statusClass}">${statusLabel}</span></td>
+                        <td data-label="Hành động">
+                             <button class="btn btn-secondary btn-sm" onclick="deleteSchedule(${sched.scheduleID})"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+                tbody.insertAdjacentHTML('beforeend', row);
             });
         }
-    });
-</script>
+
+        async function handleCreateSchedule(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const token = localStorage.getItem('jwtToken');
+
+            const date = formData.get('ScheduleDate');
+            const time = formData.get('ScheduleTime');
+
+            // Kiểm tra nếu chưa nhập ngày giờ
+            if (!date || !time) {
+                alert("Vui lòng chọn đầy đủ ngày và giờ.");
+                return;
+            }
+
+            const startDateTime = new Date(`${date}T${time}`);
+            const endDateTime = new Date(startDateTime.getTime() + 60 * 60 * 1000); // Mặc định 1 tiếng
+
+            const payload = {
+                ApplicationId: parseInt(formData.get('ApplicationId')),
+                Type: formData.get('ScheduleType'),
+                Title: formData.get('Title'),
+                StartTime: startDateTime.toISOString(),
+                EndTime: endDateTime.toISOString(),
+                Location: formData.get('Location'),
+                Description: "Lịch hẹn được tạo bởi Admin"
+            };
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/Schedule/create`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (res.ok) {
+                    alert('Tạo lịch hẹn thành công!');
+                    toggleScheduleModal(false);
+                    loadSchedules();
+                } else {
+                    // --- SỬA ĐOẠN NÀY ĐỂ TRÁNH LỖI JSON ---
+                    const contentType = res.headers.get("content-type");
+                    if (contentType && contentType.indexOf("application/json") !== -1) {
+                        const data = await res.json();
+                        alert(data.message || 'Lỗi khi tạo lịch.');
+                    } else {
+                        const text = await res.text();
+                        console.error("Server Error:", text); // Log lỗi ra console để debug
+                        alert('Lỗi Server: Vui lòng kiểm tra lại Application ID hoặc Log hệ thống.');
+                    }
+                    // ---------------------------------------
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Lỗi kết nối đến máy chủ.');
+            }
+        }
+
+        async function deleteSchedule(id) {
+            if (!confirm('Bạn có chắc muốn xóa lịch này?')) return;
+            try {
+                const res = await fetch(`${API_BASE_URL}/Schedule/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem('jwtToken')}` }
+                });
+                if (res.ok) loadSchedules();
+                else alert('Không thể xóa.');
+            } catch (e) { console.error(e); }
+        }
+        // 1. Thêm hàm tải danh sách ứng viên cho dropdown
+        async function loadApplicationOptions() {
+            const select = document.getElementById('applicationSelect');
+            select.innerHTML = '<option value="">-- Chọn Ứng viên --</option>';
+
+            const token = localStorage.getItem('jwtToken');
+
+            try {
+                // Gọi API lấy danh sách hồ sơ (ApplicationController đã có sẵn hàm này)
+                const res = await fetch(`${API_BASE_URL}/Application`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (res.ok) {
+                    const apps = await res.json();
+
+                    // Lọc bớt các hồ sơ đã bị loại hoặc đóng (tùy chọn)
+                    const validApps = apps.filter(a => a.status !== 'Rejected' && a.status !== 'Closed');
+
+                    if (validApps.length === 0) {
+                        select.innerHTML = '<option value="">-- Không có hồ sơ nào khả dụng --</option>';
+                        return;
+                    }
+
+                    // Tạo các option cho thẻ select
+                    validApps.forEach(app => {
+                        const option = document.createElement('option');
+                        option.value = app.applicationID; // Giá trị gửi đi là ID
+                        // Văn bản hiển thị: "ID - Tên - Chiến dịch"
+                        option.textContent = `#${app.applicationID} - ${app.candidate.fullName} (${app.campaign.name})`;
+                        select.appendChild(option);
+                    });
+                } else {
+                    console.error("Lỗi tải danh sách hồ sơ");
+                    select.innerHTML = '<option value="">Lỗi tải dữ liệu</option>';
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // 2. Cập nhật hàm toggleScheduleModal để gọi hàm trên khi mở modal
+        function toggleScheduleModal(show) {
+            if (show) {
+                scheduleModal.classList.add('show');
+                loadApplicationOptions(); // <--- THÊM DÒNG NÀY: Tải dữ liệu khi mở form
+            } else {
+                scheduleModal.classList.remove('show');
+                document.getElementById('createScheduleForm').reset();
+            }
+        }
+    </script>
 </body>
+
 </html>

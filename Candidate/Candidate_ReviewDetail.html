@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chi tiết Đánh giá | CCRPMS</title>
-    <link rel="stylesheet" href="Candidate_Base.css"> 
+    <link rel="stylesheet" href="Candidate_Base.css">
     <link rel="stylesheet" href="Candidate_ReviewDetail.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
@@ -13,144 +13,126 @@
     <div class="app-layout">
         
         <aside class="sidebar">
-            <div class="sidebar-header">
-                <i class="fas fa-plane-up"></i>
-                <span>CCRPMS</span>
-            </div>
-            
+            <div class="sidebar-header"><i class="fas fa-plane-up"></i> <span>CCRPMS</span></div>
             <nav class="sidebar-nav">
-                <a href="Candidate_Dashboard.html" class="nav-item">
-                    <i class="fas fa-house"></i>
-                    <span>Trang chủ</span>
-                </a>
-                <a href="Candidate_Profile.html" class="nav-item">
-                    <i class="fas fa-file-lines"></i>
-                    <span>Hồ sơ của tôi</span>
-                </a>
-                <a href="Candidate_Campaigns.html" class="nav-item">
-                    <i class="fas fa-briefcase"></i>
-                    <span>Các đợt Tuyển dụng</span>
-                </a>
-                <a href="Candidate_PromotionExam.html" class="nav-item">
-                    <i class="fas fa-award"></i>
-                    <span>Thi Thăng hạng</span>
-                </a>
-                <a href="Candidate_ResultHistory.html" class="nav-item active">
-                    <i class="fas fa-chart-bar"></i>
-                    <span>Kết quả</span>
-                </a>
+                <a href="Candidate_Dashboard.html" class="nav-item"><i class="fas fa-house"></i> <span>Trang chủ</span></a>
+                <a href="Candidate_Campaigns.html" class="nav-item"><i class="fas fa-briefcase"></i> <span>Các đợt tuyển dụng</span></a>
+                <a href="Candidate_PromotionExam.html" class="nav-item"><i class="fas fa-award"></i> <span>Thi thăng hạng</span></a>
+                <a href="Candidate_ResultHistory.html" class="nav-item active"><i class="fas fa-chart-bar"></i> <span>Kết quả</span></a>
             </nav>
-
             <div class="sidebar-footer">
-                <a href="login.html" class="nav-item">
-                    <i class="fas fa-right-from-bracket"></i>
-                    <span>Đăng xuất</span>
-                </a>
+                <a href="#" id="logout-link" class="nav-item"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
             </div>
         </aside>
 
         <main class="main-content">
-            
             <header class="top-navbar">
-                <h1>Chi tiết Đánh giá Hồ sơ</h1>
+                <h1>Chi tiết Kết quả Đánh giá</h1>
                 <div class="user-menu">
-                    <a href="Candidate_Notifications.html" class="icon-button" aria-label="Thông báo">
+                    <a href="Candidate_Notifications.html" class="icon-button">
                         <i class="fas fa-bell"></i>
-                        <span class="badge">3</span>
+                        <span class="badge" style="display:none">0</span>
                     </a>
-                    <a href="Candidate_Profile.html" class="user-profile-link">
-                        <div class="user-profile">
-                            <span id="user-display-name">Phạm Đỗ Tiểu Phương</span>
-                            <i class="fas fa-user-circle"></i>
-                        </div>
-                    </a>
+                    <span id="user-display-name">Ứng viên</span>
                 </div>
             </header>
 
-            <div class="detail-container">
-
-                <div class="review-summary-header card status-pass">
-                    <div class="header-content">
-                        <h2>Đánh giá Phỏng vấn Vòng 1</h2>
-                        <p class="campaign-info">Chiến dịch: <strong>Tiếp viên Hàng không (Đợt 4/2025)</strong></p>
-                        <p class="reviewer-info"><i class="fas fa-user-tie"></i> Giám khảo: **Đã ẩn tên** | Ngày đánh giá: 30/11/2025</p>
-                    </div>
-                    <div class="final-status-box">
-                        <span class="status-label">Trạng thái Cuối cùng</span>
-                        <h3 class="status-text pass">ĐỖ (PASS)</h3>
-                        <p class="final-score">Tổng điểm: <strong>85/100</strong></p>
-                    </div>
-                </div>
-                
-                <div class="score-detail-grid">
+            <div class="detail-container" style="padding: 20px;">
+                <div class="card" style="background: white; padding: 20px; border-radius: 8px;">
+                    <a href="Candidate_ResultHistory.html" style="text-decoration: none; color: #3498db; margin-bottom: 20px; display: inline-block;">
+                        <i class="fas fa-arrow-left"></i> Quay lại danh sách
+                    </a>
                     
-                    <div class="score-panel">
-                        <section class="card">
-                            <h3><i class="fas fa-list-ol"></i> Điểm số Chi tiết</h3>
-                            
-                            <table class="score-table">
-                                <thead>
-                                    <tr>
-                                        <th>Tiêu chí Đánh giá</th>
-                                        <th class="text-center">Thang điểm</th>
-                                        <th class="text-center">Điểm Đạt được</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr class="pass-row">
-                                        <td>1. Ngoại hình & Tiêu chuẩn Cơ thể</td>
-                                        <td class="text-center">20</td>
-                                        <td class="text-center score-value">18</td>
-                                    </tr>
-                                    <tr class="pass-row">
-                                        <td>2. Tiếng Anh Giao tiếp & Phát âm</td>
-                                        <td class="text-center">30</td>
-                                        <td class="text-center score-value">25</td>
-                                    </tr>
-                                     <tr class="pass-row">
-                                        <td>3. Kỹ năng Giao tiếp & Ứng xử</td>
-                                        <td class="text-center">50</td>
-                                        <td class="text-center score-value">42</td>
-                                    </tr>
-                                </tbody>
-                                <tfoot>
-                                     <tr>
-                                        <td colspan="2" class="total-label">Tổng cộng</td>
-                                        <td class="text-center final-total">85/100</td>
-                                    </tr>
-                                </tfoot>
-                            </table>
-                        </section>
-                    </div>
-
-                    <div class="comment-panel">
-                        <section class="card">
-                            <h3><i class="fas fa-comment-dots"></i> Nhận xét Chung của Giám khảo</h3>
-                            
-                            <div class="comment-group">
-                                <h4>Nhận xét về Tiếng Anh (Điểm: 25/30)</h4>
-                                <p class="comment-text">Ứng viên có ngữ âm rõ ràng, sử dụng từ vựng phong phú. Cần cải thiện tốc độ nói trong các tình huống áp lực.</p>
-                            </div>
-                            
-                            <div class="comment-group">
-                                <h4>Nhận xét về Giao tiếp (Điểm: 42/50)</h4>
-                                <p class="comment-text">Khả năng xử lý tình huống tốt, thể hiện sự điềm tĩnh và thái độ chuyên nghiệp. Ngoại hình đạt chuẩn, phù hợp với tiêu chí của Hàng không.</p>
-                            </div>
-
-                             <div class="comment-group">
-                                <h4>Khuyến nghị (Mục này thường chỉ Giám khảo xem)</h4>
-                                <p class="comment-text text-light">Đề xuất chuyển thẳng sang vòng Khám sức khỏe, không cần thêm vòng phỏng vấn kỹ năng.</p>
-                            </div>
-                        </section>
+                    <div id="detail-content">
+                        <p style="text-align: center;">Đang tải chi tiết...</p>
                     </div>
                 </div>
-                
-                <a href="Candidate_ResultHistory.html" class="button-back">
-                    <i class="fas fa-arrow-left"></i> Quay lại Lịch sử Kết quả
-                </a>
-
             </div>
         </main>
     </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:5148/api'; 
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            const token = localStorage.getItem('jwtToken');
+            if (!token) { window.location.href = '../login.html'; return; }
+            document.getElementById('user-display-name').textContent = localStorage.getItem('fullName');
+            
+            document.getElementById('logout-link').addEventListener('click', () => {
+                localStorage.clear(); window.location.href = '../login.html';
+            });
+
+            // Lấy ID từ URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const appId = urlParams.get('appId');
+
+            if(appId) {
+                await loadDetail(appId, token);
+            } else {
+                document.getElementById('detail-content').innerHTML = '<p style="color:red">Không tìm thấy mã hồ sơ.</p>';
+            }
+            
+            updateNotificationCount(token);
+        });
+
+        async function loadDetail(appId, token) {
+            const container = document.getElementById('detail-content');
+            try {
+                // Gọi API lấy chi tiết đánh giá (EvaluationController)
+                const res = await fetch(`${API_BASE_URL}/Evaluation/application/${appId}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (res.ok) {
+                    const data = await res.json();
+                    
+                    let detailsHtml = '';
+                    data.details.forEach(d => {
+                        detailsHtml += `
+                            <div style="border-bottom: 1px solid #eee; padding: 10px 0;">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <strong>${d.criteriaName}</strong>
+                                    <span>${d.score} / ${d.maxScore}</span>
+                                </div>
+                                <p style="margin: 5px 0 0; color: #666; font-style: italic;">"${d.comment || 'Không có nhận xét'}"</p>
+                            </div>
+                        `;
+                    });
+
+                    container.innerHTML = `
+                        <h2 style="color: #2c3e50;">Kết quả Phỏng vấn</h2>
+                        <div style="margin-bottom: 20px; background: #f8f9fa; padding: 15px; border-radius: 5px;">
+                            <p><strong>Người đánh giá:</strong> ${data.recruiterName}</p>
+                            <p><strong>Ngày đánh giá:</strong> ${new Date(data.evaluationDate).toLocaleDateString('vi-VN')}</p>
+                            <p style="font-size: 1.2em; color: #27ae60;"><strong>Tổng điểm: ${data.totalScore}</strong></p>
+                        </div>
+                        <h3 style="border-bottom: 2px solid #3498db; padding-bottom: 10px; display: inline-block;">Chi tiết tiêu chí</h3>
+                        ${detailsHtml}
+                    `;
+                } else {
+                    container.innerHTML = '<p>Chưa có dữ liệu đánh giá chi tiết cho hồ sơ này (Hoặc bạn chưa được chấm điểm).</p>';
+                }
+            } catch (e) {
+                container.innerHTML = '<p style="color:red">Lỗi kết nối server.</p>';
+            }
+        }
+
+        async function updateNotificationCount(token) {
+            try {
+                const res = await fetch(`${API_BASE_URL}/Notification/unread-count`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if(res.ok) {
+                    const data = await res.json();
+                    const badge = document.querySelector('.badge');
+                    if(badge && data.count > 0) {
+                        badge.style.display = 'flex';
+                        badge.textContent = data.count > 99 ? '99+' : data.count;
+                    }
+                }
+            } catch(e) {}
+        }
+    </script>
 </body>
 </html>
